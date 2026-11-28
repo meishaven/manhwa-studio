@@ -291,20 +291,22 @@ jobs:
           lines.forEach((line, i) => console.log(String(i + 1).padStart(2, "0") + ": " + line));
           const out = path.join(process.env.RUNNER_TEMP, "nsis-flag-header-probe.exe");
           const args = ["-V4", "-INPUTCHARSET", "UTF8", '-XOutFile "' + out + '"', "-"];
-          for (const tool of [process.env.NSIS_EXE, process.env.NSIS_CMD]) {
-            await new Promise(resolve => {
-              console.log("=== HEADER TEST " + path.basename(tool) + " ===");
-              const child = spawn(tool, args, {
-                cwd: path.dirname(process.env.NSIS_CMD),
-                env: { ...process.env, NSISDIR: path.dirname(process.env.NSIS_EXE) },
-                stdio: ["pipe", "pipe", "pipe"],
+          (async () => {
+            for (const tool of [process.env.NSIS_EXE, process.env.NSIS_CMD]) {
+              await new Promise(resolve => {
+                console.log("=== HEADER TEST " + path.basename(tool) + " ===");
+                const child = spawn(tool, args, {
+                  cwd: path.dirname(process.env.NSIS_CMD),
+                  env: { ...process.env, NSISDIR: path.dirname(process.env.NSIS_EXE) },
+                  stdio: ["pipe", "pipe", "pipe"],
+                });
+                child.stdout.on("data", chunk => process.stdout.write(chunk));
+                child.stderr.on("data", chunk => process.stderr.write(chunk));
+                child.on("error", err => { console.error(err); resolve(); });
+                child.on("close", code => { console.log("HEADER_EXIT=" + code); resolve(); });
+                child.stdin.end(script);
               });
-              child.stdout.on("data", chunk => process.stdout.write(chunk));
-              child.stderr.on("data", chunk => process.stderr.write(chunk));
-              child.on("error", err => { console.error(err); resolve(); });
-              child.on("close", code => { console.log("HEADER_EXIT=" + code); resolve(); });
-              child.stdin.end(script);
-            });
-          }
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
           '@ | Set-Content -LiteralPath $scriptPath -Encoding utf8
           node $scriptPath
