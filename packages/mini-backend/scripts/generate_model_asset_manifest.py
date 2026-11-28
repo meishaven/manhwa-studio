@@ -79,6 +79,17 @@ KOREAN_PADDLEOCR_REC_SHA256 = "92f0b7785e64fc9090106a241cf4c1eb97472824558272751
 KOREAN_PADDLEOCR_DICT_SIZE = 47_451
 KOREAN_PADDLEOCR_DICT_SHA256 = "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
 
+# Optional handwriting-tuned PP-OCRv5 recognizer. The export keeps the same
+# character dictionary as the base Korean recognizer and runs through ONNX CPU.
+KOREAN_HANDWRITING_PADDLEOCR_REVISION = "bb4c2714cf6b05e5d13bfe22199d0e6d30866597"
+KOREAN_HANDWRITING_PADDLEOCR_REC_PATH = "model/rec_korean_hw.onnx"
+KOREAN_HANDWRITING_PADDLEOCR_REC_URL = (
+    "https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/"
+    f"{KOREAN_HANDWRITING_PADDLEOCR_REVISION}/{KOREAN_HANDWRITING_PADDLEOCR_REC_PATH}"
+)
+KOREAN_HANDWRITING_PADDLEOCR_REC_SIZE = 14_791_084
+KOREAN_HANDWRITING_PADDLEOCR_REC_SHA256 = "1655d6abd17989f1922855dd77922e532e74275fe237e5f07174b623993fef81"
+
 INSTALL_ENDPOINT = "/models/install"
 MANAGED_INSTALL_STRATEGY = "backend_managed"
 
@@ -321,6 +332,33 @@ def _paddleocr_models(verify: bool) -> dict[str, dict[str, Any]]:
             _asset(
                 korean_rec["path"], korean_rec["size"], korean_rec["sha256"],
                 urls=korean_rec["urls"],
+            ),
+            _asset(
+                korean_dictionary["path"], korean_dictionary["size"], korean_dictionary["sha256"],
+                urls=korean_dictionary["urls"],
+            ),
+        ]
+    }
+    handwriting_rec = {
+        "path": KOREAN_HANDWRITING_PADDLEOCR_REC_PATH,
+        "url": KOREAN_HANDWRITING_PADDLEOCR_REC_URL,
+        "size": KOREAN_HANDWRITING_PADDLEOCR_REC_SIZE,
+        "sha256": KOREAN_HANDWRITING_PADDLEOCR_REC_SHA256,
+    }
+    if verify:
+        size, digest = _download_sha256(
+            handwriting_rec["url"], expected_size=handwriting_rec["size"]
+        )
+        if digest.lower() != handwriting_rec["sha256"]:
+            raise SystemExit(
+                f"{handwriting_rec['url']}: SHA-256 {digest} != pinned {handwriting_rec['sha256']}"
+            )
+    models["paddleocr_ko_handwriting"] = {
+        "assets": [
+            _asset(DETECTOR_PATH, detector["size"], detector["sha256"]),
+            _asset(
+                handwriting_rec["path"], handwriting_rec["size"], handwriting_rec["sha256"],
+                url=handwriting_rec["url"],
             ),
             _asset(
                 korean_dictionary["path"], korean_dictionary["size"], korean_dictionary["sha256"],
