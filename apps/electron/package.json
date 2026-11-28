@@ -1,7 +1,7 @@
 {
   "name": "@koma/electron",
   "version": "1.0.3",
-  "description": "AiAN Studio local-first manhwa translation and scanlation workspace",
+  "description": "AiAN Studio - local-first manhwa translation and scanlation workspace",
   "main": "dist-electron/main.js",
   "author": {
     "name": "AiAN Studio"
