@@ -75,3 +75,67 @@ jobs:
               Write-Warning "$kind invocation exception: $($_.Exception.Message)"
             }
           }
+      - name: Install electron-builder's cross-spawn
+        shell: pwsh
+        run: npm install --prefix (Join-Path $env:RUNNER_TEMP "nsis-cross-spawn") --no-audit --no-fund cross-spawn@7.0.6
+
+      - name: Reproduce electron-builder cross-spawn invocation
+        shell: pwsh
+        run: |
+          $scriptPath = Join-Path $env:RUNNER_TEMP "nsis-cross-spawn-probe.cjs"
+          @'
+          const path = require("node:path");
+          const { spawn } = require(path.join(process.env.RUNNER_TEMP, "nsis-cross-spawn", "node_modules", "cross-spawn"));
+
+          const output = path.join(process.env.RUNNER_TEMP, "AiANStudio-cross-spawn-probe.exe");
+          const script = "Unicode true\nSection\nSectionEnd\n";
+          const keys = [
+            '-XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"',
+            '-XVIAddVersionKey /LANG=1033 ProductVersion "1.0.3"',
+            '-XVIAddVersionKey /LANG=1033 LegalCopyright "Copyright © 2026 AiAN Studio"',
+            '-XVIAddVersionKey /LANG=1033 FileDescription "AiAN Studio - local-first manhwa translation and scanlation workspace"',
+            '-XVIAddVersionKey /LANG=1033 FileVersion "1.0.3"',
+            '-XVIAddVersionKey /LANG=1033 CompanyName "AiAN Studio"',
+          ];
+          const args = [
+            "-WX", "-INPUTCHARSET", "UTF8",
+            '-XOutFile "' + output + '"',
+            "-XVIProductVersion 1.0.3.0",
+            ...keys,
+            "-",
+          ];
+
+          async function run(label, command) {
+            return new Promise(resolve => {
+              console.log("=== cross-spawn " + label + " ===");
+              const child = spawn(command, args, {
+                cwd: path.dirname(process.env.NSIS_CMD),
+                env: { ...process.env, NSISDIR: path.dirname(process.env.NSIS_EXE) },
+                stdio: ["pipe", "pipe", "pipe"],
+              });
+              child.stdout.on("data", chunk => process.stdout.write(chunk));
+              child.stderr.on("data", chunk => process.stderr.write(chunk));
+              child.on("error", error => {
+                console.error(label + " spawn error:", error);
+                resolve(false);
+              });
+              child.on("close", code => {
+                console.log(label + " exit code:", code);
+                resolve(code === 0);
+              });
+              child.stdin.end(script);
+            });
+          }
+
+          (async () => {
+            const exeOk = await run("makensis.exe", process.env.NSIS_EXE);
+            const cmdOk = await run("makensis.cmd", process.env.NSIS_CMD);
+            console.log("DIRECT_EXE_OK=" + exeOk);
+            console.log("CMD_WRAPPER_OK=" + cmdOk);
+            if (!exeOk) process.exitCode = 1;
+          })().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          '@ | Set-Content -LiteralPath $scriptPath -Encoding utf8
+          node $scriptPath
