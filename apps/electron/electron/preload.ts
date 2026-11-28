@@ -787,6 +787,18 @@ contextBridge.exposeInMainWorld("desktop", {
       }): Promise<unknown> => invokeSecureDesktopApi("desktop-api:fonts:install", payload),
       uninstall: async (payload: { fontFamily: string }): Promise<unknown> =>
         invokeSecureDesktopApi("desktop-api:fonts:uninstall", payload),
+      installRecommendedPack: async (): Promise<{
+        installedFamilies: string[];
+        existingFamilies: string[];
+        failures: string[];
+      }> =>
+        (await invokeSecureDesktopApi(
+          "desktop-api:fonts:install-recommended",
+        )) as {
+          installedFamilies: string[];
+          existingFamilies: string[];
+          failures: string[];
+        },
     },
     identity: {
       hardwareId: async (): Promise<unknown> =>
