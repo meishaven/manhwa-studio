@@ -37,6 +37,15 @@ class OCRFactoryTests(unittest.TestCase):
         self.assertIn("paddleocr_ko_v5", options)
         self.assertEqual(options["paddleocr_ko_v5"]["device"], "cpu_gpu")
 
+    def test_korean_handwriting_model_is_optional_cpu_model(self) -> None:
+        options = {
+            option["key"]: option
+            for option in ocr_factory.list_ocr_models(has_gpu=False, language="ko")
+        }
+
+        self.assertIn("paddleocr_ko_handwriting", options)
+        self.assertEqual(options["paddleocr_ko_handwriting"]["device"], "cpu_gpu")
+
     def test_easyocr_metadata_supports_multiple_languages(self) -> None:
         self.assertIn("ja", ocr_factory.OCR_MODELS["easyocr"]["languages"])
 
