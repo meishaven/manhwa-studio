@@ -78,6 +78,17 @@ describe("catalog consistency", () => {
     }
   });
 
+  test("Korean PP-OCRv5 variants are present in both installer and AIO stage catalogues", () => {
+    for (const key of ["paddleocr_ko_v5", "paddleocr_ko_handwriting"]) {
+      const model = LOCAL_AIO_MODELS_REGISTRY.find((entry) => entry.id === key);
+      expect(model, `${key} is missing from the Model Manager registry`).toBeDefined();
+      expect(model?.stage).toBe("recognizeText");
+      expect(model?.requirements.gpu).toBe(false);
+      expect(model?.installStrategy).toBe("backend_managed");
+      expect(STAGE_OPTION_KEYS.has(key), `${key} is missing from the AIO selector`).toBe(true);
+    }
+  });
+
   test("sakura_galtransl_7b_v3_7 keeps its declared 6GB floor", () => {
     const model = TRANSLATION_MODELS_REGISTRY.find(
       (entry) => entry.id === "sakura_galtransl_7b_v3_7",
