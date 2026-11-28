@@ -56,6 +56,7 @@ commercial use or on the datasets it was trained on.
 | Comic Text Detector (`comictextdetector.pt.onnx`) | `zyddnys/manga-image-translator` GitHub releases | **GPL-3.0** (upstream) |
 | Manga OCR (encoder/decoder ONNX, vocab) | `mayocream/manga-ocr-onnx` on Hugging Face; upstream [kha-white/manga-ocr](https://github.com/kha-white/manga-ocr) | Apache-2.0 |
 | PaddleOCR / PP-OCRv5 (det + rec + dicts) | `monkt/paddleocr-onnx` on Hugging Face; `RapidAI/RapidOCR` on ModelScope | Apache-2.0 |
+| Korean Handwriting OCR v1.2 (PP-OCRv5 ONNX recognizer + matching dictionary) | [VerifiedIdiot/korean-handwriting-rec](https://github.com/VerifiedIdiot/korean-handwriting-rec); weights from [Rebeccaaaaaaaa/korean-handwriting-rec](https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec) | Apache-2.0 model/code; trained using AI Hub datasets with their separate usage terms (datasets are not redistributed) |
 | Pororo brainOCR (`brainocr.pt`, `craft.pt`) | `ogkalu/pororo` on Hugging Face; tree vendored at `packages/mini-backend/models/ocr/pororo/` (upstream [kakaobrain/pororo](https://github.com/kakaobrain/pororo)) | Apache-2.0 (code) / CC-BY-NC-SA-4.0 (some checkpoints — check each model card) |
 | LaMa inpainting (ONNX) | [advimman/lama](https://github.com/advimman/lama) | Apache-2.0 |
 | EasyOCR detection/recognition | [JaidedAI/EasyOCR](https://github.com/JaidedAI/EasyOCR) | Apache-2.0 |
