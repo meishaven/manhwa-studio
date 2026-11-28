@@ -90,6 +90,61 @@ jobs:
             Write-Warning "electron-builder did not leave builder-debug.yml at the expected output path."
           }
 
+      - name: Probe NSIS inline command quoting
+        if: always()
+        shell: pwsh
+        run: |
+          $diagnosticDir = Join-Path $env:RUNNER_TEMP "AiANStudioDiagnostics"
+          New-Item -ItemType Directory -Force -Path $diagnosticDir | Out-Null
+          $resultPath = Join-Path $diagnosticDir "nsis-inline-command-probe.txt"
+          $cacheRoot = Join-Path $env:LOCALAPPDATA "electron-builder\Cache\nsis@1.2.1"
+          $wrapper = Get-ChildItem -LiteralPath $cacheRoot -Filter "makensis.cmd" -Recurse -File -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+          if (-not $wrapper) {
+            "makensis.cmd was not found under $cacheRoot" | Set-Content -LiteralPath $resultPath
+            exit 0
+          }
+
+          $bundleRoot = Split-Path -Parent $wrapper.FullName
+          $compiler = Get-ChildItem -LiteralPath $bundleRoot -Filter "makensis.exe" -Recurse -File -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+          $probeScript = Join-Path $env:RUNNER_TEMP "AiANStudioNsisProbe.nsi"
+          $probeOutput = Join-Path $env:RUNNER_TEMP "AiANStudioNsisProbe.exe"
+          @"
+          OutFile "$probeOutput"
+          Section
+          SectionEnd
+          "@ | Set-Content -LiteralPath $probeScript -Encoding utf8
+
+          $env:NSISDIR = $bundleRoot
+          $probeArgs = @(
+            "-WX"
+            "-XVIProductVersion 1.0.3.0"
+            '-XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"'
+            $probeScript
+          )
+          @(
+            "NSIS bundle: $bundleRoot"
+            "Wrapper: $($wrapper.FullName)"
+            "Direct compiler: $(if ($compiler) { $compiler.FullName } else { 'not found' })"
+            'Probe arguments: -WX; -XVIProductVersion 1.0.3.0; -XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"; <probe-script>'
+          ) | Set-Content -LiteralPath $resultPath
+
+          foreach ($target in @($wrapper.FullName, $(if ($compiler) { $compiler.FullName })) | Where-Object { $_ }) {
+            Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+            "=== Running $target ===" | Add-Content -LiteralPath $resultPath
+            try {
+              $output = & $target @probeArgs 2>&1
+              $exitCode = $LASTEXITCODE
+              $output | Out-String | Add-Content -LiteralPath $resultPath
+              "Exit code: $exitCode" | Add-Content -LiteralPath $resultPath
+            } catch {
+              "Invocation exception: $($_.Exception.Message)" | Add-Content -LiteralPath $resultPath
+            }
+          }
+          Remove-Item -LiteralPath $probeScript, $probeOutput -Force -ErrorAction SilentlyContinue
+          Get-Content -LiteralPath $resultPath | ForEach-Object { Write-Host $_ }
+
       - name: Verify installer exists
         shell: pwsh
         run: |
