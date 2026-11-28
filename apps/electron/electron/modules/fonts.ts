@@ -188,14 +188,14 @@ const GOOGLE_FONTS_USER_AGENT =
 
 const getLatinWoff2Url = (stylesheet: string): string => {
   const latinBlock = stylesheet.match(
-    /\/\*\\s*latin\\s*\\*\/([\\s\\S]*?)(?=\/\\*\\s*[a-z-]+\\s*\\*\/|$)/i,
+    /\/\*\s*latin\s*\*\/([\s\S]*?)(?=\/\*\s*[a-z-]+\s*\*\/|$)/i,
   )?.[1];
   if (!latinBlock) {
     throw new Error("Google Fonts did not provide a Latin font subset.");
   }
 
   const match = latinBlock.match(
-    /src:\\s*url\\((https:\\/\\/fonts\\.gstatic\\.com\\/[^)\\s]+)\\)\\s*format\\(['"]woff2['"]\\)/i,
+    /src:\s*url\((https:\/\/fonts\.gstatic\.com\/[^)\s]+)\)\s*format\(['"]woff2['"]\)/i,
   );
   if (!match?.[1]) {
     throw new Error("Google Fonts did not provide a WOFF2 font file.");
