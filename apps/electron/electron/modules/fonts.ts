@@ -2,7 +2,7 @@
  * Font management module.
  * Extracted from electron/main.ts during God File decomposition.
  */
-import { app } from "electron";
+import { app, net } from "electron";
 import path from "node:path";
 import fs from "node:fs";
 import { registerSecureIpcHandler } from "./shared.ts";
@@ -158,6 +158,122 @@ const listDesktopCustomFonts = (): DesktopFontEntry[] => {
 };
 
 // ---------------------------------------------------------------------------
+// Optional recommended lettering pack (downloaded only after an explicit click)
+// ---------------------------------------------------------------------------
+
+interface RecommendedFontDefinition {
+  family: string;
+  googleFamily: string;
+  fileName: string;
+}
+
+interface RecommendedFontPackInstallResult {
+  installedFamilies: string[];
+  existingFamilies: string[];
+  failures: string[];
+}
+
+const RECOMMENDED_LETTERING_FONTS: readonly RecommendedFontDefinition[] = [
+  { family: "Comic Neue", googleFamily: "Comic Neue", fileName: "aian-lettering-comic-neue-regular.woff2" },
+  { family: "Patrick Hand", googleFamily: "Patrick Hand", fileName: "aian-lettering-patrick-hand-regular.woff2" },
+  { family: "Kalam", googleFamily: "Kalam", fileName: "aian-lettering-kalam-regular.woff2" },
+  { family: "Caveat", googleFamily: "Caveat", fileName: "aian-lettering-caveat-regular.woff2" },
+  { family: "Bangers", googleFamily: "Bangers", fileName: "aian-lettering-bangers-regular.woff2" },
+  { family: "Short Stack", googleFamily: "Short Stack", fileName: "aian-lettering-short-stack-regular.woff2" },
+];
+
+const MAX_RECOMMENDED_FONT_BYTES = 12 * 1024 * 1024;
+const GOOGLE_FONTS_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36";
+
+const getLatinWoff2Url = (stylesheet: string): string => {
+  const latinBlock = stylesheet.match(
+    /\/\*\\s*latin\\s*\\*\/([\\s\\S]*?)(?=\/\\*\\s*[a-z-]+\\s*\\*\/|$)/i,
+  )?.[1];
+  if (!latinBlock) {
+    throw new Error("Google Fonts did not provide a Latin font subset.");
+  }
+
+  const match = latinBlock.match(
+    /src:\\s*url\\((https:\\/\\/fonts\\.gstatic\\.com\\/[^)\\s]+)\\)\\s*format\\(['"]woff2['"]\\)/i,
+  );
+  if (!match?.[1]) {
+    throw new Error("Google Fonts did not provide a WOFF2 font file.");
+  }
+
+  const fontUrl = new URL(match[1]);
+  if (fontUrl.protocol !== "https:" || fontUrl.hostname !== "fonts.gstatic.com") {
+    throw new Error("Unexpected font download host.");
+  }
+  return fontUrl.toString();
+};
+
+const installRecommendedLetteringPack = async (): Promise<RecommendedFontPackInstallResult> => {
+  const fontsDir = ensureDesktopFontsDir();
+  const manifest = readDesktopFontsManifest();
+  const installedFamilies: string[] = [];
+  const existingFamilies: string[] = [];
+  const failures: string[] = [];
+
+  for (const font of RECOMMENDED_LETTERING_FONTS) {
+    try {
+      const filePath = path.join(fontsDir, font.fileName);
+      if (fs.existsSync(filePath)) {
+        const existing = fs.readFileSync(filePath);
+        if (existing.subarray(0, 4).toString("ascii") !== "wOF2") {
+          throw new Error("The cached font file is invalid. Remove it and try again.");
+        }
+        manifest[font.fileName] = { family: font.family };
+        existingFamilies.push(font.family);
+        continue;
+      }
+
+      const cssUrl = new URL("https://fonts.googleapis.com/css2");
+      cssUrl.searchParams.set("family", `${font.googleFamily}:wght@400`);
+      cssUrl.searchParams.set("display", "swap");
+      const cssResponse = await net.fetch(cssUrl, {
+        headers: { "User-Agent": GOOGLE_FONTS_USER_AGENT },
+      });
+      if (!cssResponse.ok) {
+        throw new Error(`Google Fonts stylesheet request failed (${cssResponse.status}).`);
+      }
+
+      const fontUrl = getLatinWoff2Url(await cssResponse.text());
+      const fontResponse = await net.fetch(fontUrl, {
+        headers: { "User-Agent": GOOGLE_FONTS_USER_AGENT },
+      });
+      if (!fontResponse.ok) {
+        throw new Error(`Font download failed (${fontResponse.status}).`);
+      }
+      const responseUrl = new URL(fontResponse.url || fontUrl);
+      if (responseUrl.protocol !== "https:" || responseUrl.hostname !== "fonts.gstatic.com") {
+        throw new Error("Unexpected font download redirect.");
+      }
+
+      const bytes = Buffer.from(await fontResponse.arrayBuffer());
+      if (
+        bytes.length < 256 ||
+        bytes.length > MAX_RECOMMENDED_FONT_BYTES ||
+        bytes.subarray(0, 4).toString("ascii") !== "wOF2"
+      ) {
+        throw new Error("Downloaded font failed WOFF2 validation.");
+      }
+
+      fs.writeFileSync(filePath, bytes, { flag: "wx" });
+      manifest[font.fileName] = { family: font.family };
+      installedFamilies.push(font.family);
+    } catch (error) {
+      failures.push(
+        `${font.family}: ${error instanceof Error ? error.message : "download failed"}`,
+      );
+    }
+  }
+
+  writeDesktopFontsManifest(manifest);
+  return { installedFamilies, existingFamilies, failures };
+};
+
+// ---------------------------------------------------------------------------
 // IPC handler setup
 // ---------------------------------------------------------------------------
 
@@ -170,6 +286,11 @@ const setupDesktopFontIpcHandlers = (): void => {
         custom: listDesktopCustomFonts(),
       };
     },
+  );
+
+  registerSecureIpcHandler<RecommendedFontPackInstallResult>(
+    "desktop-api:fonts:install-recommended",
+    async () => installRecommendedLetteringPack(),
   );
 
   registerSecureIpcHandler<{ entry: DesktopFontEntry }>(
@@ -245,4 +366,7 @@ export {
   listDesktopSystemFonts,
   listDesktopCustomFonts,
   setupDesktopFontIpcHandlers,
+  installRecommendedLetteringPack,
+  getLatinWoff2Url,
+  RECOMMENDED_LETTERING_FONTS,
 };
