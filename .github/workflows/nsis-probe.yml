@@ -250,3 +250,61 @@ jobs:
           });
           '@ | Set-Content -LiteralPath $scriptPath -Encoding utf8
           node $scriptPath
+      - name: Reproduce generated electron-builder flag header (first 44 lines)
+        shell: pwsh
+        run: |
+          $includeDir = Join-Path $env:RUNNER_TEMP "electron-builder-nsis-include"
+          New-Item -ItemType Directory -Force -Path $includeDir | Out-Null
+          $stdUtilsUrl = "https://raw.githubusercontent.com/electron-userland/electron-builder/f979f0e793005734a2b86649a9c6eddc1b835fc4/packages/app-builder-lib/templates/nsis/include/StdUtils.nsh"
+          $stdUtilsPath = Join-Path $includeDir "StdUtils.nsh"
+          Invoke-WebRequest -Uri $stdUtilsUrl -OutFile $stdUtilsPath
+
+          $scriptPath = Join-Path $env:RUNNER_TEMP "nsis-flag-header-probe.cjs"
+          @'
+          const path = require("node:path");
+          const { spawn } = require(path.join(process.env.RUNNER_TEMP, "nsis-cross-spawn", "node_modules", "cross-spawn"));
+          const includeDir = path.join(process.env.RUNNER_TEMP, "electron-builder-nsis-include");
+          const stdUtils = path.join(includeDir, "StdUtils.nsh");
+          const flags = ["updated", "force-run", "keep-shortcuts", "no-desktop-shortcut", "delete-app-data", "allusers", "currentuser"];
+          const lines = [
+            '!include "' + stdUtils + '"',
+            '!addincludedir "' + includeDir + '"',
+          ];
+          function variableName(flag) {
+            if (flag === "allusers") return "isForAllUsers";
+            if (flag === "currentuser") return "isForCurrentUser";
+            return "is" + flag[0].toUpperCase() + flag.substring(1).replace(/[-]+(\w|$)/g, (_, c) => c.toUpperCase());
+          }
+          for (const flag of flags) {
+            const variable = variableName(flag);
+            lines.push(
+              '!macro _' + variable + ' _a _b _t _f',
+              '  $\\{StdUtils.TestParameter} $R9 "' + flag + '"',
+              '  StrCmp "$R9" "true" `$\\{_t}` `$\\{_f}`',
+              '!macroend',
+              '!define ' + variable + ' `"" ' + variable + ' ""`',
+              ''
+            );
+          }
+          const script = lines.join("\n");
+          console.log("Generated header lines:", lines.length);
+          lines.forEach((line, i) => console.log(String(i + 1).padStart(2, "0") + ": " + line));
+          const out = path.join(process.env.RUNNER_TEMP, "nsis-flag-header-probe.exe");
+          const args = ["-V4", "-INPUTCHARSET", "UTF8", '-XOutFile "' + out + '"', "-"];
+          for (const tool of [process.env.NSIS_EXE, process.env.NSIS_CMD]) {
+            await new Promise(resolve => {
+              console.log("=== HEADER TEST " + path.basename(tool) + " ===");
+              const child = spawn(tool, args, {
+                cwd: path.dirname(process.env.NSIS_CMD),
+                env: { ...process.env, NSISDIR: path.dirname(process.env.NSIS_EXE) },
+                stdio: ["pipe", "pipe", "pipe"],
+              });
+              child.stdout.on("data", chunk => process.stdout.write(chunk));
+              child.stderr.on("data", chunk => process.stderr.write(chunk));
+              child.on("error", err => { console.error(err); resolve(); });
+              child.on("close", code => { console.log("HEADER_EXIT=" + code); resolve(); });
+              child.stdin.end(script);
+            });
+          }
+          '@ | Set-Content -LiteralPath $scriptPath -Encoding utf8
+          node $scriptPath
