@@ -116,7 +116,7 @@ jobs:
           SectionEnd
           "@ | Set-Content -LiteralPath $probeScript -Encoding utf8
 
-          $env:NSISDIR = $bundleRoot
+          $env:NSISDIR = Join-Path $bundleRoot "windows"
           $probeArgs = @(
             "-WX"
             "-XVIProductVersion 1.0.3.0"
