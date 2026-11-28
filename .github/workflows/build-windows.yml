@@ -65,6 +65,30 @@ jobs:
           DEBUG: electron-builder:7z
         run: npx --yes electron-builder@26.17.0 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.directories.output=release-desktop/ci
 
+      - name: Capture generated NSIS script for diagnostics
+        if: always()
+        shell: pwsh
+        run: |
+          $debugFile = "apps/electron/release-desktop/ci/builder-debug.yml"
+          $diagnosticDir = Join-Path $env:RUNNER_TEMP "AiANStudioDiagnostics"
+          New-Item -ItemType Directory -Force -Path $diagnosticDir | Out-Null
+          if (Test-Path -LiteralPath $debugFile -PathType Leaf) {
+            Copy-Item -LiteralPath $debugFile -Destination (Join-Path $diagnosticDir "builder-debug.yml") -Force
+            $lines = Get-Content -LiteralPath $debugFile
+            Write-Host "=== Generated NSIS script markers ==="
+            $hits = Select-String -Path $debugFile -Pattern '^\s*script:'
+            foreach ($hit in $hits) {
+              $start = [Math]::Max(0, $hit.LineNumber - 1)
+              $end = [Math]::Min($lines.Count - 1, $start + 65)
+              Write-Host ("--- builder-debug.yml lines {0}-{1} ---" -f ($start + 1), ($end + 1))
+              for ($i = $start; $i -le $end; $i++) {
+                Write-Host $lines[$i]
+              }
+            }
+          } else {
+            Write-Warning "electron-builder did not leave builder-debug.yml at the expected output path."
+          }
+
       - name: Verify installer exists
         shell: pwsh
         run: |
