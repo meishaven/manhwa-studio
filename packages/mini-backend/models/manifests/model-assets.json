@@ -893,13 +893,20 @@
           "path": "model/rec_korean_hw.onnx",
           "sha256": "30b50029ba534c22ee34b4a250f7cd79b6a74ff1439e6487835520710fbb314b",
           "size": 14791084,
-          "url": "https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/e28b61b77df91aa024f9bbf5af962289ad0a8fa8/model/rec_korean_hw.onnx"
+          "urls": [
+            "https://huggingface.co/Rebeccaaaaaaaa/korean-handwriting-rec/resolve/e28b61b77df91aa024f9bbf5af962289ad0a8fa8/model/rec_korean_hw.onnx",
+            "https://raw.githubusercontent.com/VerifiedIdiot/korean-handwriting-rec/394816989a52e38a34f28e8a760ee8520011856d/model/rec_korean_hw.onnx",
+            "https://github.com/VerifiedIdiot/korean-handwriting-rec/raw/394816989a52e38a34f28e8a760ee8520011856d/model/rec_korean_hw.onnx"
+          ]
         },
         {
           "path": "model/ppocrv5_korean_dict.txt",
           "sha256": "94fc752de57272187764adaee70f02370ab6567feb9ea8ca0a03270835c707b1",
           "size": 47459,
-          "url": "https://raw.githubusercontent.com/VerifiedIdiot/korean-handwriting-rec/394816989a52e38a34f28e8a760ee8520011856d/model/ppocrv5_korean_dict.txt"
+          "urls": [
+            "https://raw.githubusercontent.com/VerifiedIdiot/korean-handwriting-rec/394816989a52e38a34f28e8a760ee8520011856d/model/ppocrv5_korean_dict.txt",
+            "https://github.com/VerifiedIdiot/korean-handwriting-rec/raw/394816989a52e38a34f28e8a760ee8520011856d/model/ppocrv5_korean_dict.txt"
+          ]
         }
       ],
       "totalBytes": 19658119
