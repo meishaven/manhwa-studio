@@ -63,31 +63,78 @@ jobs:
         # Use the fixed v26 builder and the newer NSIS 3.12 toolset.
         env:
           DEBUG: electron-builder*
-        run: npx --yes electron-builder@26.17.0 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.directories.output=release-desktop/ci
+        run: npx --yes electron-builder@26.18.1 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.directories.output=release-desktop/ci
 
       - name: Capture generated NSIS script for diagnostics
         if: always()
         shell: pwsh
         run: |
-          $debugFile = "apps/electron/release-desktop/ci/builder-debug.yml"
+          $searchRoot = "apps/electron/release-desktop"
           $diagnosticDir = Join-Path $env:RUNNER_TEMP "AiANStudioDiagnostics"
           New-Item -ItemType Directory -Force -Path $diagnosticDir | Out-Null
-          if (Test-Path -LiteralPath $debugFile -PathType Leaf) {
-            Copy-Item -LiteralPath $debugFile -Destination (Join-Path $diagnosticDir "builder-debug.yml") -Force
-            $lines = Get-Content -LiteralPath $debugFile
-            Write-Host "=== Generated NSIS script markers ==="
-            $hits = Select-String -Path $debugFile -Pattern '^\s*(commands|script):'
-            foreach ($hit in $hits) {
-              $start = [Math]::Max(0, $hit.LineNumber - 1)
-              $window = if ($hit.Matches[0].Groups[1].Value -eq "commands") { 35 } else { 65 }
-              $end = [Math]::Min($lines.Count - 1, $start + $window)
-              Write-Host ("--- builder-debug.yml lines {0}-{1} ---" -f ($start + 1), ($end + 1))
-              for ($i = $start; $i -le $end; $i++) {
-                Write-Host $lines[$i]
+          $debugFiles = @(Get-ChildItem -LiteralPath $searchRoot -Filter "builder-debug.yml" -Recurse -File -ErrorAction SilentlyContinue)
+          if ($debugFiles.Count -gt 0) {
+            $debugIndex = 0
+            foreach ($debugFile in $debugFiles) {
+              Write-Host "Found electron-builder debug file: $($debugFile.FullName)"
+              Copy-Item -LiteralPath $debugFile.FullName -Destination (Join-Path $diagnosticDir ("builder-debug-" + $debugIndex + ".yml")) -Force
+              $debugIndex++
+              $lines = Get-Content -LiteralPath $debugFile.FullName
+              $hits = Select-String -Path $debugFile.FullName -Pattern '^\s*(commands|script):'
+              foreach ($hit in $hits) {
+                $startLine = [Math]::Max(0, $hit.LineNumber - 1)
+                $window = if ($hit.Matches[0].Groups[1].Value -eq "commands") { 45 } else { 80 }
+                $endLine = [Math]::Min($lines.Count - 1, $startLine + $window)
+                Write-Host ("--- builder-debug lines {0}-{1} ---" -f ($startLine + 1), ($endLine + 1))
+                for ($line = $startLine; $line -le $endLine; $line++) {
+                  Write-Host $lines[$line]
+                }
               }
             }
           } else {
-            Write-Warning "electron-builder did not leave builder-debug.yml at the expected output path."
+            Write-Warning "builder-debug.yml was not found under $searchRoot."
+            "builder-debug.yml was not found under $searchRoot." |
+              Set-Content -LiteralPath (Join-Path $diagnosticDir "builder-debug-missing.txt")
+            Get-ChildItem -LiteralPath $searchRoot -Recurse -File -ErrorAction SilentlyContinue |
+              Select-Object -First 100 -ExpandProperty FullName |
+              Set-Content -LiteralPath (Join-Path $diagnosticDir "release-output-file-list.txt")
+          }
+
+          # Re-run the version-resource commands in isolation to identify which
+          # makensis command-line argument fails string parsing.
+          $cacheRoot = Join-Path $env:LOCALAPPDATA "electron-builder\Cache"
+          $makensis = Get-ChildItem -LiteralPath $cacheRoot -Filter "makensis.cmd" -Recurse -File -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if ($makensis) {
+            $probeScript = Join-Path $env:RUNNER_TEMP "AiANStudio-nsis-command-probe.nsi"
+            @'
+          OutFile "$TEMP\AiANStudio-nsis-command-probe.exe"
+          Unicode true
+          Section
+          SectionEnd
+          '@ | Set-Content -LiteralPath $probeScript -Encoding utf8
+            $probeCommands = @(
+              '-XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"',
+              '-XVIAddVersionKey /LANG=1033 ProductVersion "1.0.3"',
+              '-XVIAddVersionKey /LANG=1033 LegalCopyright "Copyright © 2026 AiAN Studio"',
+              '-XVIAddVersionKey /LANG=1033 FileDescription "AiAN Studio - local-first manhwa translation and scanlation workspace"',
+              '-XVIAddVersionKey /LANG=1033 FileVersion "1.0.3"',
+              '-XVIAddVersionKey /LANG=1033 CompanyName "AiAN Studio"'
+            )
+            foreach ($probeCommand in $probeCommands) {
+              Write-Host ("=== NSIS argument probe: {0} ===" -f $probeCommand)
+              try {
+                $probeOutput = & $makensis.FullName -WX -INPUTCHARSET UTF8 $probeCommand $probeScript 2>&1
+                $probeExit = $LASTEXITCODE
+                $probeOutput | Select-Object -Last 12 | ForEach-Object { Write-Host $_ }
+                Write-Host ("Probe exit code: {0}" -f $probeExit)
+              } catch {
+                Write-Warning ("Probe invocation failed: {0}" -f $_.Exception.Message)
+              }
+            }
+          } else {
+            Write-Warning "makensis.cmd was not found in the electron-builder cache; argument probes were skipped."
           }
 
       - name: Verify installer exists
