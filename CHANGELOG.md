@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-11-28
+
+### Added
+
+- Optional Korean Handwriting OCR v1.2, a CPU-capable PP-OCRv5 ONNX recognizer with its matching extended Korean dictionary. It remains optional and does not change Korean Auto's default model.
+- One-click offline Lettering Font Pack with Comic Neue, Patrick Hand, Kalam, Caveat, Bangers and Short Stack. Fonts are stored app-locally and downloaded only when requested.
+
+### Fixed
+
+- PaddleOCR-VL 1.5 dependency compatibility by requiring Transformers 5.x.
+- Discord idle Rich Presence now displays “Deep Diving”.
+
+### Notes
+
+- Korean handwriting OCR is experimental for manhwa bubbles; its upstream benchmark covers handwriting and forms, not comic lettering.
+- Existing OCR model choices and the Korean Auto default remain unchanged.
+
 ## [1.0.2] - 2026-11-28
 
 ### Added
@@ -577,7 +594,7 @@ that drives the release steps landed alongside.
   ([`e884dc9`](https://github.com/klaus-2/koma-studio/commit/e884dc9),
   [`d4f5548`](https://github.com/klaus-2/koma-studio/commit/d4f5548))
 
-## [1.0.3] - 2026-10-02
+## Legacy release history: 1.0.3 - 2026-10-02 (pre-AiAN version sequence)
 
 14 commits since v1.0.2, and this time they are in the Rust side of the Tauri
 shell rather than the Python side. Most of it is input validation and error

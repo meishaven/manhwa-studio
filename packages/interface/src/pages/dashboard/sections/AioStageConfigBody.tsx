@@ -1,6 +1,7 @@
 import React, { memo, useMemo, useState } from 'react';
 import { useThemeStore } from '@koma/ui/stores/theme-store';
-import { HardDrive, Info } from 'lucide-react';
+import { desktopBridge } from '@/lib/desktop-bridge';
+import { Download, HardDrive, Info } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@koma/ui/components/popover';
 import type {
   ApplyStyleOptions,
@@ -150,6 +151,40 @@ export default memo(function AioStageConfigBody({
   const skin = aioPanelClasses(noir);
 
   const [applyStyleOpen, setApplyStyleOpen] = useState(false);
+  const [fontPackInstalling, setFontPackInstalling] = useState(false);
+  const [fontPackStatus, setFontPackStatus] = useState<string | null>(null);
+
+  const installLetteringFontPack = async (): Promise<void> => {
+    const fontsApi = desktopBridge.desktop?.api?.fonts;
+    if (!fontsApi?.installRecommendedPack) {
+      setFontPackStatus('Font packs are available in the Windows desktop app.');
+      return;
+    }
+
+    setFontPackInstalling(true);
+    setFontPackStatus(null);
+    try {
+      const result = await fontsApi.installRecommendedPack();
+      await loadRenderFontCatalog();
+      const availableCount =
+        result.installedFamilies.length + result.existingFamilies.length;
+      if (result.failures.length > 0) {
+        setFontPackStatus(
+          `Added ${availableCount} of 6 fonts. ${result.failures.length} could not be downloaded.`,
+        );
+      } else {
+        setFontPackStatus(
+          `Lettering pack ready: ${availableCount} fonts are available offline.`,
+        );
+      }
+    } catch (error) {
+      setFontPackStatus(
+        error instanceof Error ? error.message : 'Could not install the lettering font pack.',
+      );
+    } finally {
+      setFontPackInstalling(false);
+    }
+  };
   const [applyAttributes, setApplyAttributes] = useState<
     Record<RenderStyleAttribute, boolean>
   >({
@@ -697,6 +732,16 @@ export default memo(function AioStageConfigBody({
                 ? t('dashboard.typo.fontImporting')
                 : t('dashboard.typo.importFont')}
             </button>
+            <button
+              type="button"
+              className={skin.actionButton}
+              onClick={() => void installLetteringFontPack()}
+              disabled={!isDesktopRuntime || fontPackInstalling}
+              title="Download six recommended comic lettering fonts for offline use"
+            >
+              <Download size={12} />
+              {fontPackInstalling ? 'Installing pack…' : 'Lettering Font Pack'}
+            </button>
             <input
               ref={fontCatalogInputRef}
               type="file"
@@ -710,6 +755,11 @@ export default memo(function AioStageConfigBody({
           {fontCatalogError && (
             <p className="koma-aio-hint" style={{ color: '#fda4af' }}>
               {fontCatalogError}
+            </p>
+          )}
+          {fontPackStatus && (
+            <p className="koma-aio-hint" role="status">
+              {fontPackStatus}
             </p>
           )}
 

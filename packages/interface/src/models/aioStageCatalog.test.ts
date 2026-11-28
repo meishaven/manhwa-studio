@@ -184,6 +184,34 @@ describe('isStageOptionSelectable', () => {
 });
 
 describe('buildAioStageCatalog', () => {
+  it('exposes both lightweight Korean PP-OCRv5 models only for Korean source text', () => {
+    const catalog = buildAioStageCatalog({ sourceLanguage: 'ko' });
+    const standard = catalog.recognizeText.find((option) => option.key === 'paddleocr_ko_v5');
+    const handwriting = catalog.recognizeText.find((option) => option.key === 'paddleocr_ko_handwriting');
+
+    expect(standard).toBeDefined();
+    expect(handwriting).toBeDefined();
+    expect(ocrStageOptionSupportsLanguage(standard!, 'ko')).toBe(true);
+    expect(ocrStageOptionSupportsLanguage(handwriting!, 'ko')).toBe(true);
+    expect(ocrStageOptionSupportsLanguage(standard!, 'ja')).toBe(false);
+    expect(ocrStageOptionSupportsLanguage(handwriting!, 'ja')).toBe(false);
+    expect(isStageOptionSelectable(standard, {})).toBe(false);
+    expect(isStageOptionSelectable(handwriting, {})).toBe(false);
+
+    const installedEntries: LocalModelEntries = {
+      paddleocr_ko_v5: {
+        status: 'installed',
+        model: { id: 'paddleocr_ko_v5', name: 'PaddleOCR v5 Korean Mobile' },
+      },
+      paddleocr_ko_handwriting: {
+        status: 'installed',
+        model: { id: 'paddleocr_ko_handwriting', name: 'Korean Handwriting OCR v1.2' },
+      },
+    };
+    expect(isStageOptionSelectable(standard, installedEntries)).toBe(true);
+    expect(isStageOptionSelectable(handwriting, installedEntries)).toBe(true);
+  });
+
   it('never offers the unimplemented sam2_text segmentation engine', () => {
     const catalog = buildAioStageCatalog({ sourceLanguage: 'ja' });
 

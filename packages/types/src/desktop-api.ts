@@ -590,6 +590,7 @@ export const desktopCommandChannels = {
       import: "desktop-api:fonts:import",
       install: "desktop-api:fonts:install",
       uninstall: "desktop-api:fonts:uninstall",
+      installRecommendedPack: "desktop-api:fonts:install-recommended",
     },
     llmProfiles: {
       list: "desktop-api:llm-profiles:list",
@@ -745,6 +746,12 @@ export interface DesktopApiNamespace {
     import(payload: FontImportPayload): Promise<unknown>;
     install(payload: FontInstallPayload): Promise<unknown>;
     uninstall(payload: FontUninstallPayload): Promise<unknown>;
+    /** Optional Electron-only convenience for the app-local lettering pack. */
+    installRecommendedPack?(): Promise<{
+      installedFamilies: string[];
+      existingFamilies: string[];
+      failures: string[];
+    }>;
   };
   llmProfiles: {
     list(userId: string): Promise<unknown>;

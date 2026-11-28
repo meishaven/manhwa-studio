@@ -164,11 +164,11 @@ const DISCORD_ACTIVITY_PRESETS: Record<DiscordActivityPreset, {
   },
   idle: {
     details: "AiAN Studio",
-    state: "Idle",
+    state: "Deep Diving",
     largeImageKey: "aian_logo",
     largeImageText: "AiAN Studio",
     smallImageKey: "idle",
-    smallImageText: "Idle",
+    smallImageText: "Deep Diving",
   },
   workspace_idle: {
     details: "Workspace",

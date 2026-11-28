@@ -46,6 +46,7 @@ from models.ocr.paddleocr import (
     PPOCRV5EnglishRecEngine,
     PPOCRV5LatinRecEngine,
     PPOCRV5KoreanRecEngine,
+    PPOCRV5KoreanHandwritingRecEngine,
     PPOCRV5RecEngine,
 )
 from models.ocr.paddleocr.storage import (
@@ -119,6 +120,7 @@ _RUNTIME_READY: Mapping[str, _ReadyCheck] = {
     "paddleocr_ch_v5": _language_agnostic(lambda: paddleocr_runtime_ready("paddleocr_ch_v5")),
     "paddleocr_en_v5": _language_agnostic(lambda: paddleocr_runtime_ready("paddleocr_en_v5")),
     "paddleocr_ko_v5": _language_agnostic(lambda: paddleocr_runtime_ready("paddleocr_ko_v5")),
+    "paddleocr_ko_handwriting": _language_agnostic(lambda: paddleocr_runtime_ready("paddleocr_ko_handwriting")),
     "easyocr": _easyocr_ready,
     "pororo": _pororo_ready,
     "paddleocr_vl_manga": _with_torch(paddleocr_vl_manga_runtime_ready),
@@ -164,6 +166,8 @@ _SPECS: tuple[_OcrModelSpec, ...] = (
                   "High for English", "English OCR with en_PP-OCRv5_mobile_rec (updated model)"),
     _OcrModelSpec("paddleocr_ko_v5", "PaddleOCR v5 Korean Mobile (ONNX)", ("ko",), "cpu_gpu",
                   "Korean text recognition", "Lightweight Korean, English and number recognizer using ONNX Runtime."),
+    _OcrModelSpec("paddleocr_ko_handwriting", "Korean Handwriting OCR v1.2 (PP-OCRv5 ONNX)", ("ko",), "cpu_gpu",
+                  "Experimental Korean handwriting recognition", "Optional local CPU ONNX recognizer fine-tuned on Korean handwriting with the matching 11,947-character Korean dictionary; test against comic bubbles before relying on it."),
     _OcrModelSpec("easyocr", "EasyOCR", ("en", "ko", "ja", "zh", "zh-cn", "zh-tw", "ru"), "cpu_gpu",
                   "Fallback", "Local multi-language OCR"),
     _OcrModelSpec("pororo", "Pororo OCR", ("ko",), "cpu_gpu", "Alta para coreano",
@@ -351,6 +355,9 @@ def _build_ocr_engine(model_key: str, device_info: DeviceInfo, language: str) ->
     if model_key == "paddleocr_ko_v5":
         model_dir = resolve_paddleocr_model_dir("paddleocr_ko_v5")
         return PPOCRV5KoreanRecEngine(providers=providers, model_dir=model_dir)
+    if model_key == "paddleocr_ko_handwriting":
+        model_dir = resolve_paddleocr_model_dir("paddleocr_ko_handwriting")
+        return PPOCRV5KoreanHandwritingRecEngine(providers=providers, model_dir=model_dir)
     if model_key == "paddleocr_latin_v5":
         model_dir = resolve_paddleocr_model_dir("paddleocr_latin_v5")
         return PPOCRV5LatinRecEngine(providers=providers, model_dir=model_dir)

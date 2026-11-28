@@ -3874,6 +3874,10 @@ export const enMessages = {
     'Local OCR model for Chinese in the AIO pipeline.',
   'model.paddleocr_en_v5.description':
     'Local OCR model focused on English for the AIO pipeline.',
+  'model.paddleocr_ko_v5.description':
+    'Lightweight Korean PP-OCRv5 recognizer. Runs locally through ONNX Runtime on CPU.',
+  'model.paddleocr_ko_handwriting.description':
+    'Experimental Korean handwriting-tuned PP-OCRv5 recognizer. Uses a matching 11,947-character dictionary and needs real manhwa bubble testing.',
   'model.easyocr.description':
     'Multi-language local OCR with on-demand installation in the app model directory.',
   'model.pororo.description': 'Local OCR model for Korean in the AIO pipeline.',

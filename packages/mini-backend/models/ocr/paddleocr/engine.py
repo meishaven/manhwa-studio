@@ -850,3 +850,28 @@ class PPOCRV5KoreanRecEngine(PPOCRV5RecEngine):
             model_dir=model_dir,
             model_id="paddleocr_ko_v5",
         )
+
+
+class PPOCRV5KoreanHandwritingRecEngine(PPOCRV5RecEngine):
+    """Optional Korean recognizer fine-tuned for handwriting and stylized text."""
+
+    key = "paddleocr_ko_handwriting"
+    name = "Korean Handwriting OCR (PP-OCRv5 ONNX)"
+
+    def __init__(
+        self,
+        providers: Sequence[OnnxProviderSpec] | None = None,
+        expansion_percentage: int = 5,
+        batch_size: int = 8,
+        model_dir: str | Path | None = None,
+    ) -> None:
+        super().__init__(
+            providers=providers,
+            expansion_percentage=expansion_percentage,
+            batch_size=batch_size,
+            rec_model_filename="korean_handwriting_rec_v1.onnx",
+            dict_filename="ppocrv5_korean_dict.txt",
+            det_model_filename="ch_PP-OCRv5_mobile_det.onnx",
+            model_dir=model_dir,
+            model_id="paddleocr_ko_handwriting",
+        )

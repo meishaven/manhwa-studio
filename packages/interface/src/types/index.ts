@@ -161,6 +161,11 @@ export interface IDesktopFontsApiBridge {
   }) => Promise<{
     entry: IDesktopFontEntry;
   }>;
+  installRecommendedPack: () => Promise<{
+    installedFamilies: string[];
+    existingFamilies: string[];
+    failures: string[];
+  }>;
 }
 
 export interface IDesktopLlmProfile {
