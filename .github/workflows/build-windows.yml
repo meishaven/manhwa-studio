@@ -335,7 +335,7 @@ jobs:
         with:
           name: AiAN-Studio-Installer-Diagnostics
           path: |
-            ${{ runner.temp }}/AiANStudioDiagnostics/*.txt
+            ${{ runner.temp }}/AiANStudioDiagnostics/*
           if-no-files-found: warn
           retention-days: 14
 
