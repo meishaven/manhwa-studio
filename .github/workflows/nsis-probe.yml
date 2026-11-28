@@ -75,6 +75,11 @@ jobs:
               Write-Warning "$kind invocation exception: $($_.Exception.Message)"
             }
           }
+          # The CMD wrapper is expected to fail this PowerShell argument-marshalling
+          # reproduction; keep the diagnostic step green so the Node cross-spawn
+          # test below can determine whether electron-builder's actual launcher fails.
+          exit 0
+
       - name: Install electron-builder's cross-spawn
         shell: pwsh
         run: npm install --prefix (Join-Path $env:RUNNER_TEMP "nsis-cross-spawn") --no-audit --no-fund cross-spawn@7.0.6
