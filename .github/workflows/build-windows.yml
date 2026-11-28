@@ -130,7 +130,9 @@ jobs:
             'Probe arguments: -WX; -XVIProductVersion 1.0.3.0; -XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"; <probe-script>'
           ) | Set-Content -LiteralPath $resultPath
 
-          foreach ($target in @($wrapper.FullName, $(if ($compiler) { $compiler.FullName })) | Where-Object { $_ }) {
+          $targets = @($wrapper.FullName)
+          if ($compiler) { $targets += $compiler.FullName }
+          foreach ($target in $targets) {
             Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
             "=== Running $target ===" | Add-Content -LiteralPath $resultPath
             try {
