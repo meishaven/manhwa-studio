@@ -62,7 +62,7 @@ jobs:
         working-directory: apps/electron
         # Use the fixed v26 builder and the newer NSIS 3.12 toolset.
         env:
-          DEBUG: electron-builder:7z
+          DEBUG: electron-builder*
         run: npx --yes electron-builder@26.17.0 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.directories.output=release-desktop/ci
 
       - name: Capture generated NSIS script for diagnostics
