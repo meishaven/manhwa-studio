@@ -144,3 +144,102 @@ jobs:
           });
           '@ | Set-Content -LiteralPath $scriptPath -Encoding utf8
           node $scriptPath
+      - name: Reproduce the complete electron-builder NSIS argument list
+        shell: pwsh
+        run: |
+          $scriptPath = Join-Path $env:RUNNER_TEMP "nsis-full-builder-args.cjs"
+          @'
+          const path = require("node:path");
+          const { spawn } = require(path.join(process.env.RUNNER_TEMP, "nsis-cross-spawn", "node_modules", "cross-spawn"));
+          const root = process.cwd();
+          const projectDir = path.join(root, "apps", "electron");
+          const buildResources = path.join(projectDir, "resources");
+          const icon = path.join(buildResources, "windows", "icon.ico");
+          const out = path.join(process.env.RUNNER_TEMP, "AiANStudio-full-args.exe");
+          const appArchive = path.join(projectDir, "release-desktop", "ci", "@komaelectron-1.0.3-x64.nsis.7z");
+          const uninstaller = path.join(projectDir, "release-desktop", "ci", "AiAN-Studio-1.0.3-win-x64.__uninstaller.exe");
+          const definitions = [
+            "-DAPP_ID=com.aian-studio.desktop",
+            "-DAPP_GUID=9bf45d95-fc4b-5ead-9091-a5c0c4e44088",
+            "-DUNINSTALL_APP_KEY=9bf45d95-fc4b-5ead-9091-a5c0c4e44088",
+            "-DPRODUCT_NAME=AiAN Studio",
+            "-DPRODUCT_FILENAME=AiAN Studio",
+            "-DAPP_FILENAME=AiAN Studio",
+            "-DAPP_DESCRIPTION=AiAN Studio - local-first manhwa translation and scanlation workspace",
+            "-DVERSION=1.0.3",
+            "-DPROJECT_DIR=" + projectDir,
+            "-DBUILD_RESOURCES_DIR=" + buildResources,
+            "-DAPP_PACKAGE_NAME=@koma\\electron",
+            "-DUNINSTALL_URL_HELP=https://github.com/meishaven/manhwa-studio",
+            "-DUNINSTALL_URL_INFO_ABOUT=https://github.com/meishaven/manhwa-studio",
+            "-DUNINSTALL_URL_UPDATE_INFO=https://github.com/meishaven/manhwa-studio",
+            "-DUNINSTALL_URL_README=https://github.com/meishaven/manhwa-studio",
+            "-DMUI_ICON=" + icon,
+            "-DMUI_UNICON=" + icon,
+            "-DAPP_64=" + appArchive,
+            "-DAPP_64_NAME=@komaelectron-1.0.3-x64.nsis.7z",
+            "-DAPP_64_HASH=12CBC39E84BB59EE433564D75E761F3728E4F054936029D647C1009D6EC4879C1EAC077682D96A11871B8F559445C0497A4887E5EE9A72231A084C6A555BBFB0",
+            "-DAPP_64_UNPACKED_SIZE=1647264",
+            "-DCOMPANY_NAME=AiAN Studio",
+            "-DAPP_INSTALLER_STORE_FILE=@komaelectron-updater\\installer.exe",
+            "-DCOMPRESSION_METHOD=7z",
+            "-DMULTIUSER_INSTALLMODE_ALLOW_ELEVATION",
+            "-DINSTALL_MODE_PER_ALL_USERS",
+            "-DINSTALL_MODE_PER_ALL_USERS_REQUIRED",
+            "-DallowToChangeInstallationDirectory",
+            "-DSHORTCUT_NAME=AiAN Studio",
+            "-DUNINSTALL_DISPLAY_NAME=AiAN Studio 1.0.3",
+            "-DRECREATE_DESKTOP_SHORTCUT",
+            '-DMUI_WELCOMEFINISHPAGE_BITMAP=${NSISDIR}\\Contrib\\Graphics\\Wizard\\nsis3-metro.bmp',
+            '-DMUI_UNWELCOMEFINISHPAGE_BITMAP=${NSISDIR}\\Contrib\\Graphics\\Wizard\\nsis3-metro.bmp',
+            "-DUNINSTALLER_ICON=" + icon,
+            "-DESTIMATED_SIZE=1647263",
+            "-DBUILD_UNINSTALLER",
+            "-DUNINSTALLER_OUT_FILE=" + uninstaller,
+          ];
+          const commands = [
+            '-XOutFile "' + out + '"',
+            "-XVIProductVersion 1.0.3.0",
+            '-XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"',
+            '-XVIAddVersionKey /LANG=1033 ProductVersion "1.0.3"',
+            '-XVIAddVersionKey /LANG=1033 LegalCopyright "Copyright © 2026 AiAN Studio"',
+            '-XVIAddVersionKey /LANG=1033 FileDescription "AiAN Studio - local-first manhwa translation and scanlation workspace"',
+            '-XVIAddVersionKey /LANG=1033 FileVersion "1.0.3"',
+            '-XVIAddVersionKey /LANG=1033 CompanyName "AiAN Studio"',
+            "-XUnicode true",
+          ];
+          const args = ["-WX", "-INPUTCHARSET", "UTF8", ...definitions, ...commands, "-"];
+          console.log("Total CLI args:", args.length);
+          async function run(label, command) {
+            return new Promise(resolve => {
+              console.log("=== FULL BUILDER ARGS " + label + " ===");
+              const child = spawn(command, args, {
+                cwd: projectDir,
+                env: { ...process.env, NSISDIR: path.dirname(process.env.NSIS_EXE) },
+                stdio: ["pipe", "pipe", "pipe"],
+              });
+              child.stdout.on("data", chunk => process.stdout.write(chunk));
+              child.stderr.on("data", chunk => process.stderr.write(chunk));
+              child.on("error", error => {
+                console.error(label + " spawn error:", error);
+                resolve(false);
+              });
+              child.on("close", code => {
+                console.log(label + " exit code:", code);
+                resolve(code === 0);
+              });
+              child.stdin.end("Section\nSectionEnd\n");
+            });
+          }
+          (async () => {
+            const exeOk = await run("makensis.exe", process.env.NSIS_EXE);
+            const cmdOk = await run("makensis.cmd", process.env.NSIS_CMD);
+            console.log("FULL_EXE_ARGS_OK=" + exeOk);
+            console.log("FULL_CMD_ARGS_OK=" + cmdOk);
+            if (!exeOk || !cmdOk) process.exitCode = 1;
+          })().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          '@ | Set-Content -LiteralPath $scriptPath -Encoding utf8
+          node $scriptPath
