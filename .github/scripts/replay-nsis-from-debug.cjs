@@ -119,7 +119,8 @@ async function main() {
   const outputPath = path.join(process.env.RUNNER_TEMP, "AiAN-Studio-NSIS-replay.exe");
   const uninstallerPath = path.join(process.env.RUNNER_TEMP, "AiAN-Studio-NSIS-replay.__uninstaller.exe");
   const cacheRoot = path.join(process.env.LOCALAPPDATA, "electron-builder", "Cache", "nsis@1.2.1");
-  const bundleDir = fs.readdirSync(cacheRoot).map(name => path.join(cacheRoot, name)).find(dir => fs.existsSync(path.join(dir, "makensis.cmd")));
+  const bundleCandidates = fs.readdirSync(cacheRoot).map(name => path.join(cacheRoot, name)).filter(dir => fs.existsSync(path.join(dir, "makensis.cmd")));
+  const bundleDir = bundleCandidates.find(dir => path.basename(dir).includes("wfwns")) || bundleCandidates[0];
   if (!bundleDir) throw new Error("Could not locate the same electron-builder NSIS cache bundle.");
   const makensis = path.join(bundleDir, "makensis.cmd");
   const cwd = path.join(nodeModules, "app-builder-lib", "templates", "nsis");
