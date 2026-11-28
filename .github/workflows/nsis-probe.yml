@@ -1,0 +1,106 @@
+name: Standalone NSIS argument probe
+
+on:
+  push:
+    branches:
+      - debug/standalone-nsis-probes
+
+permissions:
+  contents: read
+
+jobs:
+  nsis-probe:
+    name: NSIS 3.12 command-line probes
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify the exact NSIS bundle
+        shell: pwsh
+        run: |
+          $url = "https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis%401.2.1/nsis-bundle-3.12.tar.gz"
+          $expected = "56997fdefe25e7928a1a68b4583d08b240b66cf660234053b20131a74cc082f4"
+          $archive = Join-Path $env:RUNNER_TEMP "nsis-bundle-3.12.tar.gz"
+          $extract = Join-Path $env:RUNNER_TEMP "nsis-bundle-3.12"
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          Write-Host "NSIS bundle SHA256: $actual"
+          if ($actual -ne $expected) { throw "NSIS bundle checksum mismatch." }
+          New-Item -ItemType Directory -Force -Path $extract | Out-Null
+          tar -xzf $archive -C $extract
+          $cmd = Get-ChildItem -LiteralPath $extract -Filter "makensis.cmd" -Recurse -File | Select-Object -First 1
+          $exe = Get-ChildItem -LiteralPath $extract -Filter "makensis.exe" -Recurse -File | Select-Object -First 1
+          if (-not $cmd -or -not $exe) { throw "NSIS entrypoint or executable was not found after extraction." }
+          "NSIS_CMD=$($cmd.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "NSIS_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          Write-Host "NSIS CMD: $($cmd.FullName)"
+          Write-Host "NSIS EXE: $($exe.FullName)"
+
+      - name: Probe each generated version key through CMD and EXE
+        shell: pwsh
+        run: |
+          $probeScript = Join-Path $env:RUNNER_TEMP "AiANStudio-NSIS-probe.nsi"
+          $outputFile = Join-Path $env:TEMP "AiANStudio-NSIS-probe.exe"
+          @(
+            'OutFile "$TEMP\AiANStudio-NSIS-probe.exe"'
+            "Unicode true"
+            "Section"
+            "SectionEnd"
+          ) | Set-Content -LiteralPath $probeScript -Encoding utf8
+
+          $versionKeys = @(
+            '-XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"'
+            '-XVIAddVersionKey /LANG=1033 ProductVersion "1.0.3"'
+            '-XVIAddVersionKey /LANG=1033 LegalCopyright "Copyright © 2026 AiAN Studio"'
+            '-XVIAddVersionKey /LANG=1033 FileDescription "AiAN Studio - local-first manhwa translation and scanlation workspace"'
+            '-XVIAddVersionKey /LANG=1033 FileVersion "1.0.3"'
+            '-XVIAddVersionKey /LANG=1033 CompanyName "AiAN Studio"'
+          )
+
+          foreach ($kind in @("CMD", "EXE")) {
+            $tool = if ($kind -eq "CMD") { $env:NSIS_CMD } else { $env:NSIS_EXE }
+            foreach ($key in $versionKeys) {
+              if (Test-Path -LiteralPath $outputFile) { Remove-Item -LiteralPath $outputFile -Force }
+              Write-Host "=== $kind probe: $key ==="
+              $args = @("-WX", "-INPUTCHARSET", "UTF8", "-XVIProductVersion 1.0.3.0", $key, $probeScript)
+              & $tool @args 2>&1 | ForEach-Object { Write-Host $_ }
+              $exitCode = $LASTEXITCODE
+              Write-Host "Probe exit code: $exitCode"
+              if ($exitCode -ne 0) { Write-Warning "$kind rejected: $key" }
+            }
+          }
+
+      - name: Probe the complete electron-builder version-key sequence
+        shell: pwsh
+        run: |
+          $outputFile = Join-Path $env:TEMP "AiANStudio-NSIS-full-probe.exe"
+          $scriptText = @(
+            "Unicode true"
+            "Section"
+            "SectionEnd"
+          ) -join "`n"
+
+          $keys = @(
+            '-XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"'
+            '-XVIAddVersionKey /LANG=1033 ProductVersion "1.0.3"'
+            '-XVIAddVersionKey /LANG=1033 LegalCopyright "Copyright © 2026 AiAN Studio"'
+            '-XVIAddVersionKey /LANG=1033 FileDescription "AiAN Studio - local-first manhwa translation and scanlation workspace"'
+            '-XVIAddVersionKey /LANG=1033 FileVersion "1.0.3"'
+            '-XVIAddVersionKey /LANG=1033 CompanyName "AiAN Studio"'
+          )
+          $args = @(
+            "-WX",
+            "-INPUTCHARSET",
+            "UTF8",
+            ('-XOutFile "' + $outputFile + '"'),
+            "-XVIProductVersion 1.0.3.0"
+          ) + $keys + @("-")
+
+          foreach ($kind in @("CMD", "EXE")) {
+            $tool = if ($kind -eq "CMD") { $env:NSIS_CMD } else { $env:NSIS_EXE }
+            if (Test-Path -LiteralPath $outputFile) { Remove-Item -LiteralPath $outputFile -Force }
+            Write-Host "=== $kind full-sequence probe ==="
+            $scriptText | & $tool @args 2>&1 | ForEach-Object { Write-Host $_ }
+            $exitCode = $LASTEXITCODE
+            Write-Host "Full sequence exit code: $exitCode"
+            if ($exitCode -ne 0) { Write-Warning "$kind rejected the complete version-key sequence." }
+          }
