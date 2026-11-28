@@ -63,7 +63,7 @@ jobs:
         # Use the fixed v26 builder and the newer NSIS 3.12 toolset.
         env:
           DEBUG: electron-builder*
-        run: npx --yes electron-builder@26.17.0 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.directories.output=release-desktop/ci
+        run: npx --yes electron-builder@26.18.1 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.directories.output=release-desktop/ci
 
       - name: Capture generated NSIS script for diagnostics
         if: always()
@@ -96,6 +96,43 @@ jobs:
             Get-ChildItem -LiteralPath $searchRoot -Recurse -File -ErrorAction SilentlyContinue |
               Select-Object -First 100 -ExpandProperty FullName |
               Set-Content -LiteralPath (Join-Path $diagnosticDir "release-output-file-list.txt")
+          }
+
+          # Re-run the version-resource commands in isolation to identify which
+          # makensis command-line argument fails string parsing.
+          $cacheRoot = Join-Path $env:LOCALAPPDATA "electron-builder\Cache"
+          $makensis = Get-ChildItem -LiteralPath $cacheRoot -Filter "makensis.cmd" -Recurse -File -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if ($makensis) {
+            $probeScript = Join-Path $env:RUNNER_TEMP "AiANStudio-nsis-command-probe.nsi"
+            @'
+          OutFile "$TEMP\AiANStudio-nsis-command-probe.exe"
+          Unicode true
+          Section
+          SectionEnd
+          '@ | Set-Content -LiteralPath $probeScript -Encoding utf8
+            $probeCommands = @(
+              '-XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"',
+              '-XVIAddVersionKey /LANG=1033 ProductVersion "1.0.3"',
+              '-XVIAddVersionKey /LANG=1033 LegalCopyright "Copyright © 2026 AiAN Studio"',
+              '-XVIAddVersionKey /LANG=1033 FileDescription "AiAN Studio - local-first manhwa translation and scanlation workspace"',
+              '-XVIAddVersionKey /LANG=1033 FileVersion "1.0.3"',
+              '-XVIAddVersionKey /LANG=1033 CompanyName "AiAN Studio"'
+            )
+            foreach ($probeCommand in $probeCommands) {
+              Write-Host ("=== NSIS argument probe: {0} ===" -f $probeCommand)
+              try {
+                $probeOutput = & $makensis.FullName -WX -INPUTCHARSET UTF8 $probeCommand $probeScript 2>&1
+                $probeExit = $LASTEXITCODE
+                $probeOutput | Select-Object -Last 12 | ForEach-Object { Write-Host $_ }
+                Write-Host ("Probe exit code: {0}" -f $probeExit)
+              } catch {
+                Write-Warning ("Probe invocation failed: {0}" -f $_.Exception.Message)
+              }
+            }
+          } else {
+            Write-Warning "makensis.cmd was not found in the electron-builder cache; argument probes were skipped."
           }
 
       - name: Verify installer exists
