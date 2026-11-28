@@ -116,6 +116,8 @@ async function main() {
   const releaseDir = path.join(appDir, "release-desktop", "ci");
   const archivePath = path.join(releaseDir, "@komaelectron-1.0.3-x64.nsis.7z");
   const packageJson = JSON.parse(fs.readFileSync(path.join(appDir, "package.json"), "utf8"));
+  const diagnosticDir = path.join(process.env.RUNNER_TEMP, "AiANStudioDiagnostics");
+  fs.mkdirSync(diagnosticDir, { recursive: true });
   const outputPath = path.join(process.env.RUNNER_TEMP, "AiAN-Studio-NSIS-replay.exe");
   const uninstallerPath = path.join(process.env.RUNNER_TEMP, "AiAN-Studio-NSIS-replay.__uninstaller.exe");
   const cacheRoot = path.join(process.env.LOCALAPPDATA, "electron-builder", "Cache", "nsis@1.2.1");
@@ -148,7 +150,7 @@ async function main() {
   const reports = [];
   for (let index = 0; index < scriptEntries.length; index++) {
     const script = scriptEntries[index].value;
-    const scriptFile = path.join(process.env.RUNNER_TEMP, `AiAN-Studio-NSIS-replay-${index + 1}.nsi`);
+    const scriptFile = path.join(diagnosticDir, `AiAN-Studio-NSIS-replay-${index + 1}.nsi`);
     fs.writeFileSync(scriptFile, script, "utf8");
     console.log(`=== Replay actual builder NSIS script ${index + 1}/${scriptEntries.length} (${script.length} chars) ===`);
     try {
@@ -166,8 +168,7 @@ async function main() {
     }
   }
 
-  const reportPath = path.join(process.env.RUNNER_TEMP, "AiANStudioDiagnostics", "nsis-builder-util-replay.json");
-  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+  const reportPath = path.join(diagnosticDir, "nsis-builder-util-replay.json");
   fs.writeFileSync(reportPath, JSON.stringify(reports.map(item => ({ ...item, stdout: item.stdout?.slice(-20000), stderr: item.stderr?.slice(-20000) })), null, 2));
 }
 
