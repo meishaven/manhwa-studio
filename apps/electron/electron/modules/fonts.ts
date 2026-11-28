@@ -231,7 +231,7 @@ const installRecommendedLetteringPack = async (): Promise<RecommendedFontPackIns
       const cssUrl = new URL("https://fonts.googleapis.com/css2");
       cssUrl.searchParams.set("family", `${font.googleFamily}:wght@400`);
       cssUrl.searchParams.set("display", "swap");
-      const cssResponse = await net.fetch(cssUrl, {
+      const cssResponse = await net.fetch(cssUrl.toString(), {
         headers: { "User-Agent": GOOGLE_FONTS_USER_AGENT },
       });
       if (!cssResponse.ok) {
