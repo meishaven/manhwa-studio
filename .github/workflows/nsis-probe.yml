@@ -210,11 +210,17 @@ jobs:
           ];
           const args = ["-WX", "-INPUTCHARSET", "UTF8", ...definitions, ...commands, "-"];
           console.log("Total CLI args:", args.length);
+          console.log("Workspace:", root);
+          console.log("Project directory exists:", require("node:fs").existsSync(projectDir), projectDir);
+          console.log("NSIS CMD:", process.env.NSIS_CMD);
+          console.log("NSIS EXE:", process.env.NSIS_EXE);
+          const probeCwd = path.dirname(process.env.NSIS_CMD);
+          console.log("Probe working directory:", probeCwd);
           async function run(label, command) {
             return new Promise(resolve => {
               console.log("=== FULL BUILDER ARGS " + label + " ===");
               const child = spawn(command, args, {
-                cwd: projectDir,
+                cwd: probeCwd,
                 env: { ...process.env, NSISDIR: path.dirname(process.env.NSIS_EXE) },
                 stdio: ["pipe", "pipe", "pipe"],
               });
