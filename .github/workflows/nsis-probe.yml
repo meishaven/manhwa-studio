@@ -178,7 +178,7 @@ jobs:
             "-DMUI_UNICON=" + icon,
             "-DAPP_64=" + appArchive,
             "-DAPP_64_NAME=@komaelectron-1.0.3-x64.nsis.7z",
-            "-DAPP_64_HASH=12CBC39E84BB59EE433564D75E761F3728E4F054936029D647C1009D6EC4879C1EAC077682D96A11871B8F559445C0497A4887E5EE9A72231A084C6A555BBFB0",
+            "-DAPP_64_HASH=04BCB85F13BC63F3DA7C4ABFD20C6EA103F53DF6F02C88664BBD8D1D2FE89720127774FBBD84CD87256B18753D0089BB56E8E61A641C35797BA80DC4A17839BA",
             "-DAPP_64_UNPACKED_SIZE=1647264",
             "-DCOMPANY_NAME=AiAN Studio",
             "-DAPP_INSTALLER_STORE_FILE=@komaelectron-updater\\installer.exe",
@@ -207,6 +207,7 @@ jobs:
             '-XVIAddVersionKey /LANG=1033 FileVersion "1.0.3"',
             '-XVIAddVersionKey /LANG=1033 CompanyName "AiAN Studio"',
             "-XUnicode true",
+            "-XSetCompress off",
           ];
           const args = ["-WX", "-INPUTCHARSET", "UTF8", ...definitions, ...commands, "-"];
           console.log("Total CLI args:", args.length);
