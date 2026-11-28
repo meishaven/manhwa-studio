@@ -58,9 +58,56 @@ jobs:
         working-directory: apps/electron
         run: bun run build:app
 
+      - name: Prepare direct NSIS 3.12 executable
+        shell: pwsh
+        run: |
+          # electron-builder's bundled makensis.cmd loses embedded quotes in
+          # -XVIAddVersionKey values with spaces. Point electron-builder at the
+          # same NSIS executable directly, preserving the existing 3.12 bundle.
+          $url = "https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis%401.2.1/nsis-bundle-3.12.tar.gz"
+          $expectedSha256 = "56997fdefe25e7928a1a68b4583d08b240b66cf660234053b20131a74cc082f4"
+          $archive = Join-Path $env:RUNNER_TEMP "aian-nsis-bundle-3.12.tar.gz"
+          $bundleRoot = Join-Path $env:RUNNER_TEMP "aian-nsis-direct"
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          $actualSha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          Write-Host "NSIS 3.12 bundle SHA256: $actualSha256"
+          if ($actualSha256 -ne $expectedSha256) {
+            throw "NSIS 3.12 bundle checksum mismatch."
+          }
+
+          New-Item -ItemType Directory -Force -Path $bundleRoot | Out-Null
+          tar -xzf $archive -C $bundleRoot
+          $bundleDir = Join-Path $bundleRoot "nsis-bundle"
+          $nsisDir = Join-Path $bundleDir "windows"
+          $makensisExe = Join-Path $nsisDir "makensis.exe"
+          $elevateExe = Join-Path $bundleDir "elevate.exe"
+          if (-not (Test-Path -LiteralPath $makensisExe -PathType Leaf)) {
+            throw "Direct NSIS executable is missing: $makensisExe"
+          }
+          if (-not (Test-Path -LiteralPath $elevateExe -PathType Leaf)) {
+            throw "NSIS elevate.exe is missing: $elevateExe"
+          }
+
+          $binDir = Join-Path $nsisDir "Bin"
+          New-Item -ItemType Directory -Force -Path $binDir | Out-Null
+          Copy-Item -LiteralPath $makensisExe -Destination (Join-Path $binDir "makensis.exe") -Force
+          Copy-Item -LiteralPath $elevateExe -Destination (Join-Path $nsisDir "elevate.exe") -Force
+
+          # Legacy tool lookup selects Bin\makensis.exe and sets NSISDIR to
+          # the windows directory. Plugin discovery uses the bundle root.
+          "ELECTRON_BUILDER_NSIS_DIR=$nsisDir" |
+            Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "ELECTRON_BUILDER_NSIS_RESOURCES_DIR=$bundleDir" |
+            Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+          Write-Host "Direct makensis: $(Join-Path $binDir 'makensis.exe')"
+          Write-Host "NSISDIR: $nsisDir"
+          Write-Host "Plugins: $(Join-Path $nsisDir 'Plugins')"
+          Write-Host "MUI include: $(Join-Path $nsisDir 'Include\MUI2.nsh')"
+
       - name: Build standalone Windows installer
         working-directory: apps/electron
-        # Use the fixed v26 builder and the newer NSIS 3.12 toolset.
+        # Use the direct NSIS 3.12 executable to preserve -X argument quoting.
         env:
           DEBUG: electron-builder*
         run: npx --yes electron-builder@26.18.1 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.directories.output=release-desktop/ci
