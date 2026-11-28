@@ -712,7 +712,6 @@ export const RECOGNIZE_TEXT_MODELS_REGISTRY: TranslationModel[] = [
     runtimeFamily: "onnx_bundle",
     backendInstallEndpoint: "/models/install",
     docsUrl: "https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx",
-    tooltipKey: "model.tooltip.paddleocr_ko_v5",
   },
   {
     id: "paddleocr_ko_handwriting",
@@ -737,7 +736,6 @@ export const RECOGNIZE_TEXT_MODELS_REGISTRY: TranslationModel[] = [
     backendInstallEndpoint: "/models/install",
     docsUrl: "https://github.com/VerifiedIdiot/korean-handwriting-rec",
     licenseNotes: "Apache-2.0 model and code. Training datasets have separate AI Hub usage terms and are not redistributed.",
-    tooltipKey: "model.tooltip.paddleocr_ko_handwriting",
   },
   {
     id: "paddleocr_en_v5",
