@@ -74,9 +74,11 @@ jobs:
           New-Item -ItemType Directory -Force -Path $diagnosticDir | Out-Null
           $debugFiles = @(Get-ChildItem -LiteralPath $searchRoot -Filter "builder-debug.yml" -Recurse -File -ErrorAction SilentlyContinue)
           if ($debugFiles.Count -gt 0) {
+            $debugIndex = 0
             foreach ($debugFile in $debugFiles) {
               Write-Host "Found electron-builder debug file: $($debugFile.FullName)"
-              Copy-Item -LiteralPath $debugFile.FullName -Destination (Join-Path $diagnosticDir ("builder-debug-" + $debugFiles.IndexOf($debugFile) + ".yml")) -Force
+              Copy-Item -LiteralPath $debugFile.FullName -Destination (Join-Path $diagnosticDir ("builder-debug-" + $debugIndex + ".yml")) -Force
+              $debugIndex++
               $lines = Get-Content -LiteralPath $debugFile.FullName
               $hits = Select-String -Path $debugFile.FullName -Pattern '^\s*(commands|script):'
               foreach ($hit in $hits) {
