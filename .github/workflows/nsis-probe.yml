@@ -35,18 +35,17 @@ jobs:
           Write-Host "NSIS CMD: $($cmd.FullName)"
           Write-Host "NSIS EXE: $($exe.FullName)"
 
-      - name: Probe each generated version key through CMD and EXE
+      - name: Compare the full version-key sequence through CMD and EXE
         shell: pwsh
         run: |
-          $probeScript = Join-Path $env:RUNNER_TEMP "AiANStudio-NSIS-probe.nsi"
-          $outputFile = Join-Path $env:TEMP "AiANStudio-NSIS-probe.exe"
-          @(
-            'OutFile "$TEMP\AiANStudio-NSIS-probe.exe"'
+          $outputFile = Join-Path $env:RUNNER_TEMP "AiANStudio-NSIS-full-probe.exe"
+          $scriptText = @(
             "Unicode true"
             "Section"
             "SectionEnd"
-          ) | Set-Content -LiteralPath $probeScript -Encoding utf8
+          ) -join "`n"
 
+          # Keep each -X command as one process argument, exactly as electron-builder does.
           $versionKeys = @(
             '-XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"'
             '-XVIAddVersionKey /LANG=1033 ProductVersion "1.0.3"'
@@ -55,52 +54,24 @@ jobs:
             '-XVIAddVersionKey /LANG=1033 FileVersion "1.0.3"'
             '-XVIAddVersionKey /LANG=1033 CompanyName "AiAN Studio"'
           )
-
-          foreach ($kind in @("CMD", "EXE")) {
-            $tool = if ($kind -eq "CMD") { $env:NSIS_CMD } else { $env:NSIS_EXE }
-            foreach ($key in $versionKeys) {
-              if (Test-Path -LiteralPath $outputFile) { Remove-Item -LiteralPath $outputFile -Force }
-              Write-Host "=== $kind probe: $key ==="
-              $args = @("-WX", "-INPUTCHARSET", "UTF8", "-XVIProductVersion 1.0.3.0", $key, $probeScript)
-              & $tool @args 2>&1 | ForEach-Object { Write-Host $_ }
-              $exitCode = $LASTEXITCODE
-              Write-Host "Probe exit code: $exitCode"
-              if ($exitCode -ne 0) { Write-Warning "$kind rejected: $key" }
-            }
-          }
-
-      - name: Probe the complete electron-builder version-key sequence
-        shell: pwsh
-        run: |
-          $outputFile = Join-Path $env:TEMP "AiANStudio-NSIS-full-probe.exe"
-          $scriptText = @(
-            "Unicode true"
-            "Section"
-            "SectionEnd"
-          ) -join "`n"
-
-          $keys = @(
-            '-XVIAddVersionKey /LANG=1033 ProductName "AiAN Studio"'
-            '-XVIAddVersionKey /LANG=1033 ProductVersion "1.0.3"'
-            '-XVIAddVersionKey /LANG=1033 LegalCopyright "Copyright © 2026 AiAN Studio"'
-            '-XVIAddVersionKey /LANG=1033 FileDescription "AiAN Studio - local-first manhwa translation and scanlation workspace"'
-            '-XVIAddVersionKey /LANG=1033 FileVersion "1.0.3"'
-            '-XVIAddVersionKey /LANG=1033 CompanyName "AiAN Studio"'
-          )
-          $args = @(
-            "-WX",
+          $arguments = @(
+            "-V4",
             "-INPUTCHARSET",
             "UTF8",
             ('-XOutFile "' + $outputFile + '"'),
             "-XVIProductVersion 1.0.3.0"
-          ) + $keys + @("-")
+          ) + $versionKeys + @("-")
 
-          foreach ($kind in @("CMD", "EXE")) {
-            $tool = if ($kind -eq "CMD") { $env:NSIS_CMD } else { $env:NSIS_EXE }
+          foreach ($kind in @("EXE", "CMD")) {
+            $tool = if ($kind -eq "EXE") { $env:NSIS_EXE } else { $env:NSIS_CMD }
             if (Test-Path -LiteralPath $outputFile) { Remove-Item -LiteralPath $outputFile -Force }
             Write-Host "=== $kind full-sequence probe ==="
-            $scriptText | & $tool @args 2>&1 | ForEach-Object { Write-Host $_ }
-            $exitCode = $LASTEXITCODE
-            Write-Host "Full sequence exit code: $exitCode"
-            if ($exitCode -ne 0) { Write-Warning "$kind rejected the complete version-key sequence." }
+            try {
+              $scriptText | & $tool @arguments 2>&1 | ForEach-Object { Write-Host $_ }
+              $exitCode = $LASTEXITCODE
+              Write-Host "$kind full sequence exit code: $exitCode"
+              Write-Host "Output generated: $(Test-Path -LiteralPath $outputFile)"
+            } catch {
+              Write-Warning "$kind invocation exception: $($_.Exception.Message)"
+            }
           }
