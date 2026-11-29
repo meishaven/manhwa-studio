@@ -197,6 +197,27 @@ describe('buildAioStageCatalog', () => {
     ).toBe(true);
   });
 
+  it('offers Korean PP-OCRv5 for Korean and English source text', () => {
+    const koreanCatalog = buildAioStageCatalog({ sourceLanguage: 'ko' });
+    const englishCatalog = buildAioStageCatalog({ sourceLanguage: 'en' });
+    const japaneseCatalog = buildAioStageCatalog({ sourceLanguage: 'ja' });
+
+    expect(
+      koreanCatalog.recognizeText.find((option) => option.key === 'paddleocr_ko_v5'),
+    ).toMatchObject({
+      name: 'PaddleOCR v5 Korean (ONNX)',
+      device: 'cpu_gpu',
+      languages: ['ko', 'en'],
+      implemented: true,
+    });
+    expect(
+      englishCatalog.recognizeText.some((option) => option.key === 'paddleocr_ko_v5'),
+    ).toBe(true);
+    expect(
+      japaneseCatalog.recognizeText.some((option) => option.key === 'paddleocr_ko_v5'),
+    ).toBe(false);
+  });
+
   it('does not advertise missing local installations as available', () => {
     const catalog = buildAioStageCatalog({ sourceLanguage: 'ja' });
 
