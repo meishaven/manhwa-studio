@@ -182,7 +182,7 @@ export const useDiscordRPC = (user: DiscordDashboardUser): DiscordRpcController 
 
       const defaults: Record<DiscordActivityPreset, Record<string, unknown>> = {
         idle: {
-          details: t("discord.presence.idle.details" as any),
+          details: "Deep Diving",
           state: t("discord.presence.idle.state" as any),
           largeImageText: appName,
           smallImageText: t("discord.presence.idle.state" as any),
@@ -192,7 +192,7 @@ export const useDiscordRPC = (user: DiscordDashboardUser): DiscordRpcController 
           ],
         },
         workspace_idle: {
-          details: t("discord.presence.workspace.details" as any),
+          details: "Deep Diving",
           state: appName,
           largeImageText: appName,
           smallImageText: appName,
@@ -434,13 +434,13 @@ export const useDiscordRPC = (user: DiscordDashboardUser): DiscordRpcController 
   const setDashboard = useCallback(async (): Promise<void> => {
     if (user) {
       await setPreset("workspace_idle", {
-        details: t("discord.presence.workspace.details" as any),
+        details: "Deep Diving",
         state: toDashboardName(user, t("dashboard.user.defaultName" as any)),
       });
       return;
     }
     await setPreset("idle", {
-      details: t("discord.presence.idle.details" as any),
+      details: "Deep Diving",
       state: t("discord.presence.idle.state" as any),
     });
   }, [setPreset, t, user]);
@@ -502,7 +502,7 @@ export const useDiscordRPC = (user: DiscordDashboardUser): DiscordRpcController 
 
   const setIdle = useCallback(async (): Promise<void> => {
       await setPreset("idle", {
-        details: t("discord.presence.idle.details" as any),
+        details: "Deep Diving",
         state: t("discord.presence.idle.state" as any),
       });
   }, [setPreset, t]);
