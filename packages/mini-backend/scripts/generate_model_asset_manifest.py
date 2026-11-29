@@ -66,6 +66,7 @@ PADDLEOCR_MODELS: dict[str, tuple[str, str]] = {
     "paddleocr_latin_v5": ("latin_PP-OCRv5_rec_mobile_infer", "ppocrv5_latin_dict.txt"),
     "paddleocr_ch_v5": ("ch_PP-OCRv5_rec_mobile_infer", "ppocrv5_dict.txt"),
     "paddleocr_en_v5": ("en_PP-OCRv5_rec_mobile_infer", "ppocrv5_en_dict.txt"),
+    "paddleocr_ko_v5": ("korean_PP-OCRv5_rec_mobile_infer", "ppocrv5_korean_dict.txt"),
 }
 
 
@@ -165,6 +166,7 @@ def _modelscope_assets() -> dict[str, dict[str, Any]]:
         "paddle/PP-OCRv5/rec/latin_PP-OCRv5_rec_mobile_infer",
         "paddle/PP-OCRv5/rec/ch_PP-OCRv5_rec_mobile_infer",
         "paddle/PP-OCRv5/rec/en_PP-OCRv5_rec_mobile_infer",
+        "paddle/PP-OCRv5/rec/korean_PP-OCRv5_rec_mobile_infer",
     }
     resolved: dict[str, dict[str, Any]] = {}
     for root in sorted(roots):
