@@ -90,19 +90,25 @@ jobs:
           $binDir = Join-Path $nsisDir "Bin"
           New-Item -ItemType Directory -Force -Path $binDir | Out-Null
           $directMakensis = Join-Path $binDir "makensis.exe"
-          Copy-Item -LiteralPath $makensisExe -Destination $directMakensis -Force
+          # Do not copy the root makensis.exe launcher over the real compiler in Bin.
           Copy-Item -LiteralPath $elevateExe -Destination (Join-Path $nsisDir "elevate.exe") -Force
 
-          # makensis.exe is copied into Bin because electron-builder resolves its
-          # direct executable there. Keep the original Windows folder on PATH so
-          # any side-by-side NSIS runtime DLLs remain discoverable by Windows.
+          # The NSIS bundle already ships the real compiler in Bin. The root
+          # windows/makensis.exe is only a launcher that starts Bin\\makensis.exe;
+          # copying it into Bin would make it seek Bin\\Bin\\makensis.exe (error 0x2).
           $env:NSISDIR = $nsisDir
-          $env:PATH = "$nsisDir;$env:PATH"
+          $env:PATH = "$binDir;$nsisDir;$env:PATH"
+          $binDir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
           $nsisDir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
           if (-not (Test-Path -LiteralPath $directMakensis -PathType Leaf)) {
-            throw "Direct NSIS executable was not copied to the path electron-builder expects: $directMakensis"
+            throw "The real NSIS compiler is missing from its expected location: $directMakensis"
           }
+          $compilerInfo = Get-Item -LiteralPath $directMakensis
+          if ($compilerInfo.Length -lt 100KB) {
+            throw "NSIS Bin\\makensis.exe is unexpectedly small ($($compilerInfo.Length) bytes); refusing to launch a wrapper stub."
+          }
+          Write-Host "Direct NSIS compiler: $directMakensis ($($compilerInfo.Length) bytes)"
 
           # Prove the copied executable can actually start and compile a tiny
           # installer before electron-builder attempts the full 500 MB package.
