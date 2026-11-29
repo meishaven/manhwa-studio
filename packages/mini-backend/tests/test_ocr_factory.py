@@ -31,6 +31,12 @@ class OCRFactoryTests(unittest.TestCase):
     def test_paddleocr_vl_manga_metadata_is_present(self) -> None:
         self.assertTrue(ocr_factory.OCR_MODELS["paddleocr_vl_manga"]["implemented"])
 
+    def test_paddleocr_korean_model_is_cpu_compatible_and_auto_preferred(self) -> None:
+        meta = ocr_factory.OCR_MODELS["paddleocr_ko_v5"]
+        self.assertIn("ko", meta["languages"])
+        self.assertIn("en", meta["languages"])
+        self.assertEqual(ocr_factory._default_model_candidates_for_language("ko")[0], "paddleocr_ko_v5")
+
     def test_get_ocr_engine_allows_easyocr_when_available(self) -> None:
         fake_engine = object()
         fake_device = ocr_factory.DeviceInfo(
