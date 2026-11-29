@@ -1,5 +1,5 @@
 export const KOMA_FONT_STYLESHEET_URL =
-  "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Cabin:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Bangers&family=Cabin:wght@500;600;700&family=Comic+Neue:wght@300;400;700&family=Gochi+Hand&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@300;400;700&family=Manrope:wght@400;500;600;700&family=Nanum+Pen+Script&family=Patrick+Hand&family=Permanent+Marker&display=swap";
 
 // A base keeps a relative or empty input parsing to an empty query instead of throwing.
 const GOOGLE_FONTS_URL_BASE = "https://fonts.googleapis.com/css2";
