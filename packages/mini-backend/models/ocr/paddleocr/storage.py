@@ -45,12 +45,14 @@ _RECOGNIZER_TARGETS: Final[Mapping[str, str]] = {
     "paddleocr_latin_v5": "latin_PP-OCRv5_rec_mobile_infer.onnx",
     "paddleocr_ch_v5": "ch_PP-OCRv5_rec_mobile_infer.onnx",
     "paddleocr_en_v5": "en_PP-OCRv5_mobile_rec.onnx",
+    "paddleocr_ko_v5": "korean_PP-OCRv5_rec_mobile_infer.onnx",
 }
 _DICTIONARY_TARGETS: Final[Mapping[str, str]] = {
     "paddleocr": "ppocrv5_eslav_dict.txt",
     "paddleocr_latin_v5": "ppocrv5_latin_dict.txt",
     "paddleocr_ch_v5": "ppocrv5_dict.txt",
     "paddleocr_en_v5": "ppocrv5_en_dict.txt",
+    "paddleocr_ko_v5": "ppocrv5_korean_dict.txt",
 }
 
 
