@@ -135,6 +135,15 @@ export const BASE_AIO_STAGE_OPTIONS: AioStageOptionMap = {
       implemented: true,
     },
     {
+      key: 'paddleocr_ko_v5',
+      name: 'PaddleOCR v5 Korean (ONNX)',
+      device: 'cpu_gpu',
+      use_case: 'Lightweight Korean and English OCR; runs locally on CPU',
+      languages: ['ko', 'en'],
+      available: true,
+      implemented: true,
+    },
+    {
       key: 'easyocr',
       name: 'EasyOCR',
       device: 'cpu_gpu',
