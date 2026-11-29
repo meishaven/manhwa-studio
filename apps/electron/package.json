@@ -6,6 +6,7 @@
   "author": {
     "name": "AiAN Studio"
   },
+  "copyright": "Copyright (C) 2026 AiAN Studio",
   "license": "MIT",
   "packageManager": "bun@1.4.0",
   "repository": {
