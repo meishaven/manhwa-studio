@@ -30,27 +30,6 @@ const fallbackArgs = (
   selectedCustomOcrProfile: null,
   selectedCustomTranslationProfile: null,
   isInstalledLocalAioEntry: () => false,
-  it('keeps a previously saved OCR model when the catalog temporarily omits it', () => {
-    const rememberedSelection = {
-      detectText: 'font_rtdetr_v2',
-      recognizeText: 'manga_ocr',
-      getTranslations: 'google_translate',
-      segmentText: 'baka_content_cc',
-      cleanImage: 'aot',
-    };
-    localStorage.setItem(
-      AIO_STAGE_SELECTION_STORAGE_KEY,
-      JSON.stringify(rememberedSelection),
-    );
-    useAioPipelineStore.setState({ aioStageSelection: rememberedSelection });
-
-    renderHook(() => useAioStageSelectionFallbacks(fallbackArgs([cloudOption])));
-
-    expect(
-      useAioPipelineStore.getState().aioStageSelection.recognizeText,
-    ).toBe('manga_ocr');
-  });
-
 });
 
 describe('useAioStageSelectionFallbacks Auto reconciliation', () => {
@@ -97,5 +76,26 @@ describe('useAioStageSelectionFallbacks Auto reconciliation', () => {
     expect(
       useAioPipelineStore.getState().aioStageSelection.getTranslations,
     ).toBe('google_translate');
+  });
+
+  it('keeps a previously saved OCR model when the catalog temporarily omits it', () => {
+    const rememberedSelection = {
+      detectText: 'font_rtdetr_v2',
+      recognizeText: 'manga_ocr',
+      getTranslations: 'google_translate',
+      segmentText: 'baka_content_cc',
+      cleanImage: 'aot',
+    };
+    localStorage.setItem(
+      AIO_STAGE_SELECTION_STORAGE_KEY,
+      JSON.stringify(rememberedSelection),
+    );
+    useAioPipelineStore.setState({ aioStageSelection: rememberedSelection });
+
+    renderHook(() => useAioStageSelectionFallbacks(fallbackArgs([cloudOption])));
+
+    expect(
+      useAioPipelineStore.getState().aioStageSelection.recognizeText,
+    ).toBe('manga_ocr');
   });
 });
