@@ -65,10 +65,41 @@ jobs:
 
       - name: Build standalone Windows installer
         working-directory: apps/electron
-        # Use the fixed v26 builder and the newer NSIS 3.12 toolset.
+        # Capture electron-builder's NSIS defines, commands and generated script for parser diagnostics.
         env:
-          DEBUG: electron-builder:7z
-        run: npx --yes electron-builder@26.17.0 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.directories.output=release-desktop/ci
+          DEBUG: electron-builder
+        shell: pwsh
+        run: |
+          $diagnosticDir = Join-Path $env:RUNNER_TEMP "AiANStudioDiagnostics"
+          New-Item -ItemType Directory -Force -Path $diagnosticDir | Out-Null
+          $buildLog = Join-Path $diagnosticDir "electron-builder-debug.txt"
+
+          npx --yes electron-builder@26.17.0 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.directories.output=release-desktop/ci 2>&1 |
+            Tee-Object -FilePath $buildLog
+          $buildExitCode = $LASTEXITCODE
+
+          if ($buildExitCode -ne 0) {
+            Write-Host "Installer build failed with exit code $buildExitCode. Capturing generated NSIS source files..."
+            $searchRoots = @(
+              $env:TEMP,
+              "$env:LOCALAPPDATA\electron-builder\Cache",
+              (Join-Path (Get-Location) "release-desktop\ci")
+            ) | Where-Object { Test-Path -LiteralPath $_ }
+
+            $nsisFiles = @(
+              Get-ChildItem -Path $searchRoots -Recurse -File -ErrorAction SilentlyContinue |
+                Where-Object { $_.Extension -in @(".nsi", ".nsh") } |
+                Select-Object -First 30
+            )
+
+            foreach ($file in $nsisFiles) {
+              $safeName = ($file.FullName -replace '[:\\/ ]', '_')
+              Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $diagnosticDir "$safeName.txt") -Force
+              Write-Host "Captured NSIS source: $($file.FullName)"
+            }
+          }
+
+          if ($buildExitCode -ne 0) { exit $buildExitCode }
 
       - name: Verify installer exists
         shell: pwsh
