@@ -82,6 +82,42 @@ class TranslationManagedInstallDispatchTests(unittest.TestCase):
         generic_mock.assert_not_called()
 
 
+
+@unittest.skipIf(IMPORT_ERROR is not None, f"optional runtime dependencies missing: {IMPORT_ERROR}")
+class PaddleOCRManagedInstallDispatchTests(unittest.TestCase):
+    def test_korean_paddleocr_uses_the_pinned_managed_installer(self) -> None:
+        with (
+            patch.object(
+                model_install_router,
+                "ensure_paddleocr_models_installed",
+                return_value={"modelId": "paddleocr_ko_v5", "fileCount": 3},
+            ) as installer,
+            patch.object(model_install_router, "_download_generic_model") as generic_mock,
+        ):
+            payload = model_install_router.install_managed_model_sync("paddleocr_ko_v5", None)
+
+        installer.assert_called_once_with("paddleocr_ko_v5")
+        generic_mock.assert_not_called()
+        self.assertEqual(payload["modelId"], "paddleocr_ko_v5")
+
+    def test_legacy_paddleocr_install_route_accepts_korean_model(self) -> None:
+        client = TestClient(mini_app.app)
+
+        with patch.object(
+            model_install_router,
+            "_install_via_job",
+            return_value={"modelId": "paddleocr_ko_v5", "fileCount": 3},
+        ) as install_job:
+            response = client.post(
+                "/models/paddleocr/install",
+                json={"model_id": "paddleocr_ko_v5"},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["modelId"], "paddleocr_ko_v5")
+        install_job.assert_called_once_with("paddleocr_ko_v5", None)
+
+
 @unittest.skipIf(IMPORT_ERROR is not None, f"optional runtime dependencies missing: {IMPORT_ERROR}")
 class DetectionManagedInstallDispatchTests(unittest.TestCase):
     def test_detection_models_use_the_managed_detection_installer(self) -> None:
