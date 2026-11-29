@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature/supabase-library
   workflow_dispatch:
 
 permissions:
@@ -326,6 +327,7 @@ jobs:
           retention-days: 14
 
       - name: Publish standalone installer as GitHub Release asset
+        if: github.ref == 'refs/heads/main'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
