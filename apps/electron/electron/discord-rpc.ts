@@ -162,7 +162,7 @@ const DISCORD_ACTIVITY_PRESETS: Record<DiscordActivityPreset, {
     smallImageText: "Cleaner / Redraw Mode",
   },
   idle: {
-    details: "AiAN Studio",
+    details: "Deep Diving",
     state: "Idle",
     largeImageKey: "aian_logo",
     largeImageText: "AiAN Studio",
@@ -170,7 +170,7 @@ const DISCORD_ACTIVITY_PRESETS: Record<DiscordActivityPreset, {
     smallImageText: "Idle",
   },
   workspace_idle: {
-    details: "Workspace",
+    details: "Deep Diving",
     state: "Idle",
     largeImageKey: "aian_logo",
     largeImageText: "AiAN Studio",
