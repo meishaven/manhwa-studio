@@ -6,7 +6,6 @@
   "author": {
     "name": "AiAN Studio"
   },
-  "copyright": "Copyright (C) 2026 AiAN Studio",
   "license": "MIT",
   "packageManager": "bun@1.4.0",
   "repository": {
@@ -113,6 +112,7 @@
   "build": {
     "appId": "com.aian-studio.desktop",
     "productName": "AiAN Studio",
+    "copyright": "Copyright (C) 2026 AiAN Studio",
     "artifactName": "AiAN-Studio-${version}-${os}-${arch}.${ext}",
     "asar": true,
     "compression": "store",
