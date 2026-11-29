@@ -122,7 +122,7 @@ jobs:
 
           "ELECTRON_BUILDER_NSIS_DIR=$nsisDir" |
             Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          "ELECTRON_BUILDER_NSIS_RESOURCES_DIR=$bundleDir" |
+          "ELECTRON_BUILDER_NSIS_RESOURCES_DIR=$nsisDir" |
             Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
           Write-Host "Direct makensis: $directMakensis"
