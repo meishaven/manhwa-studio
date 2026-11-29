@@ -716,6 +716,34 @@ export const RECOGNIZE_TEXT_MODELS_REGISTRY: TranslationModel[] = [
     backendInstallEndpoint: "/models/install",
     tooltipKey: "model.tooltip.paddleocr_en_v5",
   },
+
+  {
+    id: "paddleocr_ko_v5",
+    name: "PaddleOCR v5 Korean (ONNX)",
+    description: "model.paddleocr_ko_v5.description",
+    version: REGISTRY_VERSION,
+    stage: "recognizeText",
+    sourceLanguages: ["ko", "en"],
+    targetLanguages: ["*"],
+    requirements: {
+      gpu: false,
+      vramMin: "0",
+      ramMin: "4GB RAM",
+      diskSpace: "17.51MB",
+    },
+    speed: "fast",
+    // The backend installs the shared text detector, Korean recognizer and dictionary as one bundle.
+    downloadUrl:
+      "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.4.0/onnx/PP-OCRv5/rec/korean_PP-OCRv5_rec_mobile_infer.onnx",
+    checksumSHA256: "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+    fileSize: "17.51MB",
+    installStrategy: "backend_managed",
+    runtimeFamily: "onnx_bundle",
+    backendInstallEndpoint: "/models/install",
+    docsUrl: "https://github.com/RapidAI/RapidOCR",
+    recommended: true,
+    tooltipKey: "model.tooltip.paddleocr_ko_v5",
+  },
   {
     id: "easyocr",
     name: "EasyOCR",
