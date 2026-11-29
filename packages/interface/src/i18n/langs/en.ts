@@ -3874,6 +3874,8 @@ export const enMessages = {
     'Local OCR model for Chinese in the AIO pipeline.',
   'model.paddleocr_en_v5.description':
     'Local OCR model focused on English for the AIO pipeline.',
+  'model.paddleocr_ko_v5.description':
+    'Lightweight Korean and English OCR model using ONNX Runtime. Runs locally on CPU without a dedicated GPU.',
   'model.easyocr.description':
     'Multi-language local OCR with on-demand installation in the app model directory.',
   'model.pororo.description': 'Local OCR model for Korean in the AIO pipeline.',
@@ -4461,6 +4463,17 @@ export const enMessages = {
   'model.tooltip.paddleocr_en_v5.performance':
     'Very fast and lightweight, runs on any computer',
   'model.tooltip.paddleocr_en_v5.notes': 'The best choice for English text',
+
+  'model.tooltip.paddleocr_ko_v5.highlights':
+    'Recognizes Korean and English text\\nFast, lightweight ONNX model\\nRuns on CPU without a dedicated GPU',
+  'model.tooltip.paddleocr_ko_v5.unique':
+    'Uses the Korean PP-OCRv5 recognition model with a shared lightweight text detector',
+  'model.tooltip.paddleocr_ko_v5.bestFor':
+    'Reading Korean speech bubbles and dialogue in manhwa, including common English text and numbers',
+  'model.tooltip.paddleocr_ko_v5.performance':
+    'Fast and lightweight; designed to run on CPU and suit lower-powered PCs',
+  'model.tooltip.paddleocr_ko_v5.notes':
+    'Preferred local CPU option for Korean. Auto selects it when installed.',
 
   'model.tooltip.easyocr.highlights':
     'Reads text in over 80 languages\nEasy to use and versatile\nMultiple languages in the same image',
