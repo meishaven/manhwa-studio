@@ -20,37 +20,6 @@ Object.defineProperty(window, 'localStorage', {
     length: 0,
   },
 
-  it('persists stage model selections when the user changes a model', () => {
-    const nextSelection = {
-      ...useAioPipelineStore.getState().aioStageSelection,
-      recognizeText: 'paddleocr_ko_v5',
-    };
-
-    useAioPipelineStore.getState().setAioStageSelection(nextSelection);
-
-    expect(useAioPipelineStore.getState().aioStageSelection).toEqual(nextSelection);
-    expect(storageMap.get(AIO_STAGE_SELECTION_STORAGE_KEY)).toBe(
-      JSON.stringify(nextSelection),
-    );
-  });
-
-  it('restores remembered stage model selections in a fresh store instance', async () => {
-    const savedSelection = {
-      detectText: 'font_rtdetr_v2',
-      recognizeText: 'paddleocr_ko_v5',
-      getTranslations: 'google_translate',
-      segmentText: 'baka_content_cc',
-      cleanImage: 'aot',
-    };
-    storageMap.set(AIO_STAGE_SELECTION_STORAGE_KEY, JSON.stringify(savedSelection));
-
-    vi.resetModules();
-    const { useAioPipelineStore: freshStore } = await import(
-      '@/pages/dashboard/stores/aio-pipeline-store'
-    );
-
-    expect(freshStore.getState().aioStageSelection).toEqual(savedSelection);
-  });
 
 });
 
@@ -248,5 +217,36 @@ describe('useAioPipelineStore', () => {
     expect(freshStore.getState().aioCleanViaAi).toBe(true);
     expect(freshStore.getState().aioCleanAiModelKey).toBe('custom_clean:restored');
     expect(freshStore.getState().aioCleanAiInstructions).toBe('From storage');
+  });
+  it('persists stage model selections when the user changes a model', () => {
+    const nextSelection = {
+      ...useAioPipelineStore.getState().aioStageSelection,
+      recognizeText: 'paddleocr_ko_v5',
+    };
+
+    useAioPipelineStore.getState().setAioStageSelection(nextSelection);
+
+    expect(useAioPipelineStore.getState().aioStageSelection).toEqual(nextSelection);
+    expect(storageMap.get(AIO_STAGE_SELECTION_STORAGE_KEY)).toBe(
+      JSON.stringify(nextSelection),
+    );
+  });
+
+  it('restores remembered stage model selections in a fresh store instance', async () => {
+    const savedSelection = {
+      detectText: 'font_rtdetr_v2',
+      recognizeText: 'paddleocr_ko_v5',
+      getTranslations: 'google_translate',
+      segmentText: 'baka_content_cc',
+      cleanImage: 'aot',
+    };
+    storageMap.set(AIO_STAGE_SELECTION_STORAGE_KEY, JSON.stringify(savedSelection));
+
+    vi.resetModules();
+    const { useAioPipelineStore: freshStore } = await import(
+      '@/pages/dashboard/stores/aio-pipeline-store'
+    );
+
+    expect(freshStore.getState().aioStageSelection).toEqual(savedSelection);
   });
 });
