@@ -62,6 +62,12 @@ class PaddleManifestTests(unittest.TestCase):
             targets = [asset.target for asset in assets]
             self.assertEqual(len(targets), len(set(targets)), model_id)
             self.assertIn("ch_PP-OCRv5_mobile_det.onnx", targets)
+        korean = next(assets for model_id, assets in paddleocr_manifests().items() if model_id == "paddleocr_ko_v5")
+        self.assertEqual({asset.target for asset in korean}, {
+            "ch_PP-OCRv5_mobile_det.onnx",
+            "korean_PP-OCRv5_rec_mobile_infer.onnx",
+            "ppocrv5_korean_dict.txt",
+        })
             for asset in assets:
                 self.assertGreaterEqual(len(asset.urls), 2, asset.target)
                 # Every asset is digest-pinned, dictionaries included: an
