@@ -79,23 +79,27 @@ jobs:
           $buildExitCode = $LASTEXITCODE
 
           if ($buildExitCode -ne 0) {
-            Write-Host "Installer build failed with exit code $buildExitCode. Capturing generated NSIS source files..."
-            $searchRoots = @(
-              $env:TEMP,
-              "$env:LOCALAPPDATA\electron-builder\Cache",
-              (Join-Path (Get-Location) "release-desktop\ci")
-            ) | Where-Object { Test-Path -LiteralPath $_ }
+            Write-Host "Installer build failed with exit code $buildExitCode. Capturing electron-builder's generated NSIS debug script..."
 
-            $nsisFiles = @(
-              Get-ChildItem -Path $searchRoots -Recurse -File -ErrorAction SilentlyContinue |
-                Where-Object { $_.Extension -in @(".nsi", ".nsh") } |
-                Select-Object -First 30
-            )
+            # electron-builder saves DebugLogger data (including nsis.script) here
+            # from its finally block even when makensis exits with an error.
+            $builderDebug = Join-Path (Get-Location) "release-desktop\ci\builder-debug.yml"
+            if (Test-Path -LiteralPath $builderDebug -PathType Leaf) {
+              Copy-Item -LiteralPath $builderDebug -Destination (Join-Path $diagnosticDir "builder-debug.yml") -Force
+              Write-Host "Captured generated NSIS script: $builderDebug"
+            } else {
+              Write-Warning "builder-debug.yml was not created; listing available release diagnostics."
+              Get-ChildItem -LiteralPath (Join-Path (Get-Location) "release-desktop\ci") -Force -ErrorAction SilentlyContinue |
+                Select-Object Name, Length |
+                Format-Table -AutoSize |
+                Out-String |
+                Write-Host
+            }
 
-            foreach ($file in $nsisFiles) {
-              $safeName = ($file.FullName -replace '[:\\/ ]', '_')
-              Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $diagnosticDir "$safeName.txt") -Force
-              Write-Host "Captured NSIS source: $($file.FullName)"
+            # Keep the project's own NSIS hooks alongside the generated combined script.
+            $customNsis = Join-Path (Get-Location) "resources\installer.nsh"
+            if (Test-Path -LiteralPath $customNsis -PathType Leaf) {
+              Copy-Item -LiteralPath $customNsis -Destination (Join-Path $diagnosticDir "project-installer.nsh") -Force
             }
           }
 
@@ -347,6 +351,8 @@ jobs:
           name: AiAN-Studio-Installer-Diagnostics
           path: |
             ${{ runner.temp }}/AiANStudioDiagnostics/*.txt
+            ${{ runner.temp }}/AiANStudioDiagnostics/*.yml
+            ${{ runner.temp }}/AiANStudioDiagnostics/*.nsh
           if-no-files-found: warn
           retention-days: 14
 
