@@ -165,7 +165,7 @@ def _install_managed_model(
         return ensure_pororo_models_installed(languages=_pororo_languages_for_source(source_language))
     if normalized_model_id == "manga_ocr":
         return ensure_manga_ocr_models_installed()
-    if normalized_model_id in {"paddleocr", "paddleocr_en_v5", "paddleocr_latin_v5", "paddleocr_ch_v5"}:
+    if normalized_model_id in {"paddleocr", "paddleocr_en_v5", "paddleocr_latin_v5", "paddleocr_ch_v5", "paddleocr_ko_v5"}:
         return ensure_paddleocr_models_installed(normalized_model_id)
     if normalized_model_id in {"aot", "lama_manga", "opencv_lama", "lama_fp32"}:
         return ensure_inpainting_model_installed(normalized_model_id)
@@ -310,7 +310,7 @@ async def install_manga_ocr_model(payload: MangaOCRInstallRequest | None = None)
 async def install_paddleocr_model(payload: PaddleOCRInstallRequest | None = None) -> dict[str, Any]:
     model_id = (payload.model_id if payload else None) or "paddleocr"
     normalized_model_id = model_id.strip().lower()
-    if normalized_model_id not in {"paddleocr", "paddleocr_en_v5", "paddleocr_latin_v5", "paddleocr_ch_v5"}:
+    if normalized_model_id not in {"paddleocr", "paddleocr_en_v5", "paddleocr_latin_v5", "paddleocr_ch_v5", "paddleocr_ko_v5"}:
         raise HTTPException(status_code=400, detail=f"Invalid PaddleOCR model: {model_id}")
 
     try:
