@@ -112,7 +112,6 @@
   "build": {
     "appId": "com.aian-studio.desktop",
     "productName": "AiAN Studio",
-    "copyright": "Copyright (C) 2026 AiAN Studio",
     "artifactName": "AiAN-Studio-${version}-${os}-${arch}.${ext}",
     "asar": true,
     "compression": "store",
