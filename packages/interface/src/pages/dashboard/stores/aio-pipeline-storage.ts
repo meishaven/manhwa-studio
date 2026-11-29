@@ -1,4 +1,5 @@
 import type { GpuStagePreferences } from '@/hooks/useAioSingleImageProcessor';
+import type { AioStageSelection } from '@/types/aioModelPresets';
 import { reportAioEvent } from '@/pages/dashboard/lib/aio-observability';
 import {
   aioModelPresetStateV2Schema,
@@ -7,6 +8,15 @@ import {
 import { loadPresetState } from '@/utils/aioModelPresets';
 
 export const GPU_STAGES_STORAGE_KEY = 'koma-aio-gpu-stages';
+export const AIO_STAGE_SELECTION_STORAGE_KEY = 'aian-aio-stage-selection-v1';
+
+const AIO_STAGE_SELECTION_KEYS = [
+  'detectText',
+  'recognizeText',
+  'getTranslations',
+  'segmentText',
+  'cleanImage',
+] as const;
 
 const GPU_STAGE_KEYS = [
   'detectText',
@@ -56,6 +66,38 @@ export function writeAioStorage(key: string, value: string): void {
     window.localStorage.setItem(key, value);
   } catch {
     reportAioEvent('storage-write-failed');
+  }
+}
+
+export function hasSavedAioStageSelection(): boolean {
+  return readAioStorage(AIO_STAGE_SELECTION_STORAGE_KEY) !== null;
+}
+
+export function loadAioStageSelection(
+  fallback: AioStageSelection,
+): AioStageSelection {
+  const saved = readAioStorage(AIO_STAGE_SELECTION_STORAGE_KEY);
+  if (saved === null) return { ...fallback };
+
+  try {
+    const parsed: unknown = JSON.parse(saved);
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+      throw new Error('Stored AIO stage selection must be an object.');
+    }
+
+    const record = parsed as Record<string, unknown>;
+    const selection = {} as AioStageSelection;
+    for (const key of AIO_STAGE_SELECTION_KEYS) {
+      const value = record[key];
+      if (typeof value !== 'string' || value.trim().length === 0) {
+        throw new Error(`Stored AIO stage selection is missing ${key}.`);
+      }
+      selection[key] = value.trim();
+    }
+    return selection;
+  } catch {
+    reportAioEvent('storage-validation-failed');
+    return { ...fallback };
   }
 }
 
