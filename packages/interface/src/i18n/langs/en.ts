@@ -4721,7 +4721,7 @@ export const enMessages = {
   'discord.presence.appName': "AiAN Studio",
   'discord.presence.button.website': "Website",
   'discord.presence.button.download': "Download",
-  'discord.presence.idle.details': "Exploring scanlation tools",
+  'discord.presence.idle.details': "Deep Diving",
   'discord.presence.idle.state': "Idle",
   'discord.presence.workspace.details': "Organizing pages and lining up the workflow",
   'discord.presence.aio.details': "Running the end-to-end manga pipeline",
