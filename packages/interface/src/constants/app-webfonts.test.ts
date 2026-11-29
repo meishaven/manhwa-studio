@@ -10,10 +10,17 @@ describe("parseGoogleFontFamilies", () => {
   it("reads the family names the app stylesheet actually loads", () => {
     expect(parseGoogleFontFamilies(KOMA_FONT_STYLESHEET_URL)).toEqual([
       "Archivo",
+      "Bangers",
       "Cabin",
+      "Comic Neue",
+      "Gochi Hand",
       "Instrument Serif",
       "JetBrains Mono",
+      "Kalam",
       "Manrope",
+      "Nanum Pen Script",
+      "Patrick Hand",
+      "Permanent Marker",
     ]);
   });
 
@@ -47,18 +54,25 @@ describe("parseGoogleFontFamilies", () => {
 });
 
 describe("APP_WEBFONT_FAMILIES", () => {
-  it("is the single-sourced list of the five families main.tsx injects", () => {
+  it("is the single-sourced list of app and lettering families main.tsx injects", () => {
     expect(APP_WEBFONT_FAMILIES).toEqual([
       "Archivo",
+      "Bangers",
       "Cabin",
+      "Comic Neue",
+      "Gochi Hand",
       "Instrument Serif",
       "JetBrains Mono",
+      "Kalam",
       "Manrope",
+      "Nanum Pen Script",
+      "Patrick Hand",
+      "Permanent Marker",
     ]);
   });
 
   it("ships decoded names, with no '+' or %20 left over from the url", () => {
-    expect(APP_WEBFONT_FAMILIES).toHaveLength(5);
+    expect(APP_WEBFONT_FAMILIES).toHaveLength(12);
     for (const family of APP_WEBFONT_FAMILIES) {
       expect(family).not.toMatch(/[+%]/);
     }
