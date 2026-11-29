@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - fix/1.0.4-discord-ocr-model-memory
   workflow_dispatch:
 
 permissions:
