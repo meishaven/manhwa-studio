@@ -62,12 +62,6 @@ class PaddleManifestTests(unittest.TestCase):
             targets = [asset.target for asset in assets]
             self.assertEqual(len(targets), len(set(targets)), model_id)
             self.assertIn("ch_PP-OCRv5_mobile_det.onnx", targets)
-        korean = next(assets for model_id, assets in paddleocr_manifests().items() if model_id == "paddleocr_ko_v5")
-        self.assertEqual({asset.target for asset in korean}, {
-            "ch_PP-OCRv5_mobile_det.onnx",
-            "korean_PP-OCRv5_rec_mobile_infer.onnx",
-            "ppocrv5_korean_dict.txt",
-        })
             for asset in assets:
                 self.assertGreaterEqual(len(asset.urls), 2, asset.target)
                 # Every asset is digest-pinned, dictionaries included: an
@@ -75,6 +69,20 @@ class PaddleManifestTests(unittest.TestCase):
                 self.assertIsNotNone(asset.sha256, asset.target)
                 self.assertIsNotNone(_SHA256_HEX.match(asset.sha256 or ""), asset.target)
                 self.assertGreater(asset.size, 0, asset.target)
+
+        korean = next(
+            assets
+            for model_id, assets in paddleocr_manifests().items()
+            if model_id == "paddleocr_ko_v5"
+        )
+        self.assertEqual(
+            {asset.target for asset in korean},
+            {
+                "ch_PP-OCRv5_mobile_det.onnx",
+                "korean_PP-OCRv5_rec_mobile_infer.onnx",
+                "ppocrv5_korean_dict.txt",
+            },
+        )
 
     def test_candidates_are_byte_identical_mirrors_of_the_same_path(self) -> None:
         for model_id, assets in paddleocr_manifests().items():
