@@ -43,6 +43,20 @@ describe("translation models registry", () => {
     expect(model?.requirements.vramMin).toBe("0");
   });
 
+  test("exposes Korean PP-OCRv5 as a CPU-friendly Recognize Text model", () => {
+    const model = getLocalAioModelById("paddleocr_ko_v5");
+    expect(model).not.toBeNull();
+    expect(model?.stage).toBe("recognizeText");
+    expect(model?.sourceLanguages).toContain("ko");
+    expect(model?.sourceLanguages).toContain("en");
+    expect(model?.requirements.gpu).toBe(false);
+    expect(model?.requirements.vramMin).toBe("0");
+    expect(model?.installStrategy).toBe("backend_managed");
+    expect(model?.runtimeFamily).toBe("onnx_bundle");
+    expect(model?.backendInstallEndpoint).toBe("/models/install");
+    expect(model?.fileSize).toBe("17.51MB");
+  });
+
   test("keeps id lookups stable", () => {
     const firstModel = TRANSLATION_MODELS_REGISTRY[0];
     expect(firstModel).toBeDefined();
