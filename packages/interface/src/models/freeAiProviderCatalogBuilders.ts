@@ -138,12 +138,14 @@ export const createOcrStage = (
     defaultParams?: Record<string, string>;
     allowCustomModelInput?: boolean;
     modelInputPlaceholder?: string;
+    allowCustomApiBase?: boolean;
   },
 ): FreeProviderStageDefinition => ({
   stage: "ocr",
   requiresUserApiKey,
   transport: options?.transport ?? "openai_compatible",
   apiBaseTemplate,
+  allowCustomApiBase: options?.allowCustomApiBase ?? false,
   defaultApiBase: resolveProviderApiBase(
     apiBaseTemplate,
     options?.defaultParams ?? {},
@@ -166,12 +168,14 @@ export const createCleanStage = (
     defaultParams?: Record<string, string>;
     allowCustomModelInput?: boolean;
     modelInputPlaceholder?: string;
+    allowCustomApiBase?: boolean;
   },
 ): FreeProviderStageDefinition => ({
   stage: "clean",
   requiresUserApiKey,
   transport: options?.transport ?? "openai_compatible",
   apiBaseTemplate,
+  allowCustomApiBase: options?.allowCustomApiBase ?? false,
   defaultApiBase: resolveProviderApiBase(
     apiBaseTemplate,
     options?.defaultParams ?? {},
