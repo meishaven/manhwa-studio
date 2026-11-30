@@ -3,6 +3,7 @@ import {
   useMemo,
   useState,
   type ReactElement,
+  type CSSProperties,
 } from 'react';
 import { AlertTriangle } from 'lucide-react';
 
@@ -136,7 +137,7 @@ export const deriveNavRowsForImage = (
 
 export default function AioReviewIssuesSection(props: {
   readonly noir: boolean;
-  readonly sectionStyle?: React.CSSProperties;
+  readonly sectionStyle?: CSSProperties;
   readonly dragHandle?: AioSectionDragHandleProps;
 }): ReactElement {
   const { noir, sectionStyle, dragHandle } = props;
