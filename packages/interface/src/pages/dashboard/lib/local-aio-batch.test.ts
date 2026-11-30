@@ -123,6 +123,10 @@ const makeOptions = (
     translation_notes_enabled: false,
     neighbor_image_context_enabled: false,
     translation_memory_enabled: false,
+
+    translation_fallback_chain: [],
+
+    ocr_fallback_chain: [],
     glossary: [],
   },
   maskDilation: 5,
