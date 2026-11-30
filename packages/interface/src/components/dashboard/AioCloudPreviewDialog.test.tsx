@@ -366,7 +366,7 @@ describe('AioCloudPreviewDialog', () => {
       expect(screen.getByText(/vision\.googleapis\.com/)).toBeTruthy();
     });
     const inputs = screen.getAllByRole('spinbutton');
-    expect(inputs.length).toBe(3);
+    expect(inputs.length).toBe(4);
     const ocrInput = inputs[0];
     if (!(ocrInput instanceof HTMLInputElement)) {
       throw new Error('OCR rate input missing');
