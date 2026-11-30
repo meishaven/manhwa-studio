@@ -196,7 +196,7 @@
       },
     },
     "apps/tools/koma-build-tool": {
-      "name": "@koma/build-tool",
+      "name": "@aian/release-tool",
       "version": "1.0.0",
       "dependencies": {
         "@fontsource/archivo": "^5.2.8",
@@ -670,7 +670,7 @@
 
     "@koma/auth-server": ["@koma/auth-server@workspace:apps/auth-server"],
 
-    "@koma/build-tool": ["@koma/build-tool@workspace:apps/tools/koma-build-tool"],
+    "@aian/release-tool": ["@aian/release-tool@workspace:apps/tools/koma-build-tool"],
 
     "@koma/config": ["@koma/config@workspace:packages/config"],
 
