@@ -54,7 +54,7 @@
       <span class="font-accent italic text-crimson">artifacts</span>
     </h2>
     <p class="mt-1 font-mono text-xs text-paper-dim">
-      Zips de cada acelerador + upload VPS.
+      Build runtime bundles for selected CPU/GPU profiles; publishing is optional.
     </p>
   </div>
 
@@ -80,11 +80,11 @@
     <!-- Actions -->
     <div class="flex gap-3">
       <button class="btn-primary" disabled={busy || profiles.filter((p) => p.enabled).length === 0} onclick={build}>
-        {busy ? "Building…" : "Gerar Profiles"}
+        {busy ? "Building…" : "Generate Profiles"}
         <span>📦</span>
       </button>
       <button class="btn-ghost" disabled={busy} onclick={deploy}>
-        {busy ? "Uploading…" : "Upload VPS"}
+        {busy ? "Uploading…" : "Publish Runtime Artifacts"}
         <span>↑</span>
       </button>
     </div>
