@@ -1,4 +1,4 @@
-import { UserRound, ShieldCheck, Scale, Ticket, Globe2, Palette, Moon, Sun, Lightbulb, MousePointer2, Keyboard, RotateCcw } from "lucide-react";
+import { UserRound, ShieldCheck, Scale, Ticket, Globe2, Palette, Moon, Sun, Lightbulb, Keyboard, RotateCcw } from "lucide-react";
 import { navigateToLegalDocument } from "../../../legal/navigation";
 import type React from "react";
 import type { AuthUser } from "../../../contexts/AuthContext";
@@ -46,8 +46,7 @@ interface SettingsGeneralTabArgs {
   systemLocales: AppLocale[];
   toolTipsEnabled: boolean;
   setToolTipsEnabled: (enabled: boolean) => void;
-  customCursorEnabled: boolean;
-  setCustomCursorEnabled: (enabled: boolean) => void;
+
   localResetBusy: boolean;
   handleResetLocalAppSettings: () => Promise<void>;
   localResetFeedback: LocalResetFeedbackState;
@@ -75,7 +74,7 @@ export const renderSettingsGeneralTabNoir = ({
   currentTheme, setCurrentTheme, currentFamily, setCurrentFamily,
   localeLabels,
   toolTipsEnabled, setToolTipsEnabled,
-  customCursorEnabled, setCustomCursorEnabled,
+
   localResetBusy, handleResetLocalAppSettings, localResetFeedback,
 }: SettingsGeneralTabArgs): React.ReactElement => (
   <div className="space-y-5" key="general">
@@ -230,13 +229,7 @@ export const renderSettingsGeneralTabNoir = ({
         onChange={setToolTipsEnabled} />
     </Sec>
 
-    <Sec icon={<MousePointer2 size={14} />} title={t("settings.customCursor.title")} desc={t("settings.customCursor.description")}>
-      <ToggleRow
-        title={t("settings.customCursor.enableTitle")}
-        desc={t("settings.customCursor.enableDesc")}
-        checked={customCursorEnabled}
-        onChange={setCustomCursorEnabled} />
-    </Sec>
+
 
     <Sec icon={<Keyboard size={14} />} title={t("settings.shortcuts.title")} desc={t("settings.shortcuts.description")}>
       <Alert tone="info">
