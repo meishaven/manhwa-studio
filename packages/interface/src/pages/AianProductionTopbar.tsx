@@ -20,7 +20,7 @@ import {
   WandSparkles,
   Zap,
 } from "lucide-react";
-import type { ToolMode, ViewMode } from "./koma-topbar/KomaTopbar.shared";
+import type { ToolMode, ViewMode } from "../types/dashboard.types";
 import "./aian-production-topbar.css";
 
 interface AianProductionTopbarProps {
