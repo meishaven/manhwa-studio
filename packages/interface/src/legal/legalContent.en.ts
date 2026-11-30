@@ -5,11 +5,11 @@ export const legalContentEn: LegalContentBundle = {
   documents: {
     terms: {
       eyebrow: "Terms of Service",
-      title: "KŌMA Studio Terms of Service",
+      title: "AiAN Studio Terms of Service",
       summary:
-        "Rules that govern access to KŌMA Studio, optional integrations, community areas, and use of the desktop and web-connected features.",
+        "Rules that govern access to AiAN Studio, optional integrations, community areas, and use of the desktop and web-connected features.",
       highlights: [
-        "KŌMA Studio combines a desktop application with web authentication, updates, support, and optional remote services.",
+        "AiAN Studio combines a desktop application with web authentication, updates, support, and optional remote services.",
         "You remain responsible for the rights, permissions, and legality of the files, prompts, links, and materials you submit or publish.",
         "Features, integrations, and security controls may change when laws, providers, or abuse-prevention requirements change.",
       ],
@@ -17,7 +17,7 @@ export const legalContentEn: LegalContentBundle = {
         {
           title: "1. Service scope",
           paragraphs: [
-            "KŌMA Studio provides tools for cleaning, redraw, OCR, translation, typesetting, workflow automation, assisted publishing, and related scanlation productivity features. Some features run entirely on the device, while others depend on remote infrastructure for account management, support, updates, managed services, or user-enabled integrations.",
+            "AiAN Studio provides tools for cleaning, redraw, OCR, translation, typesetting, workflow automation, assisted publishing, and related scanlation productivity features. Some features run entirely on the device, while others depend on remote infrastructure for account management, support, updates, managed services, or user-enabled integrations.",
             "The service may evolve over time. We may add, change, replace, or discontinue features, providers, model catalogs, security requirements, or compatibility rules when necessary for product operation, legal compliance, or infrastructure integrity.",
           ],
         },
@@ -36,8 +36,8 @@ export const legalContentEn: LegalContentBundle = {
         {
           title: "3. User content, rights, and acceptable use",
           paragraphs: [
-            "You keep ownership of your content. However, you grant KŌMA Studio the limited rights needed to host, transmit, cache, transform, display, or process that content solely to operate the features you request, maintain security, and provide support.",
-            "You represent that you have the necessary rights, licenses, authorizations, and lawful basis to upload, process, publish, or share any image, text, prompt, log, attachment, or link you use in the service. KŌMA Studio does not grant you rights over third-party works and does not validate your chain of title.",
+            "You keep ownership of your content. However, you grant AiAN Studio the limited rights needed to host, transmit, cache, transform, display, or process that content solely to operate the features you request, maintain security, and provide support.",
+            "You represent that you have the necessary rights, licenses, authorizations, and lawful basis to upload, process, publish, or share any image, text, prompt, log, attachment, or link you use in the service. AiAN Studio does not grant you rights over third-party works and does not validate your chain of title.",
           ],
           bullets: [
             "Do not use the service to violate copyright, trademark, privacy, confidentiality, personality rights, or platform security.",
@@ -48,14 +48,14 @@ export const legalContentEn: LegalContentBundle = {
         {
           title: "4. Third-party services and integrations",
           paragraphs: [
-            "Features such as Blogger, Imgur, Discord webhooks, bring-your-own-key AI providers, and other connectors work only when you deliberately enable them. When you trigger those flows, KŌMA Studio may send the selected content, credentials, metadata, and execution instructions that are necessary to complete the requested action.",
+            "Features such as Blogger, Imgur, Discord webhooks, bring-your-own-key AI providers, and other connectors work only when you deliberately enable them. When you trigger those flows, AiAN Studio may send the selected content, credentials, metadata, and execution instructions that are necessary to complete the requested action.",
             "Third-party services operate under their own terms, privacy notices, retention rules, rate limits, and availability commitments. We are not responsible for downtime, policy changes, account restrictions, data handling, or losses caused by providers that you choose to connect or by credentials that you configure.",
           ],
         },
         {
           title: "5. Availability, liability, and updates",
           paragraphs: [
-            "The service is provided on an as-available and as-updated basis. To the maximum extent permitted by law, KŌMA Studio is not liable for indirect damages, loss of profit, editorial delays, failed external publication, provider outages, or losses caused by unlawful or unauthorized use of the service by the user.",
+            "The service is provided on an as-available and as-updated basis. To the maximum extent permitted by law, AiAN Studio is not liable for indirect damages, loss of profit, editorial delays, failed external publication, provider outages, or losses caused by unlawful or unauthorized use of the service by the user.",
             "Nothing in these terms excludes non-waivable consumer or privacy rights. We may update these terms and the related legal notices when the product, laws, providers, or risk profile change. The current version is published in the Legal Center, and renewed acceptance may be required for continued use.",
           ],
         },
@@ -63,11 +63,11 @@ export const legalContentEn: LegalContentBundle = {
     },
     privacy: {
       eyebrow: "Privacy Policy",
-      title: "KŌMA Studio Privacy Policy",
+      title: "AiAN Studio Privacy Policy",
       summary:
-        "How KŌMA Studio collects, uses, shares, stores, and protects personal data related to accounts, support, security, integrations, and community features.",
+        "How AiAN Studio collects, uses, shares, stores, and protects personal data related to accounts, support, security, integrations, and community features.",
       highlights: [
-        "KŌMA Studio acts as the controller for the processing described here, except when a third party acts on its own behalf as an independent controller.",
+        "AiAN Studio acts as the controller for the processing described here, except when a third party acts on its own behalf as an independent controller.",
         "We process account, device, support, moderation, and integration data to operate the service, protect users, and comply with legal obligations.",
         "We do not use advertising cookies in the current product and we do not sell personal data.",
       ],
@@ -75,7 +75,7 @@ export const legalContentEn: LegalContentBundle = {
         {
           title: "1. Scope and controller role",
           paragraphs: [
-            "This policy applies to KŌMA Studio's desktop application, web authentication flows, support operations, bug-report flows, community areas, and connected services. For the processing described in this policy, KŌMA Studio acts as the controller, except where another provider determines its own purposes and means of processing.",
+            "This policy applies to AiAN Studio's desktop application, web authentication flows, support operations, bug-report flows, community areas, and connected services. For the processing described in this policy, AiAN Studio acts as the controller, except where another provider determines its own purposes and means of processing.",
             "Email providers, AI providers connected by you, external publishing platforms, and infrastructure partners may act as processors or independent controllers depending on the activity. Their own legal documents also apply to the data they process on their own behalf.",
           ],
         },
@@ -118,19 +118,19 @@ export const legalContentEn: LegalContentBundle = {
     },
     cookies: {
       eyebrow: "Cookie Policy",
-      title: "KŌMA Studio Cookie Policy",
+      title: "AiAN Studio Cookie Policy",
       summary:
-        "How KŌMA Studio uses cookies, local storage, and related technologies for authentication, security, and product operation.",
+        "How AiAN Studio uses cookies, local storage, and related technologies for authentication, security, and product operation.",
       highlights: [
         "The current product relies primarily on strictly necessary cookies and local storage needed to authenticate users and keep the product secure.",
         "The desktop application also stores some data locally through Electron and app storage, not only through browser cookies.",
-        "If KŌMA Studio introduces analytics, advertising, or personalization cookies that are not strictly necessary, this policy and related controls will be updated before that use becomes standard.",
+        "If AiAN Studio introduces analytics, advertising, or personalization cookies that are not strictly necessary, this policy and related controls will be updated before that use becomes standard.",
       ],
       sections: [
         {
           title: "1. Technologies we use",
           paragraphs: [
-            "KŌMA Studio may use HttpOnly cookies, session cookies, browser storage, desktop app storage, remembered-email preferences, device identifiers, and similar technologies to keep users signed in, secure sessions, remember product state, and support login, recovery, and update flows.",
+            "AiAN Studio may use HttpOnly cookies, session cookies, browser storage, desktop app storage, remembered-email preferences, device identifiers, and similar technologies to keep users signed in, secure sessions, remember product state, and support login, recovery, and update flows.",
           ],
         },
         {
@@ -147,7 +147,7 @@ export const legalContentEn: LegalContentBundle = {
         {
           title: "3. Local storage and desktop persistence",
           paragraphs: [
-            "KŌMA Studio may store non-sensitive preferences locally, such as interface state, selected language, remembered email, presets, update channel choices, or workflow convenience settings. Integration settings or tokens may also be stored locally when the feature requires it and the product is designed to keep that information on-device where possible.",
+            "AiAN Studio may store non-sensitive preferences locally, such as interface state, selected language, remembered email, presets, update channel choices, or workflow convenience settings. Integration settings or tokens may also be stored locally when the feature requires it and the product is designed to keep that information on-device where possible.",
           ],
         },
         {
@@ -160,9 +160,9 @@ export const legalContentEn: LegalContentBundle = {
     },
     content: {
       eyebrow: "Usage and Content Policy",
-      title: "KŌMA Studio Usage and Content Policy",
+      title: "AiAN Studio Usage and Content Policy",
       summary:
-        "Rules for uploaded files, community content, bug reports, external publishing, moderation, and lawful use of KŌMA Studio features.",
+        "Rules for uploaded files, community content, bug reports, external publishing, moderation, and lawful use of AiAN Studio features.",
       highlights: [
         "You may only process or publish content when you have the rights or lawful authorization to do so.",
         "Community and publishing features may be moderated, restricted, or removed when they create legal, abuse, or safety risk.",
@@ -189,7 +189,7 @@ export const legalContentEn: LegalContentBundle = {
         {
           title: "3. External publishing, AI providers, and integrations",
           paragraphs: [
-            "When you use Blogger, Imgur, Discord webhooks, AI providers, uploads, or other external connectors, you instruct KŌMA Studio to transmit the selected files, prompts, outputs, metadata, and technical instructions needed to complete the action. You are responsible for confirming that the destination, audience, and permissions are appropriate before you trigger the transfer.",
+            "When you use Blogger, Imgur, Discord webhooks, AI providers, uploads, or other external connectors, you instruct AiAN Studio to transmit the selected files, prompts, outputs, metadata, and technical instructions needed to complete the action. You are responsible for confirming that the destination, audience, and permissions are appropriate before you trigger the transfer.",
           ],
         },
         {
