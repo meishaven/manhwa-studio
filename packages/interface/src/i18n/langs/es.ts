@@ -289,7 +289,7 @@ export const esMessages: TranslationCatalog = {
   'login.travel.eyebrow': 'Punto de seguridad',
   'login.travel.title': 'Este equipo necesita autorización temporal',
   'login.travel.copy':
-    'Abre KŌMA Studio en tu PC principal y ve a Ajustes > Acceso de viaje para enviar el código y completar este inicio de sesión.',
+    'Abre AiAN Studio en tu PC principal y ve a Ajustes > Acceso de viaje para enviar el código y completar este inicio de sesión.',
   'login.travel.accountInUse': 'Cuenta en uso: {email}',
   'login.travel.sameAccount':
     'Usa la misma cuenta que ya tienes abierta en tu PC principal.',
@@ -1520,7 +1520,7 @@ export const esMessages: TranslationCatalog = {
   'resources.action.visit': 'Visitar',
   'resources.externalTools.title': 'Herramientas externas',
   'resources.externalTools.desc':
-    'Software y aplicaciones recomendados que complementan KŌMA Studio en tu flujo de trabajo de scanlation.',
+    'Software y aplicaciones recomendados que complementan AiAN Studio en tu flujo de trabajo de scanlation.',
   'resources.category.editing': 'Edición',
   'resources.category.ocr': 'OCR',
   'resources.category.translation': 'Traducción',
@@ -1905,7 +1905,7 @@ export const esMessages: TranslationCatalog = {
   'dashboard.topbar.scanlationFeed': 'Feed de Scanlation',
   'dashboard.topbar.rankings': 'Rankings',
   'dashboard.topbar.logout': 'Cerrar sesión',
-  'dashboard.topbar.brand': 'KŌMA Studio',
+  'dashboard.topbar.brand': 'AiAN Studio',
   'dashboard.topbar.autoManualBadge': 'A/M',
   'dashboard.topbar.zoomOut': 'Alejar',
   'dashboard.topbar.zoomIn': 'Acercar',
@@ -2388,7 +2388,7 @@ export const esMessages: TranslationCatalog = {
   'guides.common.advanced': 'Avanzado',
   'guides.home.title': 'Guías y tutoriales',
   'guides.home.description':
-    'Aprende a dominar cada herramienta de KŌMA Studio con guías paso a paso, consejos de productividad y ejemplos reales.',
+    'Aprende a dominar cada herramienta de AiAN Studio con guías paso a paso, consejos de productividad y ejemplos reales.',
   'guides.home.searchPlaceholder': 'Buscar guías, atajos, consejos...',
   'guides.home.searchAria': 'Buscar guías',
   'guides.home.continueReading': 'Continúa donde lo dejaste',
@@ -3358,7 +3358,7 @@ export const esMessages: TranslationCatalog = {
   'dashboard.cleaner.ai.defaultProvider': 'Nube / API / IA',
   'bugReport.screenshot.alt': 'Captura de pantalla',
   'pageTransition.loading.ariaLabel': 'Cargando',
-  'watermark.text.placeholder': 'KŌMA Studio',
+  'watermark.text.placeholder': 'AiAN Studio',
   'watermark.logo.alt': 'Logo',
   'dashboard.textDetection.regionActions.aria': 'Acciones de región',
   'dashboard.textDetection.manualModeRequired': 'Requiere modo manual',
@@ -4269,7 +4269,7 @@ export const esMessages: TranslationCatalog = {
   'dashboard.tour.preview.upload.formats':
     'JPG · PNG · WEBP · ZIP · PDF · CBZ · CB7 · PSD',
   'dashboard.tour.preview.stageEmpty': 'Carga imágenes para comenzar',
-  'dashboard.tour.welcome.title': 'Bienvenido al Panel de KŌMA Studio',
+  'dashboard.tour.welcome.title': 'Bienvenido al Panel de AiAN Studio',
   'dashboard.tour.welcome.body':
     'Este recorrido te guía por el flujo principal de la app: organizar páginas, elegir modos, configurar el pipeline AIO y exportar resultados sin tener que adivinar dónde está cada función.',
   'dashboard.tour.sidebar.title':
@@ -4894,7 +4894,7 @@ export const esMessages: TranslationCatalog = {
   'common.editorialDescription': "Descripción editorial",
   'common.removeValue': "Eliminar {value}",
   'settings.integrations.discordWebhook': "Webhook de Discord",
-  'discord.presence.appName': "KŌMA Studio",
+  'discord.presence.appName': "AiAN Studio",
   'discord.presence.button.website': "Sitio web",
   'discord.presence.button.download': "Descargar",
   'discord.presence.idle.details': "Explorando herramientas de scanlation",
