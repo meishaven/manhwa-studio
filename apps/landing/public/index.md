@@ -1,43 +1,28 @@
-# KŌMA Studio
+# AiAN Studio
 
-KŌMA Studio is free and open-source (MIT) scanlation software for manga, manhwa, and comics.
-It is a self-hostable desktop app, not a hosted service.
+AiAN Studio is a local-first desktop workspace for manhwa and vertical webtoon production. It brings Korean OCR, translation, artwork cleanup, typesetting and chapter export into one connected workflow.
 
-## Core workflows
+## Main workflow
+- Import local pages, folders and supported chapter archives.
+- Recognize Korean dialogue and inspect detected text regions.
+- Translate with configurable local or connected providers.
+- Clean original lettering while keeping the source page available.
+- Typeset translated text, adjust fonts and placement, and export finished pages.
+- Browse configured series and chapters through the optional Supabase library connector.
 
-- translate chapters with AI assistance
-- clean bubbles and redraw art
-- typeset dialogue and SFX
-- review chapter outputs before release
+## Product principles
+- Local models remain a first-class option.
+- Cloud providers are optional and configured by the user.
+- OCR and translation results remain reviewable and editable.
+- Chapter workflows support individual pages and long vertical content.
+- Existing user projects and settings should be preserved across upgrades.
 
-## Licensing and deployment
+## Project links
+- Source: https://github.com/meishaven/manhwa-studio
+- Releases: https://github.com/meishaven/manhwa-studio/releases
+- Issues: https://github.com/meishaven/manhwa-studio/issues
+- License: https://github.com/meishaven/manhwa-studio/blob/main/LICENSE
+- Roadmap: https://github.com/meishaven/manhwa-studio/blob/main/docs/AIAN_STUDIO_ROADMAP.md
+- Redesign brief: https://github.com/meishaven/manhwa-studio/blob/main/docs/AIAN_STUDIO_1.0.6_REDESIGN.md
 
-- License: MIT — commercial use, forks and redistribution allowed
-- Free forever: no paid tier, no credits, no paywalled features
-- Runs on the user's machine: no account, no license server, no usage telemetry
-- Bring your own model: OpenAI, Anthropic, Gemini, or a local OpenAI-compatible endpoint
-- Platforms: Windows, macOS, Linux — or build it from source
-
-## Primary links
-
-- Website: https://koma-studio.site/
-- Source code: https://github.com/klaus-2/koma-studio
-- License: https://github.com/klaus-2/koma-studio/blob/main/LICENSE
-- Contributing: https://koma-studio.site/contributing/
-- Chat / Open WebUI: https://chat.koma-studio.site/
-- Auth: https://auth.koma-studio.site/
-- Download: https://koma-studio.site/download/
-- Community: https://discord.gg/tzaV2efD4e
-
-## Agent-friendly resources
-
-- LLMS summary: https://koma-studio.site/llms.txt
-- Full machine-readable context: https://koma-studio.site/llms-full.txt
-- API catalog: https://koma-studio.site/.well-known/api-catalog
-- Agent skills index: https://koma-studio.site/.well-known/agent-skills/index.json
-- MCP server card: https://koma-studio.site/.well-known/mcp/server-card.json
-
-## Product summary
-
-KŌMA Studio helps scanlation teams run desktop-native chapter production with one workspace for
-translation, cleanup, redraw, typesetting, and QA — under an open-source license they control.
+The public website domain is not configured yet. Use the repository and release links above until the project owner publishes an official domain.

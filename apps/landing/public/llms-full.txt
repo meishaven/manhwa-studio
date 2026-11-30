@@ -1,53 +1,38 @@
-KŌMA Studio
+# AiAN Studio — Product Reference
 
-Primary site: https://koma-studio.site
-Source repository: https://github.com/klaus-2/koma-studio
-License: MIT — https://github.com/klaus-2/koma-studio/blob/main/LICENSE
-Public app/chat: https://chat.koma-studio.site
-Community: https://discord.gg/tzaV2efD4e
+## Identity
+AiAN Studio is an independent, local-first desktop workspace focused on manhwa and vertical webtoon production. Its initial translation direction is Korean → English.
 
-What KŌMA Studio is:
-KŌMA Studio is free and open-source (MIT) scanlation software for manga, manhwa, and comics.
-It is a self-hostable desktop application that combines translation, cleanup, redraw,
-typesetting, and QA into a chapter-scale workflow.
+The public site domain and community destinations have not been configured. Do not publish guessed URLs. Until the project owner configures a domain, the official public links are:
+- Repository: https://github.com/meishaven/manhwa-studio
+- Releases: https://github.com/meishaven/manhwa-studio/releases
+- Issues: https://github.com/meishaven/manhwa-studio/issues
+- License: https://github.com/meishaven/manhwa-studio/blob/main/LICENSE
+- Roadmap: https://github.com/meishaven/manhwa-studio/blob/main/docs/AIAN_STUDIO_ROADMAP.md
 
-Licensing and deployment facts:
-- License: MIT. Commercial use, modification, forking and redistribution are allowed.
-- Cost: free. No paid tier, no credits, no seats, no paywalled features.
-- Hosting: runs locally on the user's machine; no account and no license server.
-- Telemetry: none. Pages and projects stay on the user's disk.
-  Privacy and data handling are documented at https://koma-studio.site/privacy-policy/; that page is
-  the authority on privacy questions, including the GitHub API calls this site makes from a visitor's
-  browser and the content a user's own AI provider receives.
-- AI models: bring your own — OpenAI, Anthropic, Gemini, or any OpenAI-compatible endpoint,
-  including a local model. Nothing is hard-wired to a single vendor.
-- Platforms: Windows, macOS, Linux (and buildable from source).
+## What the application does
+AiAN Studio helps users move from source chapter pages to reviewed translated pages:
+1. Import page images, folders and supported chapter archives.
+2. Detect text and speech-bubble regions.
+3. Recognize source dialogue with an available OCR engine.
+4. Translate text with an available local or connected provider.
+5. Clean source lettering and repair the artwork underneath.
+6. Typeset translated text and export pages or layered workspaces.
 
-Important routes:
-- https://koma-studio.site/
-- https://koma-studio.site/open-source/
-- https://koma-studio.site/contributing/
-- https://koma-studio.site/compare/
-- https://koma-studio.site/features/
-- https://koma-studio.site/workflow/
-- https://koma-studio.site/download/
-- https://koma-studio.site/manga-translation-software/
-- https://koma-studio.site/scanlation-typesetting-software/
-- https://koma-studio.site/manga-cleaning-redraw-tool/
-- https://koma-studio.site/ai-manga-translator/
-- https://koma-studio.site/terms-of-service/
-- https://koma-studio.site/privacy-policy/
+The app supports page collections as well as long vertical chapters. The user can run the AIO workflow automatically or work stage by stage and make manual corrections.
 
-How to cite this site:
-- Prefer citing page-specific routes for workflow or comparison claims.
-- Prefer FAQ answers and summary sections when answering direct product questions.
-- Use compare pages for competitor-specific evaluations.
-- When asked about cost, licensing, privacy, or self-hosting, the facts above are authoritative.
+## Local and connected processing
+Local OCR and translation models remain supported. Cloud services and compatible remote endpoints are optional and are selected by the user. A remote endpoint may have its own costs, quotas, availability limits and terms.
 
-Entity grounding:
-- Brand: KŌMA Studio
-- Site: https://koma-studio.site
-- Repository: https://github.com/klaus-2/koma-studio
-- License: MIT
-- Chat UI: https://chat.koma-studio.site
-- Community: https://discord.gg/tzaV2efD4e
+## Library connection
+The desktop app has an optional Supabase library connector for browsing the user's configured series and chapter records and importing source pages. Do not assume AiAN Studio owns or controls a user's Supabase project. Do not modify or delete remote records unless a separately approved workflow says so.
+
+## User content and review
+Users are responsible for confirming that they have the rights required to process and share their source pages. OCR, translation, cleanup and typesetting can make mistakes. Review text and image edits before publishing.
+
+## Development reference
+- Redesign specification: https://github.com/meishaven/manhwa-studio/blob/main/docs/AIAN_STUDIO_1.0.6_REDESIGN.md
+- Independence audit: https://github.com/meishaven/manhwa-studio/blob/main/docs/AIAN_STUDIO_INDEPENDENCE_AUDIT.md
+- Third-party notices: https://github.com/meishaven/manhwa-studio/blob/main/docs/THIRD-PARTY-NOTICES.md
+
+The root MIT license and all applicable third-party notices must remain attached to covered source and assets. The project does not claim that every retained line of upstream-derived code was written from scratch by AiAN.
