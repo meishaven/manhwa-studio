@@ -223,9 +223,7 @@ fn test_vps_status_parse_valid() {
             let s = parts[2];
             s.trim_end_matches('G').parse().unwrap_or(0.0)
         },
-        use_pct: {
-            parts[3].trim_end_matches('%').parse().unwrap_or(0.0)
-        },
+        use_pct: { parts[3].trim_end_matches('%').parse().unwrap_or(0.0) },
     };
 
     assert_eq!(status.total_gb, 49.0);
@@ -328,9 +326,36 @@ fn test_build_result_failure() {
 #[test]
 fn test_progress_event_edge_cases() {
     let cases = vec![
-        ("warn case", ProgressEvent { phase: "".into(), message: "WARN: deprecation".into(), pct: 50.0, is_warn: true, is_error: false }),
-        ("error case", ProgressEvent { phase: "test".into(), message: "ERROR: crash".into(), pct: 100.0, is_warn: false, is_error: true }),
-        ("both false", ProgressEvent { phase: "info".into(), message: "all good".into(), pct: 0.0, is_warn: false, is_error: false }),
+        (
+            "warn case",
+            ProgressEvent {
+                phase: "".into(),
+                message: "WARN: deprecation".into(),
+                pct: 50.0,
+                is_warn: true,
+                is_error: false,
+            },
+        ),
+        (
+            "error case",
+            ProgressEvent {
+                phase: "test".into(),
+                message: "ERROR: crash".into(),
+                pct: 100.0,
+                is_warn: false,
+                is_error: true,
+            },
+        ),
+        (
+            "both false",
+            ProgressEvent {
+                phase: "info".into(),
+                message: "all good".into(),
+                pct: 0.0,
+                is_warn: false,
+                is_error: false,
+            },
+        ),
     ];
 
     for (name, ev) in &cases {
