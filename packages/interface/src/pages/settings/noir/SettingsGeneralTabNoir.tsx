@@ -1,11 +1,10 @@
-import { UserRound, ShieldCheck, Scale, Ticket, Globe2, Palette, Moon, Sun, Lightbulb, Keyboard, RotateCcw } from "lucide-react";
+import { UserRound, ShieldCheck, Scale, Ticket, Globe2, Moon, Sun, Lightbulb, Keyboard, RotateCcw } from "lucide-react";
 import { navigateToLegalDocument } from "../../../legal/navigation";
 import type React from "react";
 import type { AuthUser } from "../../../contexts/AuthContext";
 import type { useI18n } from "../../../i18n";
 import type { AppLocale } from "../../../i18n/config";
-import type { KomaTheme, KomaThemeFamily } from "@koma/ui/stores/theme-store";
-import { THEME_FAMILIES } from "@koma/ui/themes/registry";
+import type { KomaTheme } from "@koma/ui/stores/theme-store";
 import { UI_SCALE_OPTIONS, useUiScaleStore } from "@koma/ui/stores/ui-scale-store";
 import type { LocalResetFeedbackState, TravelTokenMetadata } from "../settings.types";
 import { shortId } from "../settings.constants";
@@ -37,8 +36,6 @@ interface SettingsGeneralTabArgs {
   travelError: string | null;
   currentTheme: KomaTheme;
   setCurrentTheme: (theme: KomaTheme) => void;
-  currentFamily: KomaThemeFamily;
-  setCurrentFamily: (family: KomaThemeFamily) => void;
   locale: AppLocale;
   localeLabels: Record<AppLocale, string>;
   setLocale: (locale: AppLocale) => void;
@@ -71,7 +68,7 @@ export const renderSettingsGeneralTabNoir = ({
   profileFeedback, profileError,
   maskedDest, travelExpires, travelDuration, travelBusy, emailDeliveryEnabled,
   handleTravel, travelBlocked, travelFeedback, travelMeta, fmtDate, travelDaysLabel, travelError,
-  currentTheme, setCurrentTheme, currentFamily, setCurrentFamily,
+  currentTheme, setCurrentTheme,
   localeLabels,
   toolTipsEnabled, setToolTipsEnabled,
 
@@ -170,28 +167,7 @@ export const renderSettingsGeneralTabNoir = ({
       </div>
     </Sec>
 
-    <Sec icon={<Palette size={14} />} title={t("settings.theme.styleLabel")} desc={t("settings.theme.styleDescription")}>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {THEME_FAMILIES.map((family) => {
-          const active = currentFamily === family.id;
-          return (
-            <button key={family.id} type="button" onClick={() => setCurrentFamily(family.id)}
-              aria-pressed={active}
-              className={`panel-cut-sm hard-hover relative flex items-center gap-3 border p-4 text-left transition-colors ${active ? "border-crimson/60 bg-crimson/8" : "border-paper/12 bg-ink/50"
-                }`}>
-              <span aria-hidden className={`font-display text-3xl font-black ${active ? "text-crimson" : "text-paper/15"}`}>
-                {family.glyph}
-              </span>
-              <span className="min-w-0">
-                <span className="block font-display text-xs font-black uppercase tracking-tight text-paper">{t(family.nameKey)}</span>
-                <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-wider text-paper/40">{t(family.descKey)}</span>
-              </span>
-              {active && <span aria-hidden className="absolute right-3 top-3 h-2 w-2 bg-crimson" />}
-            </button>
-          );
-        })}
-      </div>
-    </Sec>
+
 
     <Sec icon={<Moon size={14} />} title={t("settings.theme.title")} desc={t("settings.theme.description")}>
       <div className="grid gap-3 sm:grid-cols-2">
