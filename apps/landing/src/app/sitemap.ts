@@ -5,6 +5,7 @@ import { LEGAL_PATHS } from "@/content/legal";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!SITE_URL) return [];
   const now = new Date();
 
   return ALL_ROUTES.map((route) => ({

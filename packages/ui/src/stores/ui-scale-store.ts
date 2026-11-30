@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — UI Scale Store
+   AiAN Studio — UI Scale Store
    Interface scale (0.9 | 1 | 1.25 | 1.5) × compact density,
    localStorage persistence
    ============================================================ */

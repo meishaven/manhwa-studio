@@ -1,0 +1,208 @@
+/* AiAN Studio — cohesive desktop workspace system. */
+
+:root[data-theme-family='noir'] {
+  --aian-bg: #111518;
+  --aian-surface: #171e21;
+  --aian-surface-raised: #20292c;
+  --aian-line: #303a3d;
+  --aian-text: #f1f0e9;
+  --aian-muted: #a4b0ae;
+  --aian-jade: #66c6a7;
+  --aian-copper: #d99a67;
+  --aian-rose: #d77b82;
+  --auth-bg: var(--aian-bg);
+  --auth-text: var(--aian-text);
+  --auth-text-muted: var(--aian-muted);
+  --auth-purple: var(--aian-jade);
+  --auth-purple-dim: rgba(102, 198, 167, .14);
+  --auth-cyan: var(--aian-copper);
+  --auth-cyan-dim: rgba(217, 154, 103, .12);
+  --auth-rose: var(--aian-rose);
+  --auth-rose-dim: rgba(215, 123, 130, .12);
+  --auth-amber: var(--aian-copper);
+  --auth-emerald: var(--aian-jade);
+  --auth-card-bg: rgba(23, 30, 33, .98);
+  --auth-card-border: rgba(164, 176, 174, .18);
+  --auth-input-bg: #11191c;
+  --auth-input-border: rgba(164, 176, 174, .22);
+  --auth-radius: 12px;
+  --auth-radius-lg: 16px;
+  font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  color: var(--aian-text);
+}
+:root[data-theme-family='noir'][data-theme='light'] {
+  --aian-bg: #f2f4f0;
+  --aian-surface: #ffffff;
+  --aian-surface-raised: #e8eee9;
+  --aian-line: #d4ddd7;
+  --aian-text: #1b2925;
+  --aian-muted: #596b64;
+  --aian-jade: #22785d;
+  --aian-copper: #93613c;
+  --aian-rose: #a84c57;
+  --auth-bg: var(--aian-bg);
+  --auth-text: var(--aian-text);
+  --auth-text-muted: var(--aian-muted);
+  --auth-purple: var(--aian-jade);
+  --auth-purple-dim: rgba(34, 120, 93, .12);
+  --auth-cyan: var(--aian-copper);
+  --auth-cyan-dim: rgba(147, 97, 60, .12);
+  --auth-rose: var(--aian-rose);
+  --auth-rose-dim: rgba(168, 76, 87, .1);
+  --auth-amber: var(--aian-copper);
+  --auth-emerald: var(--aian-jade);
+  --auth-card-bg: #ffffff;
+  --auth-card-border: rgba(27, 41, 37, .14);
+  --auth-input-bg: #f6f8f5;
+  --auth-input-border: #d4ddd7;
+}
+
+/* Chapter workspace surfaces */
+:root[data-theme-family='noir'] .koma-dash {
+  background: var(--aian-bg);
+  color: var(--aian-text);
+  font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+}
+:root[data-theme-family='noir'] .koma-dash__bg {
+  background:
+    radial-gradient(ellipse at 9% 4%, color-mix(in srgb, var(--aian-jade) 7%, transparent), transparent 46%),
+    radial-gradient(ellipse at 94% 93%, color-mix(in srgb, var(--aian-copper) 5%, transparent), transparent 42%),
+    var(--aian-bg);
+}
+:root[data-theme-family='noir'] .koma-dash__halftone { display: none; }
+:root[data-theme-family='noir'] .koma-dash__sidebar,
+:root[data-theme-family='noir'] .koma-dash__tools {
+  background: var(--aian-surface);
+  border-color: var(--aian-line);
+  backdrop-filter: none;
+  box-shadow: none;
+}
+:root[data-theme-family='noir'] .koma-dash__main { background: var(--aian-bg); }
+:root[data-theme-family='noir'] .koma-sidebar__top,
+:root[data-theme-family='noir'] .koma-tools__header { border-color: var(--aian-line); }
+:root[data-theme-family='noir'] .koma-tools__header {
+  height: 52px;
+  min-height: 52px;
+  color: var(--aian-muted);
+  font-weight: 650;
+}
+:root[data-theme-family='noir'] .koma-tools__body {
+  gap: 10px;
+  padding: 12px;
+  background: var(--aian-surface);
+}
+:root[data-theme-family='noir'] .koma-stage {
+  padding: 20px;
+  background: var(--aian-bg);
+}
+:root[data-theme-family='noir'] .koma-stage__empty {
+  border-color: var(--aian-line);
+  background: var(--aian-surface);
+  color: var(--aian-muted);
+}
+:root[data-theme-family='noir'] .koma-stage__empty p { color: var(--aian-text); }
+
+/* Reusable surfaces: flatter elevation, readable borders, no decorative glow. */
+:root[data-theme-family='noir'] .koma-card-surface,
+:root[data-theme-family='noir'] .koma-tools__config,
+:root[data-theme-family='noir'] .koma-tools__hint,
+:root[data-theme-family='noir'] .koma-stage__tip,
+:root[data-theme-family='noir'] .koma-stg-section,
+:root[data-theme-family='noir'] .koma-modal {
+  border: 1px solid var(--aian-line);
+  border-radius: 12px;
+  background: var(--aian-surface);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+:root[data-theme-family='noir'] .koma-card-surface__title,
+:root[data-theme-family='noir'] .koma-tools__configTitle,
+:root[data-theme-family='noir'] .koma-stg-section__desc,
+:root[data-theme-family='noir'] .koma-tools__hint { color: var(--aian-muted); }
+:root[data-theme-family='noir'] .koma-tools__hint svg { color: var(--aian-jade); opacity: 1; }
+
+:root[data-theme-family='noir'] .koma-field input,
+:root[data-theme-family='noir'] .koma-field select,
+:root[data-theme-family='noir'] .koma-field textarea,
+:root[data-theme-family='noir'] .koma-input,
+:root[data-theme-family='noir'] .koma-select,
+:root[data-theme-family='noir'] .koma-textarea {
+  border-color: var(--aian-line);
+  background: var(--aian-bg);
+  color: var(--aian-text);
+  box-shadow: none;
+}
+:root[data-theme-family='noir'] .koma-btn--primary,
+:root[data-theme-family='noir'] .koma-modal__btn--primary {
+  border: 1px solid var(--aian-jade);
+  background: var(--aian-jade);
+  color: #102019;
+  box-shadow: none;
+}
+:root[data-theme-family='noir'] .koma-btn--primary:hover:not(:disabled),
+:root[data-theme-family='noir'] .koma-modal__btn--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--aian-jade) 88%, white);
+  filter: none;
+}
+:root[data-theme-family='noir'] .koma-btn--ghost,
+:root[data-theme-family='noir'] .koma-modal__btn--ghost,
+:root[data-theme-family='noir'] .koma-iconbtn {
+  border-color: var(--aian-line);
+  background: color-mix(in srgb, var(--aian-surface) 90%, transparent);
+  color: var(--aian-muted);
+}
+:root[data-theme-family='noir'] .koma-btn--ghost:hover:not(:disabled),
+:root[data-theme-family='noir'] .koma-modal__btn--ghost:hover:not(:disabled),
+:root[data-theme-family='noir'] .koma-iconbtn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--aian-jade) 42%, var(--aian-line));
+  background: color-mix(in srgb, var(--aian-jade) 9%, var(--aian-surface));
+  color: var(--aian-text);
+}
+:root[data-theme-family='noir'] .koma-btn:focus-visible,
+:root[data-theme-family='noir'] .koma-iconbtn:focus-visible,
+:root[data-theme-family='noir'] .koma-modal__btn:focus-visible,
+:root[data-theme-family='noir'] .koma-field input:focus-visible,
+:root[data-theme-family='noir'] .koma-field select:focus-visible,
+:root[data-theme-family='noir'] .koma-field textarea:focus-visible {
+  outline: 2px solid var(--aian-jade);
+  outline-offset: 2px;
+}
+:root[data-theme-family='noir'] .koma-modal-backdrop {
+  background: color-mix(in srgb, var(--aian-bg) 78%, transparent);
+  backdrop-filter: blur(5px);
+}
+:root[data-theme-family='noir'] .koma-modal { color: var(--aian-text); }
+:root[data-theme-family='noir'] .koma-modal__title { color: var(--aian-text); }
+:root[data-theme-family='noir'] .koma-modal__header-icon {
+  border-color: color-mix(in srgb, var(--aian-jade) 25%, var(--aian-line));
+  background: color-mix(in srgb, var(--aian-jade) 10%, var(--aian-surface));
+  color: var(--aian-jade);
+}
+:root[data-theme-family='noir'] .koma-modal__footer {
+  border-color: var(--aian-line);
+  background: var(--aian-surface-raised);
+}
+
+/* Retire the inherited comic-frame cut and glass treatments in the app UI. */
+:root[data-theme-family='noir'] .panel-cut,
+:root[data-theme-family='noir'] .panel-cut-sm { clip-path: none; }
+:root[data-theme-family='noir'] .glass {
+  background: var(--aian-surface);
+  border-color: var(--aian-line);
+  backdrop-filter: none;
+}
+:root[data-theme-family='noir'] .hard-hover { box-shadow: none; }
+:root[data-theme-family='noir'] .koma-dash * { scrollbar-color: #3b4c47 transparent; }
+:root[data-theme-family='noir'] .koma-dash ::selection {
+  color: #102019;
+  background: var(--aian-jade);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-family='noir'] *,
+  :root[data-theme-family='noir'] *::before,
+  :root[data-theme-family='noir'] *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — UI Scale application
+   AiAN Studio — UI Scale application
    Mirror of applyTheme: applies style.zoom + the compact-density
    class to the document root, live (no restart).
    ============================================================ */

@@ -286,7 +286,7 @@ export const hiMessages: TranslationCatalog = {
   'login.travel.eyebrow': 'Pemeriksaan keamanan',
   'login.travel.title': 'Komputer ini memerlukan otorisasi sementara',
   'login.travel.copy':
-    'Buka KŌMA Studio di PC utama Anda dan buka Pengaturan > Akses Perjalanan untuk mengirim kode dan menyelesaikan proses masuk ini.',
+    'Buka AiAN Studio di PC utama Anda dan buka Pengaturan > Akses Perjalanan untuk mengirim kode dan menyelesaikan proses masuk ini.',
   'login.travel.accountInUse': 'Akun yang digunakan: {email}',
   'login.travel.sameAccount':
     'Gunakan akun yang sama yang sudah terbuka di PC utama Anda.',
@@ -1490,7 +1490,7 @@ export const hiMessages: TranslationCatalog = {
   'resources.action.visit': 'Kunjungi',
   'resources.externalTools.title': 'Alat Eksternal',
   'resources.externalTools.desc':
-    'Software dan aplikasi yang direkomendasikan untuk melengkapi KŌMA Studio dalam alur kerja scanlation Anda.',
+    'Software dan aplikasi yang direkomendasikan untuk melengkapi AiAN Studio dalam alur kerja scanlation Anda.',
   'resources.category.editing': 'Editing',
   'resources.category.ocr': 'OCR',
   'resources.category.translation': 'Terjemahan',
@@ -1869,7 +1869,7 @@ export const hiMessages: TranslationCatalog = {
   'dashboard.topbar.scanlationFeed': 'Feed Scanlation',
   'dashboard.topbar.rankings': 'Peringkat',
   'dashboard.topbar.logout': 'Keluar',
-  'dashboard.topbar.brand': 'KŌMA Studio',
+  'dashboard.topbar.brand': 'AiAN Studio',
   'dashboard.topbar.autoManualBadge': 'A/M',
   'dashboard.topbar.zoomOut': 'Perkecil',
   'dashboard.topbar.zoomIn': 'Perbesar',
@@ -2353,7 +2353,7 @@ export const hiMessages: TranslationCatalog = {
   'guides.common.advanced': 'Lanjutan',
   'guides.home.title': 'Panduan & Tutorial',
   'guides.home.description':
-    'Pelajari cara menguasai setiap alat di KŌMA Studio dengan panduan langkah demi langkah, tips produktivitas, dan contoh nyata.',
+    'Pelajari cara menguasai setiap alat di AiAN Studio dengan panduan langkah demi langkah, tips produktivitas, dan contoh nyata.',
   'guides.home.searchPlaceholder': 'Cari panduan, pintasan, tips...',
   'guides.home.searchAria': 'Cari panduan',
   'guides.home.continueReading': 'Lanjutkan dari terakhir dibaca',
@@ -3312,7 +3312,7 @@ export const hiMessages: TranslationCatalog = {
   'dashboard.cleaner.ai.defaultProvider': 'Cloud / API / AI',
   'bugReport.screenshot.alt': 'Tangkapan layar',
   'pageTransition.loading.ariaLabel': 'Memuat',
-  'watermark.text.placeholder': 'KŌMA Studio',
+  'watermark.text.placeholder': 'AiAN Studio',
   'watermark.logo.alt': 'Logo',
   'dashboard.textDetection.regionActions.aria': 'Tindakan area',
   'dashboard.textDetection.manualModeRequired': 'Mode manual diperlukan',
@@ -4201,7 +4201,7 @@ export const hiMessages: TranslationCatalog = {
   'dashboard.tour.preview.upload.formats':
     'JPG · PNG · WEBP · ZIP · PDF · CBZ · CB7 · PSD',
   'dashboard.tour.preview.stageEmpty': 'Muat gambar untuk memulai',
-  'dashboard.tour.welcome.title': 'Selamat datang di Dashboard KŌMA Studio',
+  'dashboard.tour.welcome.title': 'Selamat datang di Dashboard AiAN Studio',
   'dashboard.tour.welcome.body':
     'Tur ini memandu Anda melalui alur utama aplikasi: mengatur halaman, memilih mode, mengonfigurasi pipeline AIO, dan mengekspor hasil tanpa harus menebak di mana setiap fitur berada.',
   'dashboard.tour.sidebar.title': 'Sidebar: kuota, file, dan konteks batch',
@@ -4824,7 +4824,7 @@ export const hiMessages: TranslationCatalog = {
   'common.editorialDescription': "संपादकीय विवरण",
   'common.removeValue': "{value} हटाएँ",
   'settings.integrations.discordWebhook': "Discord Webhook",
-  'discord.presence.appName': "KŌMA Studio",
+  'discord.presence.appName': "AiAN Studio",
   'discord.presence.button.website': "वेबसाइट",
   'discord.presence.button.download': "डाउनलोड",
   'discord.presence.idle.details': "स्कैनलेशन टूल्स देख रहे हैं",

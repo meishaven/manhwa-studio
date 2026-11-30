@@ -23,7 +23,7 @@ const MAX_ATTACH = 4;
 const MAX_FILE = 5 * 1024 * 1024;
 const MAX_TOTAL = 20 * 1024 * 1024;
 const BUG_REPORT_API_URL =
-  import.meta.env.VITE_BUG_REPORT_API_URL ?? "https://koma-studio.site/api/bug-reports";
+  import.meta.env.VITE_BUG_REPORT_API_URL ?? "";
 const mkId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
 const fmtBytes = (v: number) => {
   if (!Number.isFinite(v) || v <= 0) return "0 B";

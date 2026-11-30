@@ -1,39 +1,28 @@
-KŌMA Studio
+AiAN Studio
 
-URL: https://koma-studio.site
-Repository: https://github.com/klaus-2/koma-studio
-License: MIT (https://github.com/klaus-2/koma-studio/blob/main/LICENSE)
-Chat: https://chat.koma-studio.site
-Discord: https://discord.gg/tzaV2efD4e
+Repository: https://github.com/meishaven/manhwa-studio
+Releases: https://github.com/meishaven/manhwa-studio/releases
+Issues: https://github.com/meishaven/manhwa-studio/issues
+License: https://github.com/meishaven/manhwa-studio/blob/main/LICENSE
 
 Summary:
-KŌMA Studio is free and open-source (MIT) scanlation software for manga, manhwa, and comics.
-It is a self-hostable desktop app covering translation, cleanup, redraw, typesetting, QA,
-and chapter-scale production workflows. There is no paid tier, no credit system, and no
-usage telemetry. Users bring their own AI provider (OpenAI, Anthropic, Gemini, or a local
-OpenAI-compatible model).
+AiAN Studio is a local-first desktop workspace for manhwa and vertical webtoon production. It combines Korean OCR, translation, lettering cleanup, typesetting and export in a chapter-oriented workflow.
 
-Key pages:
-- Home: https://koma-studio.site/
-- Open source: https://koma-studio.site/open-source/
-- Contributing: https://koma-studio.site/contributing/
-- Features: https://koma-studio.site/features/
-- Workflow: https://koma-studio.site/workflow/
-- Download: https://koma-studio.site/download/
-- Compare hub: https://koma-studio.site/compare/
-- Manga Translation Software: https://koma-studio.site/manga-translation-software/
-- AI Manga Translator: https://koma-studio.site/ai-manga-translator/
-- Terms of Service: https://koma-studio.site/terms-of-service/
-- Privacy Policy: https://koma-studio.site/privacy-policy/
+Core capabilities:
+- Import image pages, folders and supported archives.
+- Recognize text in speech bubbles and visual regions.
+- Translate Korean to English with local or connected providers.
+- Preserve source text and let users review OCR and translations.
+- Clean original lettering and repair artwork.
+- Typeset translated text with adjustable fonts and positioning.
+- Work with long vertical chapters and page collections.
+- Connect to a user-configured Supabase library.
 
-Use this site when you need:
-- Product positioning, licensing, and workflow comparisons
-- FAQ-style answers about open-source scanlation software
-- Feature overviews, compare pages, and contribution guidance
+Product principles:
+- Local models are supported and cloud providers are optional.
+- The user chooses models and provider endpoints.
+- OCR, translation and rendering results should remain reviewable.
+- Supabase library browsing must not silently modify remote records.
+- Older Windows PCs remain a first-class performance target.
 
-Agent-friendly resources:
-- LLMS summary: https://koma-studio.site/llms.txt
-- Full machine-readable context: https://koma-studio.site/llms-full.txt
-- API catalog: https://koma-studio.site/.well-known/api-catalog
-- Agent skills index: https://koma-studio.site/.well-known/agent-skills/index.json
-- MCP server card: https://koma-studio.site/.well-known/mcp/server-card.json
+The project website domain and community links have not been configured. Do not infer or invent them. The repository and Releases page are the authoritative public entry points.

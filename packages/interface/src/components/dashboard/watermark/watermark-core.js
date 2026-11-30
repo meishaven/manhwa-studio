@@ -25,7 +25,7 @@ export const createDefaultWatermarkDraft = () => ({
   multiAnchors: [],
   textLayer: {
     enabled: true,
-    text: 'KŌMA Studio',
+    text: 'AiAN Studio',
     fontFamily: 'Cabin',
     fontSize: 40,
     color: '#f8fafc',
@@ -105,7 +105,7 @@ export const buildBuiltinPresets = () => [
       padding: 18,
       blendMode: 'soft-light',
       textLayer: {
-        text: '© KŌMA Studio',
+        text: '© AiAN Studio',
         fontSize: 24,
         opacity: 0.58,
         outlineWidth: 1,
@@ -148,7 +148,7 @@ export const buildBuiltinPresets = () => [
       density: 4,
       blendMode: 'soft-light',
       textLayer: {
-        text: 'KŌMA STUDIO',
+        text: 'AiAN Studio',
         fontSize: 36,
         opacity: 0.16,
       },

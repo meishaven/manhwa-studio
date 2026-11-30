@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { useAuth } from "../hooks/useAuth";
 import { useUpdater } from "../hooks/useUpdater";
@@ -13,7 +13,6 @@ import { renderSettingsGeneralTab } from "./settings/SettingsGeneralTabFacade";
 import { renderSettingsPerformanceTab } from "./settings/SettingsPerformanceTabFacade";
 import { renderSettingsRuntimeTab } from "./settings/SettingsRuntimeTabFacade";
 import { renderSettingsTypographerTab } from "./settings/SettingsTypographerTabFacade";
-import { SettingsPageShellClassic } from "./settings/SettingsPageShellClassic";
 import { SettingsPageShellNoir } from "./settings/noir/SettingsPageShellNoir";
 import { useAioPresets } from "./settings/hooks/use-aio-presets";
 import { useRenderFontCatalog } from "./settings/hooks/use-render-font-catalog";
@@ -52,8 +51,6 @@ export const SettingsPage = ({ onBackDashboard }: SettingsPageProps) => {
   /* state — theme */
   const currentTheme = useThemeStore((s) => s.theme);
   const setCurrentTheme = useThemeStore((s) => s.setTheme);
-  const currentFamily = useThemeStore((s) => s.family);
-  const setCurrentFamily = useThemeStore((s) => s.setFamily);
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -68,16 +65,6 @@ export const SettingsPage = ({ onBackDashboard }: SettingsPageProps) => {
   }, []);
 
   /* ─── Derived ─────────────────────────────────────────── */
-
-  const initials = useMemo(() => {
-    if (!user?.name) return "K";
-    const p = user.name.trim().split(/\s+/);
-    const first = p[0] ?? "";
-    const second = p[1] ?? "";
-    return p.length >= 2
-      ? `${first[0] ?? ""}${second[0] ?? ""}`.toUpperCase()
-      : first.slice(0, 2).toUpperCase();
-  }, [user?.name]);
 
   const dateLocale = locale.toLowerCase() === 'pt-br' ? 'pt-BR' : 'en-US';
 
@@ -123,8 +110,6 @@ export const SettingsPage = ({ onBackDashboard }: SettingsPageProps) => {
       travelDaysLabel,
       currentTheme,
       setCurrentTheme,
-      currentFamily,
-      setCurrentFamily,
       locale,
       localeLabels,
       setLocale,
@@ -209,8 +194,7 @@ export const SettingsPage = ({ onBackDashboard }: SettingsPageProps) => {
     performance: renderPerformanceTab,
   };
 
-  if (currentFamily === 'noir') {
-    return (
+  return (
       <SettingsPageShellNoir
         onBackDashboard={onBackDashboard}
         user={user}
@@ -221,20 +205,6 @@ export const SettingsPage = ({ onBackDashboard }: SettingsPageProps) => {
         tabContent={tabContent}
       />
     );
-  }
-
-  return (
-    <SettingsPageShellClassic
-      onBackDashboard={onBackDashboard}
-      initials={initials}
-      user={user}
-      t={t}
-      updater={updater}
-      activeTab={activeTab}
-      setActiveTab={setActiveTab}
-      tabContent={tabContent}
-    />
-  );
 };
 
 export default SettingsPage;

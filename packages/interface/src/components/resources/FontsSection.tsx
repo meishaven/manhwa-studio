@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Fonts Section (Resources Tab)
+   AiAN Studio — Fonts Section (Resources Tab)
    Curated font collection with live preview
    ============================================================ */
 

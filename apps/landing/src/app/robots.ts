@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -11,7 +12,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/admin/"],
       },
     ],
-    host: "https://koma-studio.site",
-    sitemap: "https://koma-studio.site/sitemap.xml",
+    ...(SITE_URL ? { host: SITE_URL, sitemap: `${SITE_URL}/sitemap.xml` } : {}),
   };
 }

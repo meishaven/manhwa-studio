@@ -1,61 +1,75 @@
 /* ── mode-adaptive palette ───────────────────────── */
+/* AiAN semantic palette. The persisted family key remains "noir" for
+   compatibility with existing user settings; its visual identity is AiAN. */
 :root[data-theme-family='noir'] {
-  --noir-ink-0: #07070c;
-  --noir-ink-2: #0d0d16;
-  --noir-ink-3: #151522;
-  --noir-paper: #f2ede3;
-  --noir-crimson: #ff2e63;
-  --noir-gold: #ffc857;
-  --noir-azure: #4dc9ff;
-  --noir-mint: #3ef2b0;
+  --noir-ink-0: #111518;
+  --noir-ink-2: #171e21;
+  --noir-ink-3: #20292c;
+  --noir-paper: #f1f0e9;
+  --noir-crimson: #d77b82;
+  --noir-gold: #d99a67;
+  --noir-azure: #66c6a7;
+  --noir-mint: #9edfc7;
 }
 
 :root[data-theme-family='noir'] {
   --auth-bg: var(--noir-auth-bg);
   --auth-text: var(--noir-auth-text);
-  --auth-purple: var(--noir-koma-text-secondary);
-  --koma-text-secondary: var(--noir-koma-text-secondary);
+  --auth-purple: var(--noir-azure);
+  /* Compatibility aliases retained for components not yet migrated. */
+  --koma-text-secondary: var(--noir-muted);
   --koma-text-primary: var(--noir-koma-text-primary);
   --koma-surface-inset: var(--noir-surface-inset);
-  --noir-auth-bg: #0b0b12;
-  --noir-auth-text: #f5f3ee;
-  --noir-paper-dim: #a8a396;
-  --noir-koma-text-secondary: #7a8089;
-  --noir-koma-text-primary: #f5f3ee;
-  --noir-surface-inset: #181b20;
-  --auth-purple-dim: color-mix(in srgb, var(--noir-koma-text-secondary) 15%, transparent);
-  --auth-cyan: var(--noir-azure);
-  --auth-cyan-dim: color-mix(in srgb, var(--noir-azure) 12%, transparent);
+  --noir-auth-bg: #111518;
+  --noir-auth-text: #f1f0e9;
+  --noir-paper-dim: #a4b0ae;
+  --noir-muted: #a4b0ae;
+  --noir-koma-text-secondary: #66c6a7;
+  --noir-koma-text-primary: #f1f0e9;
+  --noir-surface-inset: #171e21;
+  --auth-purple-dim: color-mix(in srgb, var(--noir-azure) 14%, transparent);
+  --auth-cyan: var(--noir-gold);
+  --auth-cyan-dim: color-mix(in srgb, var(--noir-gold) 12%, transparent);
   --auth-rose: var(--noir-crimson);
   --auth-rose-dim: color-mix(in srgb, var(--noir-crimson) 12%, transparent);
   --auth-amber: var(--noir-gold);
-  --auth-emerald: var(--noir-mint);
-  --auth-text-muted: color-mix(in srgb, var(--noir-paper) 55%, transparent);
-  --auth-card-bg: color-mix(in srgb, var(--noir-ink-2) 82%, transparent);
-  --auth-card-border: color-mix(in srgb, var(--noir-paper) 10%, transparent);
-  --auth-input-bg: color-mix(in srgb, var(--noir-ink-2) 75%, transparent);
-  --auth-input-border: color-mix(in srgb, var(--noir-paper) 8%, transparent);
+  --auth-emerald: var(--noir-azure);
+  --auth-text-muted: color-mix(in srgb, var(--noir-paper) 65%, transparent);
+  --auth-card-bg: color-mix(in srgb, var(--noir-ink-2) 96%, transparent);
+  --auth-card-border: color-mix(in srgb, var(--noir-paper) 12%, transparent);
+  --auth-input-bg: color-mix(in srgb, var(--noir-ink-0) 88%, transparent);
+  --auth-input-border: color-mix(in srgb, var(--noir-paper) 16%, transparent);
 }
 
 :root[data-theme-family='noir'][data-theme='light'] {
-  /* light — derived: ink↔paper flip, accents deepened for paper contrast */
-  --noir-ink-0: #f2ede3;
-  --noir-ink-2: #faf6ee;
-  --noir-ink-3: #f1ecdf;
-  --noir-paper: #16141e;
-  --noir-crimson: #c9143f;
-  --noir-gold: #7d5a08;
-  --noir-azure: #0871a6;
-  --noir-mint: #077a52;
-  --noir-auth-bg: #f2ede3;
-  --noir-auth-text: #16141e;
-  --noir-paper-dim: #6d675c;
-  --noir-koma-text-secondary: #5d6470;
-  --noir-koma-text-primary: #201d2a;
-  --noir-surface-inset: #ece6d8;
-  --auth-text-muted: color-mix(in srgb, var(--noir-paper) 55%, transparent);
-  --auth-card-bg: color-mix(in srgb, var(--noir-ink-2) 82%, transparent);
-  --auth-input-bg: color-mix(in srgb, var(--noir-ink-2) 75%, transparent);
+  --noir-ink-0: #f5f3ed;
+  --noir-ink-2: #ffffff;
+  --noir-ink-3: #eceee8;
+  --noir-paper: #1b2522;
+  --noir-crimson: #a64350;
+  --noir-gold: #8a572e;
+  --noir-azure: #187a59;
+  --noir-mint: #3b9b78;
+  --noir-auth-bg: #f5f3ed;
+  --noir-auth-text: #1b2522;
+  --noir-paper-dim: #58635e;
+  --noir-muted: #58635e;
+  --noir-koma-text-secondary: #187a59;
+  --noir-koma-text-primary: #1b2522;
+  --noir-surface-inset: #eceee8;
+  --auth-purple: var(--noir-azure);
+  --auth-purple-dim: color-mix(in srgb, var(--noir-azure) 14%, transparent);
+  --auth-cyan: var(--noir-gold);
+  --auth-cyan-dim: color-mix(in srgb, var(--noir-gold) 12%, transparent);
+  --auth-rose: var(--noir-crimson);
+  --auth-rose-dim: color-mix(in srgb, var(--noir-crimson) 12%, transparent);
+  --auth-amber: var(--noir-gold);
+  --auth-emerald: var(--noir-azure);
+  --auth-text-muted: #58635e;
+  --auth-card-bg: rgba(255,255,255,.94);
+  --auth-card-border: rgba(27,37,34,.14);
+  --auth-input-bg: #ffffff;
+  --auth-input-border: rgba(27,37,34,.2);
 }
 
 /* ── Tailwind theme tokens (dark palette in source) ── */
@@ -74,12 +88,13 @@
   --ease-noir: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ── Type system ── */
-  --font-display: 'Archivo', system-ui, sans-serif;
-  --font-accent: 'Instrument Serif', Georgia, serif;
-  --font-serif-accent: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-accent: Georgia, 'Times New Roman', serif;
+  --font-serif-accent: Georgia, 'Times New Roman', serif;
+  --font-mono: 'Cascadia Code', Consolas, monospace;
 
-  --ease-koma: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-aian: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-koma: var(--ease-aian);
 
   /* ── Motion ── */
   --animate-marquee: marquee 30s linear infinite;

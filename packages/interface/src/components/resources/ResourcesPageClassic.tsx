@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Resources Page (Unified Tabbed Interface)
+   AiAN Studio — Resources Page (Unified Tabbed Interface)
    All resource sections in one view with glass UI tabs
    ============================================================ */
 

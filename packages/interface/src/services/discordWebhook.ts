@@ -81,7 +81,7 @@ const MAX_FIELD_VALUE_LENGTH = 500;
 const WEBHOOK_EVENT_META: Record<DiscordWebhookEventKey, DiscordWebhookEventMeta> = {
   processStart: {
     title: "Processamento iniciado",
-    description: "A run has started in KOMA Studio.",
+    description: "A run has started in AiAN Studio.",
     color: 0x06b6d4,
   },
   processComplete: {
@@ -417,10 +417,10 @@ const buildEventPayload = (
   const meta = WEBHOOK_EVENT_META[eventKey];
   const fields = buildEventFields(eventKey, context);
   return {
-    username: config.botName || "KŌMA Studio",
+    username: config.botName || "AiAN Studio",
     embeds: [
       {
-        title: `KŌMA Studio • ${meta.title}`,
+        title: `AiAN Studio • ${meta.title}`,
         description: meta.description,
         color: meta.color,
         timestamp: context.timestamp ?? new Date().toISOString(),
@@ -510,10 +510,10 @@ export const sendDiscordWebhookTest = async (
   }
 
   const payload: DiscordWebhookPayload = {
-    username: normalized.botName || "KŌMA Studio",
+    username: normalized.botName || "AiAN Studio",
     embeds: [
       {
-        title: "KOMA Studio - Webhook Test",
+        title: "AiAN Studio - Webhook Test",
         description: "Webhook configured and working.",
         color: 0xa855f7,
         timestamp: new Date().toISOString(),

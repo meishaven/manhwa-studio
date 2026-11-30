@@ -1,30 +1,35 @@
-/* ============================================================
-   KŌMA STUDIO — Design tokens (shared @koma/ui)
-   Extracted 1:1 from the apps' App.css (identical v1/v2 block).
-   @custom-variant dark and utility CSS live in each app's App.css.
-   ============================================================ */
+/* AiAN Studio — semantic design tokens shared by the desktop surfaces. */
 
 :root {
-  --auth-bg: #060810;
-  --auth-purple: #a855f7;
-  --auth-purple-dim: rgba(168, 85, 247, 0.15);
-  --auth-cyan: #06b6d4;
-  --auth-cyan-dim: rgba(6, 182, 212, 0.12);
-  --auth-rose: #f43f5e;
-  --auth-rose-dim: rgba(244, 63, 94, 0.12);
-  --auth-amber: #f59e0b;
-  --auth-emerald: #10b981;
-  --auth-text: #f1f5f9;
-  --auth-text-muted: rgba(186, 199, 247, 0.55);
-  --auth-card-bg: rgba(10, 12, 24, 0.82);
-  --auth-card-border: rgba(168, 85, 247, 0.1);
-  --auth-input-bg: rgba(6, 8, 18, 0.75);
-  --auth-input-border: rgba(255, 255, 255, 0.08);
-  --auth-radius: 16px;
-  --auth-radius-lg: 24px;
-  --auth-font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
-  --auth-font-heading: 'Cabin', 'Segoe UI', system-ui, sans-serif;
-  --auth-font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --aian-bg: #111518;
+  --aian-surface: #171e21;
+  --aian-surface-raised: #20292c;
+  --aian-line: #303a3d;
+  --aian-text: #f1f0e9;
+  --aian-muted: #a4b0ae;
+  --aian-jade: #66c6a7;
+  --aian-copper: #d99a67;
+  --aian-rose: #d77b82;
+  --auth-bg: var(--aian-bg);
+  --auth-purple: var(--aian-jade);
+  --auth-purple-dim: rgba(102, 198, 167, 0.14);
+  --auth-cyan: var(--aian-copper);
+  --auth-cyan-dim: rgba(217, 154, 103, 0.12);
+  --auth-rose: var(--aian-rose);
+  --auth-rose-dim: rgba(215, 123, 130, 0.12);
+  --auth-amber: var(--aian-copper);
+  --auth-emerald: var(--aian-jade);
+  --auth-text: var(--aian-text);
+  --auth-text-muted: var(--aian-muted);
+  --auth-card-bg: rgba(23, 30, 33, 0.96);
+  --auth-card-border: rgba(164, 176, 174, 0.18);
+  --auth-input-bg: rgba(17, 21, 24, 0.9);
+  --auth-input-border: rgba(164, 176, 174, 0.2);
+  --auth-radius: 12px;
+  --auth-radius-lg: 16px;
+  --auth-font-body: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --auth-font-heading: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --auth-font-display: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
   font-family: var(--auth-font-body);
   line-height: 1.5;
   font-weight: 400;

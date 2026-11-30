@@ -1,53 +1,27 @@
-# KŌMA Studio — Landing Page
+# AiAN Studio Website
 
-Marketing website for [**KŌMA Studio**](https://github.com/klaus-2/koma-studio), deployed at
-[koma-studio.site](https://koma-studio.site/).
+This package builds the static AiAN Studio project website. The public homepage and legal pages are maintained in `src/`.
 
-KŌMA Studio is a **free and open-source (MIT)** scanlation studio for manga, manhwa, and comics.
-This site is the project's public front page: what the app does, how the workflow fits together,
-how it compares with the alternatives, and how to contribute.
+## Build
 
-**Stack**: Next.js (static export) · Tailwind CSS · Bun
-
-## Development
+From the repository root:
 
 ```bash
 bun install
-bun run dev        # local dev server
-bun run build      # static export to out/
-bun run lint
+bun run --filter @koma/landing build
 ```
 
-`npm` works too if you do not have Bun installed.
+The output is written to `out/`. No public domain is assumed; set `NEXT_PUBLIC_SITE_URL` only after an AiAN domain is configured.
 
-## Structure
+## Project destinations
 
-- `src/app/` — routes (`page.tsx` is the landing page, `[slug]` renders the SEO/compare pages)
-- `src/components/` — sections and UI (`Hero`, `OpenSource`, `Contribute`, `ComparisonTable`, …)
-- `src/content/` — the copy for every page (`seo-pages.ts`, `compare-pages.ts`, `site-faqs.ts`)
-- `src/lib/project.ts` — repository, license, and community coordinates (single source of truth)
-- `public/` — static assets, `llms.txt`, agent skills, and `.well-known` discovery files
+- Source: https://github.com/meishaven/manhwa-studio
+- Releases: https://github.com/meishaven/manhwa-studio/releases
+- Issues: https://github.com/meishaven/manhwa-studio/issues
+- Documentation: https://github.com/meishaven/manhwa-studio/tree/main/docs
 
-Most content lives in `src/content/*.ts`, so changing copy rarely means touching a component.
+Community and custom-domain links are intentionally omitted until official destinations exist.
 
-## Adding a page
+## License and attribution
 
-Add an entry to `src/content/seo-pages.ts` (`SeoPage`) or `src/content/compare-pages.ts`
-(`ComparePage`). Routes, metadata, JSON-LD, and the sitemap are generated from those arrays.
-
-## Deploy
-
-The static export can be served by any web server. A helper script for deploying to a VPS over SSH
-is provided:
-
-```powershell
-./scripts/deploy-vps.ps1 -SshHost <your-ssh-host> -RemoteDir </var/www/your-site>
-```
-
-## Contributing
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-## License
-
-[MIT](./LICENSE) © KŌMA Studio
+See the repository root [LICENSE](../../LICENSE) and [third-party notices](../../docs/THIRD-PARTY-NOTICES.md). Required upstream notices remain with any covered source or assets.

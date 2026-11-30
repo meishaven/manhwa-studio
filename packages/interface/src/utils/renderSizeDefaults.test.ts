@@ -49,7 +49,7 @@ describe('render size defaults migration', () => {
     const watermark = {
       textLayer: {
         enabled: true,
-        text: 'KŌMA Studio',
+        text: 'AiAN Studio',
         fontFamily: 'Cabin',
         fontSize: 40,
         color: '#f8fafc',

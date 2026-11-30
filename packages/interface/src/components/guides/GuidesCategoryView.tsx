@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Category View
+   AiAN Studio — Category View
    Lists all guides within a category
    ============================================================ */
 

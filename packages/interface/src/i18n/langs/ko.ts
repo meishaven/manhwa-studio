@@ -279,7 +279,7 @@ export const koMessages: TranslationCatalog = {
   'login.travel.eyebrow': '보안 체크포인트',
   'login.travel.title': '이 컴퓨터에 임시 인증이 필요합니다',
   'login.travel.copy':
-    '메인 PC에서 KŌMA Studio를 열고 설정 > 이동 액세스로 이동하여 코드를 보내고 로그인을 완료하세요.',
+    '메인 PC에서 AiAN Studio를 열고 설정 > 이동 액세스로 이동하여 코드를 보내고 로그인을 완료하세요.',
   'login.travel.accountInUse': '사용 중인 계정: {email}',
   'login.travel.sameAccount':
     '메인 PC에서 이미 열려 있는 동일한 계정을 사용하세요.',
@@ -1458,7 +1458,7 @@ export const koMessages: TranslationCatalog = {
   'resources.action.visit': '방문',
   'resources.externalTools.title': '외부 도구',
   'resources.externalTools.desc':
-    '스캔레이션 워크플로에서 KŌMA Studio를 보완하는 추천 소프트웨어 및 앱.',
+    '스캔레이션 워크플로에서 AiAN Studio를 보완하는 추천 소프트웨어 및 앱.',
   'resources.category.editing': '편집',
   'resources.category.ocr': 'OCR',
   'resources.category.translation': '번역',
@@ -1827,7 +1827,7 @@ export const koMessages: TranslationCatalog = {
   'dashboard.topbar.scanlationFeed': '스캔레이션 피드',
   'dashboard.topbar.rankings': '랭킹',
   'dashboard.topbar.logout': '로그아웃',
-  'dashboard.topbar.brand': 'KŌMA Studio',
+  'dashboard.topbar.brand': 'AiAN Studio',
   'dashboard.topbar.autoManualBadge': 'A/M',
   'dashboard.topbar.zoomOut': '축소',
   'dashboard.topbar.zoomIn': '확대',
@@ -2305,7 +2305,7 @@ export const koMessages: TranslationCatalog = {
   'guides.common.advanced': '고급',
   'guides.home.title': '가이드 & 튜토리얼',
   'guides.home.description':
-    '단계별 가이드, 생산성 팁, 실전 예제로 KŌMA Studio의 모든 도구를 마스터하세요.',
+    '단계별 가이드, 생산성 팁, 실전 예제로 AiAN Studio의 모든 도구를 마스터하세요.',
   'guides.home.searchPlaceholder': '가이드, 단축키, 팁 검색...',
   'guides.home.searchAria': '가이드 검색',
   'guides.home.continueReading': '이어서 읽기',
@@ -3265,7 +3265,7 @@ export const koMessages: TranslationCatalog = {
   'dashboard.cleaner.ai.defaultProvider': '클라우드 / API / AI',
   'bugReport.screenshot.alt': '스크린샷',
   'pageTransition.loading.ariaLabel': '로딩 중',
-  'watermark.text.placeholder': 'KŌMA Studio',
+  'watermark.text.placeholder': 'AiAN Studio',
   'watermark.logo.alt': '로고',
   'dashboard.textDetection.regionActions.aria': '영역 동작',
   'dashboard.textDetection.manualModeRequired': '수동 모드 필요',
@@ -4129,7 +4129,7 @@ export const koMessages: TranslationCatalog = {
   'dashboard.tour.preview.upload.formats':
     'JPG · PNG · WEBP · ZIP · PDF · CBZ · CB7 · PSD',
   'dashboard.tour.preview.stageEmpty': '이미지를 로드하여 시작하세요',
-  'dashboard.tour.welcome.title': 'KŌMA Studio 대시보드에 오신 것을 환영합니다',
+  'dashboard.tour.welcome.title': 'AiAN Studio 대시보드에 오신 것을 환영합니다',
   'dashboard.tour.welcome.body':
     '이 투어에서는 앱의 주요 흐름을 안내합니다: 페이지 정리, 모드 선택, AIO 파이프라인 설정, 결과 내보내기까지 각 기능의 위치를 추측할 필요 없이 진행할 수 있습니다.',
   'dashboard.tour.sidebar.title': '사이드바: 할당량, 파일 및 배치 컨텍스트',
@@ -4742,7 +4742,7 @@ export const koMessages: TranslationCatalog = {
   'common.editorialDescription': "에디토리얼 설명",
   'common.removeValue': "{value} 제거",
   'settings.integrations.discordWebhook': "Discord 웹훅",
-  'discord.presence.appName': "KŌMA Studio",
+  'discord.presence.appName': "AiAN Studio",
   'discord.presence.button.website': "웹사이트",
   'discord.presence.button.download': "다운로드",
   'discord.presence.idle.details': "스캔레이션 도구를 둘러보는 중",

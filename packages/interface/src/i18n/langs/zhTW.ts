@@ -258,7 +258,7 @@ export const zhMessages: TranslationCatalog = {
   'login.travel.eyebrow': '安全檢查點',
   'login.travel.title': '此電腦需要暫時授權',
   'login.travel.copy':
-    '請在您的主要電腦上開啟 KŌMA Studio，前往「設定 > 漫遊存取」傳送驗證碼以完成登入。',
+    '請在您的主要電腦上開啟 AiAN Studio，前往「設定 > 漫遊存取」傳送驗證碼以完成登入。',
   'login.travel.accountInUse': '使用中的帳號：{email}',
   'login.travel.sameAccount': '請使用已在您主要電腦上登入的相同帳號。',
   'login.travel.emailDisabled': '此環境未設定電子郵件傳送功能。',
@@ -1375,7 +1375,7 @@ export const zhMessages: TranslationCatalog = {
   'resources.action.visit': '造訪',
   'resources.externalTools.title': '外部工具',
   'resources.externalTools.desc':
-    '推薦的軟體和應用程式，可在您的漢化工作流程中與 KŌMA Studio 互補。',
+    '推薦的軟體和應用程式，可在您的漢化工作流程中與 AiAN Studio 互補。',
   'resources.category.editing': '編輯',
   'resources.category.ocr': 'OCR',
   'resources.category.translation': '翻譯',
@@ -1732,7 +1732,7 @@ export const zhMessages: TranslationCatalog = {
   'dashboard.topbar.scanlationFeed': '漢化動態',
   'dashboard.topbar.rankings': '排行榜',
   'dashboard.topbar.logout': '登出',
-  'dashboard.topbar.brand': 'KŌMA Studio',
+  'dashboard.topbar.brand': 'AiAN Studio',
   'dashboard.topbar.autoManualBadge': '自/手',
   'dashboard.topbar.zoomOut': '縮小',
   'dashboard.topbar.zoomIn': '放大',
@@ -2198,7 +2198,7 @@ export const zhMessages: TranslationCatalog = {
   'guides.common.advanced': '高級',
   'guides.home.title': '指南與教學',
   'guides.home.description':
-    '透過逐步指南、生產力技巧和實際範例，學習精通 KŌMA Studio 的每項工具。',
+    '透過逐步指南、生產力技巧和實際範例，學習精通 AiAN Studio 的每項工具。',
   'guides.home.searchPlaceholder': '搜尋指南、快捷鍵、技巧...',
   'guides.home.searchAria': '搜尋指南',
   'guides.home.continueReading': '從上次中斷的地方繼續',
@@ -3119,7 +3119,7 @@ export const zhMessages: TranslationCatalog = {
   'dashboard.cleaner.ai.defaultProvider': '雲端 / API / AI',
   'bugReport.screenshot.alt': '螢幕截圖',
   'pageTransition.loading.ariaLabel': '載入中',
-  'watermark.text.placeholder': 'KŌMA Studio',
+  'watermark.text.placeholder': 'AiAN Studio',
   'watermark.logo.alt': '標誌',
   'dashboard.textDetection.regionActions.aria': '區域操作',
   'dashboard.textDetection.manualModeRequired': '需要手動模式',
@@ -3874,7 +3874,7 @@ export const zhMessages: TranslationCatalog = {
   'dashboard.tour.preview.upload.formats':
     'JPG · PNG · WEBP · ZIP · PDF · CBZ · CB7 · PSD',
   'dashboard.tour.preview.stageEmpty': '載入圖片以開始',
-  'dashboard.tour.welcome.title': '歡迎來到 KŌMA Studio 儀表板',
+  'dashboard.tour.welcome.title': '歡迎來到 AiAN Studio 儀表板',
   'dashboard.tour.welcome.body':
     '此導覽將引導您了解應用程式的主要流程：整理頁面、選擇模式、設定 AIO 管線和匯出結果，無需猜測每個功能的位置。',
   'dashboard.tour.sidebar.title': '側邊欄：配額、檔案和批次上下文',
@@ -4395,7 +4395,7 @@ export const zhMessages: TranslationCatalog = {
   'common.editorialDescription': "編輯說明",
   'common.removeValue': "移除{value}",
   'settings.integrations.discordWebhook': "Discord Webhook",
-  'discord.presence.appName': "KŌMA Studio",
+  'discord.presence.appName': "AiAN Studio",
   'discord.presence.button.website': "網站",
   'discord.presence.button.download': "下載",
   'discord.presence.idle.details': "正在探索漢化工具",

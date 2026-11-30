@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — UI scale / compact density
+   AiAN Studio — UI scale / compact density
    Padding/gap overrides applied while `koma-density-compact` is
    on <html> (see @koma/ui utils/applyUiScale). Scope is closed to
    the shared utility classes koma-btn / koma-input / koma-select /

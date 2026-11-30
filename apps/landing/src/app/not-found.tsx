@@ -1,18 +1,15 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ink px-6">
-      <div className="glass panel-cut max-w-xl p-10 text-center">
-        <p className="kicker">404</p>
-        <h1 className="mt-4 text-4xl font-black uppercase tracking-tight text-paper">
-          Page Not Found
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-paper/55">
-          The page you are looking for does not exist in the new KOMA landing experience.
-        </p>
-        <Link href="/" className="btn-primary mt-8 inline-flex">
-          Back to Home
+    <main className="flex min-h-screen items-center justify-center bg-ink px-6 text-paper">
+      <div className="w-full max-w-xl rounded-2xl border border-line bg-[#151c1f] p-10 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[.18em] text-jade">404 · Page not found</p>
+        <h1 className="mt-5 text-4xl font-semibold tracking-tight">This page is not here.</h1>
+        <p className="mt-4 text-sm leading-7 text-muted">The address may have changed, or the page may not be part of the current AiAN Studio site.</p>
+        <Link href="/" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-jade px-5 py-3 text-sm font-semibold text-[#102019]">
+          <ArrowLeft size={15}/> Back to AiAN Studio
         </Link>
       </div>
     </main>

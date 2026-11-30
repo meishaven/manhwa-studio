@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Communities Section (Resources Tab)
+   AiAN Studio — Communities Section (Resources Tab)
    Scanlation communities & links with platform badges
    ============================================================ */
 

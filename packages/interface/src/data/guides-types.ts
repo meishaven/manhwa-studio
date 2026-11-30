@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Guides & Resources Type Definitions (v2)
+   AiAN Studio — Guides & Resources Type Definitions (v2)
    ============================================================ */
 
    import type { LucideIcon } from 'lucide-react';

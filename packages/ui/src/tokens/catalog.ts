@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Typed design-token catalog
+   AiAN Studio — Typed design-token catalog
    Complements styles/tokens.css so TS callers can share one
    typed scale instead of scattering magic numbers.
    ============================================================ */

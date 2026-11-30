@@ -287,7 +287,7 @@ export const jaMessages: TranslationCatalog = {
   'login.travel.eyebrow': 'セキュリティチェック',
   'login.travel.title': 'このコンピューターには一時的な認証が必要です',
   'login.travel.copy':
-    'メインPCでKŌMA Studioを開き、設定 > トラベルアクセスからコードを送信して、このサインインを完了してください。',
+    'メインPCでAiAN Studioを開き、設定 > トラベルアクセスからコードを送信して、このサインインを完了してください。',
   'login.travel.accountInUse': '使用中のアカウント：{email}',
   'login.travel.sameAccount':
     'メインPCで既に開いている同じアカウントを使用してください。',
@@ -1503,7 +1503,7 @@ export const jaMessages: TranslationCatalog = {
   'resources.action.visit': 'アクセス',
   'resources.externalTools.title': '外部ツール',
   'resources.externalTools.desc':
-    'スキャンレーションワークフローでKŌMA Studioを補完する推奨ソフトウェアとアプリ。',
+    'スキャンレーションワークフローでAiAN Studioを補完する推奨ソフトウェアとアプリ。',
   'resources.category.editing': '編集',
   'resources.category.ocr': 'OCR',
   'resources.category.translation': '翻訳',
@@ -1875,7 +1875,7 @@ export const jaMessages: TranslationCatalog = {
   'dashboard.topbar.scanlationFeed': 'スキャンレーションフィード',
   'dashboard.topbar.rankings': 'ランキング',
   'dashboard.topbar.logout': 'サインアウト',
-  'dashboard.topbar.brand': 'KŌMA Studio',
+  'dashboard.topbar.brand': 'AiAN Studio',
   'dashboard.topbar.autoManualBadge': 'A/M',
   'dashboard.topbar.zoomOut': '縮小',
   'dashboard.topbar.zoomIn': '拡大',
@@ -2364,7 +2364,7 @@ export const jaMessages: TranslationCatalog = {
   'guides.common.advanced': '上級',
   'guides.home.title': 'ガイド・チュートリアル',
   'guides.home.description':
-    'ステップバイステップのガイド、生産性向上のヒント、実例でKŌMA Studioのすべてのツールをマスターしましょう。',
+    'ステップバイステップのガイド、生産性向上のヒント、実例でAiAN Studioのすべてのツールをマスターしましょう。',
   'guides.home.searchPlaceholder': 'ガイド、ショートカット、ヒントを検索...',
   'guides.home.searchAria': 'ガイドを検索',
   'guides.home.continueReading': '前回の続きから',
@@ -3339,7 +3339,7 @@ export const jaMessages: TranslationCatalog = {
   'dashboard.cleaner.ai.defaultProvider': 'クラウド / API / AI',
   'bugReport.screenshot.alt': 'スクリーンショット',
   'pageTransition.loading.ariaLabel': '読み込み中',
-  'watermark.text.placeholder': 'KŌMA Studio',
+  'watermark.text.placeholder': 'AiAN Studio',
   'watermark.logo.alt': 'ロゴ',
   'dashboard.textDetection.regionActions.aria': '領域アクション',
   'dashboard.textDetection.manualModeRequired': '手動モードが必要です',
@@ -4242,7 +4242,7 @@ export const jaMessages: TranslationCatalog = {
   'dashboard.tour.preview.upload.formats':
     'JPG · PNG · WEBP · ZIP · PDF · CBZ · CB7 · PSD',
   'dashboard.tour.preview.stageEmpty': '画像を読み込んで開始',
-  'dashboard.tour.welcome.title': 'KŌMA Studioダッシュボードへようこそ',
+  'dashboard.tour.welcome.title': 'AiAN Studioダッシュボードへようこそ',
   'dashboard.tour.welcome.body':
     'このツアーでは、アプリのメインフローを案内します：ページの整理、モードの選択、AIOパイプラインの設定、結果のエクスポートまで、各機能の場所を推測せずに進められます。',
   'dashboard.tour.sidebar.title':
@@ -4856,7 +4856,7 @@ export const jaMessages: TranslationCatalog = {
   'common.editorialDescription': "編集説明",
   'common.removeValue': "{value}を削除",
   'settings.integrations.discordWebhook': "Discord Webhook",
-  'discord.presence.appName': "KŌMA Studio",
+  'discord.presence.appName': "AiAN Studio",
   'discord.presence.button.website': "ウェブサイト",
   'discord.presence.button.download': "ダウンロード",
   'discord.presence.idle.details': "スキャンレーションツールを探索中",

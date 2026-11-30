@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Theme Store
+   AiAN Studio — Theme Store
    Theme family (classic | noir) × dark/light mode,
    localStorage persistence
    ============================================================ */
@@ -12,8 +12,9 @@ import { DEFAULT_THEME_FAMILY } from '../themes/registry';
 export type KomaTheme = 'dark' | 'light';
 export type KomaThemeFamily = 'classic' | 'noir';
 
+// Keep the legacy key so existing installations retain their saved theme mode.
 const THEME_STORAGE_KEY = 'koma_theme';
-const THEME_STORAGE_VERSION = 2;
+const THEME_STORAGE_VERSION = 3;
 
 interface ThemeStore {
   theme: KomaTheme;
@@ -31,8 +32,7 @@ export const useThemeStore = create<ThemeStore>()(
     persist(
       (set) => ({
         theme: DEFAULT_THEME,
-        // Noir is the shipped design system; classic stays reachable from
-        // settings as the legacy family.
+        // The AiAN design system is the single visible product theme.
         family: DEFAULT_THEME_FAMILY,
         setTheme: (theme) => set({ theme }),
         setFamily: (family) => set({ family }),
@@ -40,12 +40,12 @@ export const useThemeStore = create<ThemeStore>()(
       {
         name: THEME_STORAGE_KEY,
         version: THEME_STORAGE_VERSION,
-        migrate: (persisted, version) => {
+        migrate: (persisted) => {
           const state = persisted as Partial<ThemeStore>;
-          if (version < 2) {
-            return { ...state, family: DEFAULT_THEME_FAMILY };
-          }
-          return state;
+          // Older releases exposed multiple inherited theme families. Move
+          // every existing profile to the single AiAN presentation while
+          // preserving its dark/light preference.
+          return { ...state, family: DEFAULT_THEME_FAMILY };
         },
       },
     ),

@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Guides Catalog
+   AiAN Studio — Guides Catalog
    ============================================================ */
 
 import {
@@ -50,7 +50,7 @@ export const GUIDE_CATEGORIES: GuideCategoryMeta[] = [
     id: 'quick-start',
     label: 'Quick Start',
     icon: Zap,
-    description: 'Start using KOMA Studio in minutes.',
+    description: 'Start using AiAN Studio in minutes.',
     accentColor: 'amber',
   },
   {

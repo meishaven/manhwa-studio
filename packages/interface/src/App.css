@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — DESIGN SYSTEM
+   AiAN Studio — Design System
    ============================================================ */
 
 @import 'tailwindcss';
@@ -27,8 +27,10 @@
 /* Noir type dock compact sizing */
 @import './themes/noir/type-dock-noir.css';
 @import './themes/noir/noir-app.css';
-/* Manhwa Studio neutral Fluent-inspired workspace baseline */
+/* AiAN workspace baseline */
 @import './themes/manhwa-studio.css';
+/* AiAN Studio workspace system — replaces inherited visual treatment. */
+@import './themes/aian/aian.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -110,7 +112,7 @@ body {
   overflow: hidden;
   padding: 32px 24px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(244, 63, 94, 0.07), transparent 55%),
+    radial-gradient(circle at 50% 0%, rgba(215, 123, 130, 0.07), transparent 55%),
     var(--auth-bg);
   font-family: var(--auth-font-body);
 }
@@ -129,12 +131,12 @@ body {
   width: min(100%, 520px);
   padding: 26px;
   border-radius: 20px;
-  border: 1px solid rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(215, 123, 130, 0.16);
   background: rgba(10, 12, 24, 0.92);
   backdrop-filter: blur(14px) saturate(1.2);
   box-shadow:
     0 40px 100px rgba(0, 0, 0, 0.6),
-    0 0 60px rgba(244, 63, 94, 0.05);
+    0 0 60px rgba(215, 123, 130, 0.05);
   animation: koma-error-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -163,8 +165,8 @@ body {
   height: 38px;
   flex-shrink: 0;
   border-radius: 11px;
-  border: 1px solid rgba(244, 63, 94, 0.18);
-  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(215, 123, 130, 0.18);
+  background: rgba(215, 123, 130, 0.1);
   color: var(--auth-rose);
 }
 
@@ -177,8 +179,8 @@ body {
   margin-bottom: 9px;
   padding: 3px 8px;
   border-radius: 6px;
-  border: 1px solid rgba(244, 63, 94, 0.2);
-  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(215, 123, 130, 0.2);
+  background: rgba(215, 123, 130, 0.08);
   color: #ff8ea6;
   font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace;
   font-size: 10.5px;
@@ -233,7 +235,7 @@ body {
 }
 
 .koma-error-boundary__toggle:focus-visible {
-  outline: 2px solid rgba(168, 85, 247, 0.7);
+  outline: 2px solid rgba(102, 198, 167, 0.7);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -288,13 +290,13 @@ body {
 }
 
 .koma-error-boundary__copy:hover {
-  border-color: rgba(168, 85, 247, 0.25);
+  border-color: rgba(102, 198, 167, 0.25);
   color: var(--auth-text);
 }
 
 .koma-error-boundary__copy:focus-visible,
 .koma-error-boundary__actions :focus-visible {
-  outline: 2px solid rgba(168, 85, 247, 0.7);
+  outline: 2px solid rgba(102, 198, 167, 0.7);
   outline-offset: 2px;
 }
 
@@ -412,7 +414,7 @@ body {
   left: -100px;
   width: 500px;
   height: 500px;
-  background: rgba(168, 85, 247, 0.3);
+  background: rgba(102, 198, 167, 0.3);
   animation: orb-drift-1 26s ease-in-out infinite alternate;
 }
 
@@ -421,7 +423,7 @@ body {
   right: -80px;
   width: 400px;
   height: 400px;
-  background: rgba(6, 182, 212, 0.2);
+  background: rgba(217, 154, 103, 0.2);
   animation: orb-drift-2 22s ease-in-out infinite alternate;
 }
 
@@ -430,7 +432,7 @@ body {
   right: 30%;
   width: 300px;
   height: 300px;
-  background: rgba(244, 63, 94, 0.12);
+  background: rgba(215, 123, 130, 0.12);
   animation: orb-drift-3 30s ease-in-out infinite alternate;
 }
 
@@ -479,7 +481,7 @@ body {
   padding: 44px 38px;
   box-shadow:
     0 40px 100px rgba(0, 0, 0, 0.6),
-    0 0 60px rgba(168, 85, 247, 0.04),
+    0 0 60px rgba(102, 198, 167, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.03);
   animation: card-breathe 5s ease-in-out infinite alternate;
 }
@@ -575,8 +577,8 @@ body {
       rgba(34, 211, 238, 0.28),
       rgba(34, 211, 238, 0) 56%),
     radial-gradient(circle at 72% 72%,
-      rgba(168, 85, 247, 0.4),
-      rgba(168, 85, 247, 0) 65%);
+      rgba(102, 198, 167, 0.4),
+      rgba(102, 198, 167, 0) 65%);
   filter: blur(10px);
   opacity: 0.55;
   animation: brand-aura-pulse 5s ease-in-out infinite;
@@ -601,7 +603,7 @@ body {
   z-index: 2;
   transform: scale(var(--brand-scale)) rotate(-1.2deg);
   transform-origin: center;
-  filter: saturate(1.06) brightness(1.02) drop-shadow(0 0 9px rgba(56, 189, 248, 0.28)) drop-shadow(0 0 16px rgba(168, 85, 247, 0.42));
+  filter: saturate(1.06) brightness(1.02) drop-shadow(0 0 9px rgba(56, 189, 248, 0.28)) drop-shadow(0 0 16px rgba(102, 198, 167, 0.42));
   animation: brand-mark-float 4.8s ease-in-out infinite;
   transition:
     transform 0.28s ease,
@@ -619,7 +621,7 @@ body {
 .auth-brand__icon:is(:hover, :focus-visible) .auth-brand__mark {
   animation: none;
   transform: scale(var(--brand-scale-hover)) translateY(-2px) rotate(-9deg);
-  filter: saturate(1.2) brightness(1.08) drop-shadow(0 0 11px rgba(56, 189, 248, 0.5)) drop-shadow(0 0 20px rgba(168, 85, 247, 0.72));
+  filter: saturate(1.2) brightness(1.08) drop-shadow(0 0 11px rgba(56, 189, 248, 0.5)) drop-shadow(0 0 20px rgba(102, 198, 167, 0.72));
 }
 
 .auth-brand__title {
@@ -698,8 +700,8 @@ body {
   background: linear-gradient(135deg, var(--auth-purple), #7c3aed 60%, #6d28d9);
   color: #fff;
   box-shadow:
-    0 8px 24px rgba(168, 85, 247, 0.3),
-    0 2px 8px rgba(168, 85, 247, 0.15);
+    0 8px 24px rgba(102, 198, 167, 0.3),
+    0 2px 8px rgba(102, 198, 167, 0.15);
 }
 
 .auth-tab--active .auth-tab__icon {
@@ -783,11 +785,11 @@ body {
 
 .auth-field__input:focus {
   outline: none;
-  border-color: rgba(168, 85, 247, 0.45);
+  border-color: rgba(102, 198, 167, 0.45);
   background: rgba(12, 10, 28, 0.9);
   box-shadow:
-    0 0 0 3px rgba(168, 85, 247, 0.1),
-    0 0 24px rgba(168, 85, 247, 0.06);
+    0 0 0 3px rgba(102, 198, 167, 0.1),
+    0 0 24px rgba(102, 198, 167, 0.06);
 }
 
 /* ============================================================
@@ -809,7 +811,7 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 5px;
-  border: 1.5px solid rgba(168, 85, 247, 0.3);
+  border: 1.5px solid rgba(102, 198, 167, 0.3);
   background: var(--auth-input-bg);
   cursor: pointer;
   position: relative;
@@ -874,8 +876,8 @@ body {
   cursor: pointer;
   overflow: hidden;
   box-shadow:
-    0 16px 40px rgba(168, 85, 247, 0.25),
-    0 4px 12px rgba(168, 85, 247, 0.15);
+    0 16px 40px rgba(102, 198, 167, 0.25),
+    0 4px 12px rgba(102, 198, 167, 0.15);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -904,8 +906,8 @@ body {
   transform: translateY(-1px);
   filter: brightness(1.08);
   box-shadow:
-    0 20px 50px rgba(168, 85, 247, 0.35),
-    0 6px 16px rgba(168, 85, 247, 0.2);
+    0 20px 50px rgba(102, 198, 167, 0.35),
+    0 6px 16px rgba(102, 198, 167, 0.2);
 }
 
 .auth-submit:active:enabled {
@@ -920,14 +922,14 @@ body {
 
 .auth-submit--outline {
   background: transparent;
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  border: 1px solid rgba(102, 198, 167, 0.25);
   box-shadow: none;
   color: rgba(186, 199, 247, 0.8);
 }
 
 .auth-submit--outline:hover:enabled {
-  border-color: rgba(168, 85, 247, 0.5);
-  background: rgba(168, 85, 247, 0.06);
+  border-color: rgba(102, 198, 167, 0.5);
+  background: rgba(102, 198, 167, 0.06);
   box-shadow: none;
   filter: none;
 }
@@ -982,7 +984,7 @@ body {
 }
 
 .auth-alert--error {
-  border-color: rgba(244, 63, 94, 0.25);
+  border-color: rgba(215, 123, 130, 0.25);
   background: rgba(127, 29, 29, 0.2);
   color: #fda4af;
 }
@@ -1000,7 +1002,7 @@ body {
 }
 
 .auth-alert--info {
-  border-color: rgba(6, 182, 212, 0.25);
+  border-color: rgba(217, 154, 103, 0.25);
   background: rgba(8, 51, 68, 0.2);
   color: #67e8f9;
   display: flex;
@@ -1054,7 +1056,7 @@ body {
   height: 1px;
   background: linear-gradient(90deg,
       transparent,
-      rgba(168, 85, 247, 0.15),
+      rgba(102, 198, 167, 0.15),
       transparent);
 }
 
@@ -1081,9 +1083,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  border: 1px solid rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(102, 198, 167, 0.12);
   border-radius: 999px;
-  background: rgba(168, 85, 247, 0.04);
+  background: rgba(102, 198, 167, 0.04);
   padding: 5px 12px;
   font-family: var(--auth-font-body);
   font-size: 11px;
@@ -1122,11 +1124,11 @@ body {
   gap: 14px;
   padding: 18px;
   border-radius: 18px;
-  border: 1px solid rgba(6, 182, 212, 0.18);
+  border: 1px solid rgba(217, 154, 103, 0.18);
   background:
     linear-gradient(160deg, rgba(8, 51, 68, 0.28), rgba(10, 12, 24, 0.9) 58%),
     radial-gradient(circle at top right,
-      rgba(6, 182, 212, 0.14),
+      rgba(217, 154, 103, 0.14),
       transparent 42%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
@@ -1139,9 +1141,9 @@ body {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(6, 182, 212, 0.18), transparent 45%),
+    linear-gradient(90deg, rgba(217, 154, 103, 0.18), transparent 45%),
     radial-gradient(circle at top left,
-      rgba(168, 85, 247, 0.1),
+      rgba(102, 198, 167, 0.1),
       transparent 38%);
   opacity: 0.7;
   pointer-events: none;
@@ -1158,8 +1160,8 @@ body {
   width: fit-content;
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(6, 182, 212, 0.18);
-  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(217, 154, 103, 0.18);
+  background: rgba(217, 154, 103, 0.08);
   color: #7dd3fc;
   font-size: 10px;
   font-weight: 800;
@@ -1224,7 +1226,7 @@ body {
 .auth-link:focus-visible,
 .auth-submit:focus-visible,
 .auth-tab:focus-visible {
-  outline: 2px solid rgba(168, 85, 247, 0.7);
+  outline: 2px solid rgba(102, 198, 167, 0.7);
   outline-offset: 2px;
 }
 
@@ -1466,32 +1468,32 @@ body {
 
 .auth-genre--purple {
   background: var(--auth-purple-dim);
-  border-color: rgba(168, 85, 247, 0.2);
+  border-color: rgba(102, 198, 167, 0.2);
   color: #c084fc;
 }
 
 .auth-genre--purple:hover {
-  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.2);
+  box-shadow: 0 4px 14px rgba(102, 198, 167, 0.2);
 }
 
 .auth-genre--cyan {
   background: var(--auth-cyan-dim);
-  border-color: rgba(6, 182, 212, 0.2);
+  border-color: rgba(217, 154, 103, 0.2);
   color: #67e8f9;
 }
 
 .auth-genre--cyan:hover {
-  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 4px 14px rgba(217, 154, 103, 0.2);
 }
 
 .auth-genre--rose {
   background: var(--auth-rose-dim);
-  border-color: rgba(244, 63, 94, 0.2);
+  border-color: rgba(215, 123, 130, 0.2);
   color: #fda4af;
 }
 
 .auth-genre--rose:hover {
-  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.2);
+  box-shadow: 0 4px 14px rgba(215, 123, 130, 0.2);
 }
 
 .auth-genre--amber {
@@ -1558,7 +1560,7 @@ body {
 }
 
 .auth-avatar--3 {
-  background: linear-gradient(135deg, #db2777, #f43f5e);
+  background: linear-gradient(135deg, #db2777, #d77b82);
 }
 
 .auth-avatar--4 {
@@ -1654,7 +1656,7 @@ body {
 }
 
 .manhwa-float--3 .manhwa-float__img--after {
-  background: linear-gradient(150deg, #042f2e, #06b6d4);
+  background: linear-gradient(150deg, #042f2e, #d99a67);
 }
 
 .manhwa-float--4 .manhwa-float__img--after {
@@ -1729,8 +1731,8 @@ body {
   width: 1.5px;
   background: rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 0 6px rgba(168, 85, 247, 0.6),
-    0 0 14px rgba(168, 85, 247, 0.25);
+    0 0 6px rgba(102, 198, 167, 0.6),
+    0 0 14px rgba(102, 198, 167, 0.25);
 }
 
 .manhwa-float__handle {
@@ -1739,9 +1741,9 @@ body {
   height: 14px;
   border-radius: 50%;
   background: #fff;
-  border: 1.5px solid rgba(168, 85, 247, 0.6);
+  border: 1.5px solid rgba(102, 198, 167, 0.6);
   box-shadow:
-    0 0 10px rgba(168, 85, 247, 0.5),
+    0 0 10px rgba(102, 198, 167, 0.5),
     0 2px 6px rgba(0, 0, 0, 0.4);
   z-index: 1;
   flex-shrink: 0;
@@ -1754,7 +1756,7 @@ body {
   top: 50%;
   transform: translateY(-50%);
   border: 2.5px solid transparent;
-  border-right: 3px solid rgba(168, 85, 247, 0.75);
+  border-right: 3px solid rgba(102, 198, 167, 0.75);
 }
 
 .manhwa-float__handle::after {
@@ -1764,7 +1766,7 @@ body {
   top: 50%;
   transform: translateY(-50%);
   border: 2.5px solid transparent;
-  border-left: 3px solid rgba(168, 85, 247, 0.75);
+  border-left: 3px solid rgba(102, 198, 167, 0.75);
 }
 
 /* ── gradient + badge + bottom ── */
@@ -1791,7 +1793,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  background: rgba(168, 85, 247, 0.85);
+  background: rgba(102, 198, 167, 0.85);
   color: #fff;
   backdrop-filter: blur(4px);
 }
@@ -1939,10 +1941,10 @@ body {
   z-index: 0;
   background:
     radial-gradient(ellipse at 30% 20%,
-      rgba(168, 85, 247, 0.08),
+      rgba(102, 198, 167, 0.08),
       transparent 60%),
     radial-gradient(ellipse at 70% 80%,
-      rgba(6, 182, 212, 0.06),
+      rgba(217, 154, 103, 0.06),
       transparent 50%);
   pointer-events: none;
 }
@@ -2037,13 +2039,13 @@ body {
   from {
     box-shadow:
       0 40px 100px rgba(0, 0, 0, 0.6),
-      0 0 50px rgba(168, 85, 247, 0.03);
+      0 0 50px rgba(102, 198, 167, 0.03);
   }
 
   to {
     box-shadow:
       0 40px 100px rgba(0, 0, 0, 0.6),
-      0 0 70px rgba(168, 85, 247, 0.07);
+      0 0 70px rgba(102, 198, 167, 0.07);
   }
 }
 
@@ -2268,7 +2270,7 @@ body {
 }
 
 /* ============================================================
-   KŌMA STUDIO — COMPONENT DESIGN SYSTEM
+   AiAN Studio — COMPONENT DESIGN SYSTEM
    Extends auth.css with page-level & component styles
    ============================================================ */
 
@@ -2290,10 +2292,10 @@ body {
   z-index: 0;
   background:
     radial-gradient(ellipse at 15% 10%,
-      rgba(168, 85, 247, 0.06),
+      rgba(102, 198, 167, 0.06),
       transparent 55%),
     radial-gradient(ellipse at 85% 85%,
-      rgba(6, 182, 212, 0.05),
+      rgba(217, 154, 103, 0.05),
       transparent 50%);
   pointer-events: none;
 }
@@ -2329,8 +2331,8 @@ body {
   gap: 8px;
   padding: 8px 16px;
   border-radius: 10px;
-  border: 1px solid rgba(168, 85, 247, 0.15);
-  background: rgba(168, 85, 247, 0.04);
+  border: 1px solid rgba(102, 198, 167, 0.15);
+  background: rgba(102, 198, 167, 0.04);
   color: rgba(186, 199, 247, 0.75);
   font-family: var(--auth-font-body);
   font-size: 13px;
@@ -2341,8 +2343,8 @@ body {
 }
 
 .koma-back-btn:hover {
-  border-color: rgba(168, 85, 247, 0.35);
-  background: rgba(168, 85, 247, 0.08);
+  border-color: rgba(102, 198, 167, 0.35);
+  background: rgba(102, 198, 167, 0.08);
   color: var(--auth-text);
 }
 
@@ -2380,8 +2382,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(168, 85, 247, 0.08);
-  border: 1px solid rgba(168, 85, 247, 0.12);
+  background: rgba(102, 198, 167, 0.08);
+  border: 1px solid rgba(102, 198, 167, 0.12);
   color: var(--auth-purple);
   flex-shrink: 0;
 }
@@ -2425,7 +2427,7 @@ body {
 }
 
 .koma-info-tile:hover {
-  border-color: rgba(168, 85, 247, 0.12);
+  border-color: rgba(102, 198, 167, 0.12);
 }
 
 .koma-info-tile__icon {
@@ -2439,17 +2441,17 @@ body {
 }
 
 .koma-info-tile__icon--purple {
-  background: rgba(168, 85, 247, 0.1);
+  background: rgba(102, 198, 167, 0.1);
   color: #c084fc;
 }
 
 .koma-info-tile__icon--cyan {
-  background: rgba(6, 182, 212, 0.1);
+  background: rgba(217, 154, 103, 0.1);
   color: #67e8f9;
 }
 
 .koma-info-tile__icon--rose {
-  background: rgba(244, 63, 94, 0.1);
+  background: rgba(215, 123, 130, 0.1);
   color: #fda4af;
 }
 
@@ -2573,7 +2575,7 @@ body {
 .koma-channel-btn--active {
   background: linear-gradient(135deg, var(--auth-purple), #7c3aed);
   color: #fff;
-  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.25);
+  box-shadow: 0 6px 20px rgba(102, 198, 167, 0.25);
 }
 
 .koma-channel-btn--active .koma-channel-btn__dot {
@@ -2582,7 +2584,7 @@ body {
 
 .koma-channel-btn--beta {
   background: linear-gradient(135deg, #0891b2, var(--auth-cyan));
-  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.25);
+  box-shadow: 0 6px 20px rgba(217, 154, 103, 0.25);
 }
 
 .koma-channel-btn:disabled {
@@ -2662,14 +2664,14 @@ body {
 }
 
 .koma-toggle--on .koma-toggle__track {
-  background: rgba(168, 85, 247, 0.3);
-  border-color: rgba(168, 85, 247, 0.4);
+  background: rgba(102, 198, 167, 0.3);
+  border-color: rgba(102, 198, 167, 0.4);
 }
 
 .koma-toggle--on .koma-toggle__thumb {
   left: 22px;
   background: var(--auth-purple);
-  box-shadow: 0 2px 10px rgba(168, 85, 247, 0.4);
+  box-shadow: 0 2px 10px rgba(102, 198, 167, 0.4);
 }
 
 .koma-settings-grid {
@@ -2743,14 +2745,14 @@ body {
 
 .koma-settings-chip--violet {
   color: #d8b4fe;
-  border-color: rgba(168, 85, 247, 0.28);
-  background: rgba(168, 85, 247, 0.12);
+  border-color: rgba(102, 198, 167, 0.28);
+  background: rgba(102, 198, 167, 0.12);
 }
 
 .koma-settings-chip--cyan {
   color: #67e8f9;
-  border-color: rgba(6, 182, 212, 0.3);
-  background: rgba(6, 182, 212, 0.11);
+  border-color: rgba(217, 154, 103, 0.3);
+  background: rgba(217, 154, 103, 0.11);
 }
 
 .koma-settings-usage {
@@ -2794,7 +2796,7 @@ body {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #a855f7, #22d3ee);
+  background: linear-gradient(90deg, #66c6a7, #22d3ee);
 }
 
 .koma-settings-metrics {
@@ -2919,7 +2921,7 @@ body {
 }
 
 .koma-release-notes::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.2);
+  background: rgba(102, 198, 167, 0.2);
   border-radius: 999px;
 }
 
@@ -2968,8 +2970,8 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  background: rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.2);
+  background: rgba(102, 198, 167, 0.12);
+  border: 1px solid rgba(102, 198, 167, 0.2);
   color: #c084fc;
 }
 
@@ -3005,17 +3007,17 @@ body {
 }
 
 .koma-provider-btn:hover {
-  border-color: rgba(168, 85, 247, 0.2);
+  border-color: rgba(102, 198, 167, 0.2);
   color: var(--auth-text);
 }
 
 .koma-provider-btn--active {
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.15),
-      rgba(168, 85, 247, 0.06));
-  border-color: rgba(168, 85, 247, 0.35);
+      rgba(102, 198, 167, 0.15),
+      rgba(102, 198, 167, 0.06));
+  border-color: rgba(102, 198, 167, 0.35);
   color: #c084fc;
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.12);
+  box-shadow: 0 4px 16px rgba(102, 198, 167, 0.12);
 }
 
 .koma-mp-label {
@@ -3071,16 +3073,16 @@ body {
 }
 
 .koma-ranking-tab:hover {
-  border-color: rgba(6, 182, 212, 0.25);
+  border-color: rgba(217, 154, 103, 0.25);
   color: var(--auth-text);
 }
 
 .koma-ranking-tab--active {
   color: #67e8f9;
-  border-color: rgba(6, 182, 212, 0.35);
+  border-color: rgba(217, 154, 103, 0.35);
   background: linear-gradient(135deg,
-      rgba(6, 182, 212, 0.16),
-      rgba(168, 85, 247, 0.12));
+      rgba(217, 154, 103, 0.16),
+      rgba(102, 198, 167, 0.12));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
@@ -3090,7 +3092,7 @@ body {
   background:
     linear-gradient(140deg, rgba(14, 18, 35, 0.92), rgba(8, 10, 20, 0.78)),
     radial-gradient(circle at top right,
-      rgba(6, 182, 212, 0.12),
+      rgba(217, 154, 103, 0.12),
       transparent 42%);
   padding: 22px;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
@@ -3130,8 +3132,8 @@ body {
   align-items: center;
   justify-content: center;
   color: #67e8f9;
-  border: 1px solid rgba(6, 182, 212, 0.18);
-  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(217, 154, 103, 0.18);
+  background: rgba(217, 154, 103, 0.08);
 }
 
 .koma-filter-grid,
@@ -3178,8 +3180,8 @@ body {
 .koma-review-field input:focus,
 .koma-review-field textarea:focus,
 .koma-filter-field__inputwrap input:focus {
-  border-color: rgba(168, 85, 247, 0.36);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+  border-color: rgba(102, 198, 167, 0.36);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.1);
 }
 
 .koma-filter-field__inputwrap {
@@ -3251,7 +3253,7 @@ body {
   background:
     linear-gradient(135deg, rgba(10, 12, 26, 0.96), rgba(7, 10, 20, 0.82)),
     radial-gradient(circle at right top,
-      rgba(168, 85, 247, 0.08),
+      rgba(102, 198, 167, 0.08),
       transparent 36%);
   padding: 16px;
   cursor: pointer;
@@ -3263,14 +3265,14 @@ body {
 
 .koma-ranking-row:hover {
   transform: translateY(-2px);
-  border-color: rgba(168, 85, 247, 0.2);
+  border-color: rgba(102, 198, 167, 0.2);
   box-shadow: 0 18px 36px rgba(0, 0, 0, 0.26);
 }
 
 .koma-ranking-row--active {
-  border-color: rgba(6, 182, 212, 0.28);
+  border-color: rgba(217, 154, 103, 0.28);
   box-shadow:
-    inset 0 0 0 1px rgba(6, 182, 212, 0.16),
+    inset 0 0 0 1px rgba(217, 154, 103, 0.16),
     0 18px 36px rgba(0, 0, 0, 0.3);
 }
 
@@ -3286,8 +3288,8 @@ body {
   font-weight: 800;
   color: #67e8f9;
   background: linear-gradient(160deg,
-      rgba(6, 182, 212, 0.12),
-      rgba(168, 85, 247, 0.1));
+      rgba(217, 154, 103, 0.12),
+      rgba(102, 198, 167, 0.1));
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -3405,7 +3407,7 @@ body {
   padding: 22px;
   margin-bottom: 18px;
   background:
-    linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(6, 182, 212, 0.12)),
+    linear-gradient(135deg, rgba(102, 198, 167, 0.14), rgba(217, 154, 103, 0.12)),
     linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
@@ -3511,7 +3513,7 @@ body {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #06b6d4, #a855f7);
+  background: linear-gradient(90deg, #d99a67, #66c6a7);
 }
 
 .koma-model-detail__actions,
@@ -3545,10 +3547,10 @@ body {
 
 .koma-model-detail__primary,
 .koma-review-composer__primary {
-  border: 1px solid rgba(6, 182, 212, 0.25);
+  border: 1px solid rgba(217, 154, 103, 0.25);
   background: linear-gradient(135deg,
-      rgba(6, 182, 212, 0.22),
-      rgba(168, 85, 247, 0.16));
+      rgba(217, 154, 103, 0.22),
+      rgba(102, 198, 167, 0.16));
   color: #effcff;
 }
 
@@ -3560,8 +3562,8 @@ body {
 }
 
 .koma-review-composer__danger {
-  border: 1px solid rgba(244, 63, 94, 0.2);
-  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(215, 123, 130, 0.2);
+  background: rgba(215, 123, 130, 0.08);
   color: #fda4af;
 }
 
@@ -3585,8 +3587,8 @@ body {
 }
 
 .koma-review-composer__error {
-  border: 1px solid rgba(244, 63, 94, 0.2);
-  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(215, 123, 130, 0.2);
+  background: rgba(215, 123, 130, 0.08);
   color: #fecdd3;
 }
 
@@ -3598,7 +3600,7 @@ body {
   background:
     linear-gradient(145deg, rgba(14, 18, 35, 0.96), rgba(8, 10, 20, 0.82)),
     radial-gradient(circle at top left,
-      rgba(168, 85, 247, 0.1),
+      rgba(102, 198, 167, 0.1),
       transparent 32%);
 }
 
@@ -3645,10 +3647,10 @@ body {
 
 .koma-review-score-button--active {
   color: #fff;
-  border-color: rgba(168, 85, 247, 0.35);
+  border-color: rgba(102, 198, 167, 0.35);
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.24),
-      rgba(6, 182, 212, 0.16));
+      rgba(102, 198, 167, 0.24),
+      rgba(217, 154, 103, 0.16));
 }
 
 .koma-review-card {
@@ -3712,7 +3714,7 @@ body {
 
 .koma-unreviewed-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(6, 182, 212, 0.25);
+  border-color: rgba(217, 154, 103, 0.25);
 }
 
 .koma-unreviewed-card__head strong {
@@ -3837,13 +3839,13 @@ body {
   width: 100%;
   max-width: 380px;
   border-radius: 18px;
-  border: 1px solid rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(102, 198, 167, 0.15);
   background: rgba(10, 12, 24, 0.92);
   backdrop-filter: blur(12px) saturate(1.2);
   padding: 20px;
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.55),
-    0 0 40px rgba(168, 85, 247, 0.05);
+    0 0 40px rgba(102, 198, 167, 0.05);
   animation: toast-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -3854,7 +3856,7 @@ body {
   width: 200px;
   height: 200px;
   border-radius: 50%;
-  background: rgba(168, 85, 247, 0.06);
+  background: rgba(102, 198, 167, 0.06);
   filter: blur(60px);
   pointer-events: none;
 }
@@ -3885,8 +3887,8 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(168, 85, 247, 0.1);
-  border: 1px solid rgba(168, 85, 247, 0.12);
+  background: rgba(102, 198, 167, 0.1);
+  border: 1px solid rgba(102, 198, 167, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3935,12 +3937,12 @@ body {
 .koma-toast__btn--primary {
   background: linear-gradient(135deg, var(--auth-purple), #7c3aed);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(168, 85, 247, 0.2);
+  box-shadow: 0 6px 16px rgba(102, 198, 167, 0.2);
 }
 
 .koma-toast__btn--primary:hover {
   filter: brightness(1.1);
-  box-shadow: 0 8px 20px rgba(168, 85, 247, 0.3);
+  box-shadow: 0 8px 20px rgba(102, 198, 167, 0.3);
 }
 
 .koma-toast__btn--success {
@@ -3960,7 +3962,7 @@ body {
 }
 
 .koma-toast__btn--ghost:hover {
-  border-color: rgba(168, 85, 247, 0.2);
+  border-color: rgba(102, 198, 167, 0.2);
   color: var(--auth-text);
 }
 
@@ -3988,7 +3990,7 @@ body {
   width: 100%;
   max-width: 360px;
   border-radius: 16px;
-  border: 1px solid rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(102, 198, 167, 0.12);
   background: rgba(10, 12, 24, 0.92);
   backdrop-filter: blur(12px) saturate(1.2);
   padding: 18px;
@@ -4024,8 +4026,8 @@ body {
   color: var(--auth-purple);
   padding: 2px 8px;
   border-radius: 6px;
-  background: rgba(168, 85, 247, 0.08);
-  border: 1px solid rgba(168, 85, 247, 0.12);
+  background: rgba(102, 198, 167, 0.08);
+  border: 1px solid rgba(102, 198, 167, 0.12);
 }
 
 .koma-progress-bar {
@@ -4111,13 +4113,13 @@ body {
   width: 100%;
   max-width: 1360px;
   border-radius: var(--auth-radius-lg);
-  border: 1px solid rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(102, 198, 167, 0.12);
   background: rgba(10, 12, 24, 0.95);
   backdrop-filter: blur(12px) saturate(1.2);
   padding: 28px;
   box-shadow:
     0 40px 100px rgba(0, 0, 0, 0.7),
-    0 0 60px rgba(168, 85, 247, 0.04);
+    0 0 60px rgba(102, 198, 167, 0.04);
   animation: modal-content-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -4135,8 +4137,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(168, 85, 247, 0.08);
-  border: 1px solid rgba(168, 85, 247, 0.12);
+  background: rgba(102, 198, 167, 0.08);
+  border: 1px solid rgba(102, 198, 167, 0.12);
   color: var(--auth-purple);
   flex-shrink: 0;
 }
@@ -4170,8 +4172,8 @@ body {
 }
 
 .koma-modal__version-tag--new {
-  background: rgba(168, 85, 247, 0.08);
-  border-color: rgba(168, 85, 247, 0.15);
+  background: rgba(102, 198, 167, 0.08);
+  border-color: rgba(102, 198, 167, 0.15);
   color: #c084fc;
 }
 
@@ -4192,8 +4194,8 @@ body {
 }
 
 .koma-modal__close:hover {
-  border-color: rgba(168, 85, 247, 0.2);
-  background: rgba(168, 85, 247, 0.06);
+  border-color: rgba(102, 198, 167, 0.2);
+  background: rgba(102, 198, 167, 0.06);
   color: rgba(241, 245, 249, 0.98);
 }
 
@@ -4301,7 +4303,7 @@ body {
 }
 
 .koma-modal__notes-body::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.2);
+  background: rgba(102, 198, 167, 0.2);
   border-radius: 999px;
 }
 
@@ -4366,8 +4368,8 @@ body {
 
 .koma-modal__actions .auth-submit--outline:hover:enabled {
   color: rgba(248, 250, 252, 0.98);
-  border-color: rgba(168, 85, 247, 0.35);
-  background: rgba(168, 85, 247, 0.08);
+  border-color: rgba(102, 198, 167, 0.35);
+  background: rgba(102, 198, 167, 0.08);
 }
 
 .koma-modal__install-hint--warn {
@@ -4552,8 +4554,8 @@ body {
 .koma-shortcuts-modal__meta-chip {
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(168, 85, 247, 0.18);
-  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(102, 198, 167, 0.18);
+  background: rgba(102, 198, 167, 0.08);
   color: rgba(233, 239, 255, 0.92);
   font-size: 11px;
   font-weight: 700;
@@ -4574,8 +4576,8 @@ body {
   gap: 10px;
   padding: 12px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(6, 182, 212, 0.16);
-  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(217, 154, 103, 0.16);
+  background: rgba(217, 154, 103, 0.08);
   color: rgba(220, 252, 255, 0.9);
   font-size: 13px;
   line-height: 1.55;
@@ -4629,8 +4631,8 @@ body {
 }
 
 .koma-shortcuts-modal__item--recording {
-  border-color: rgba(168, 85, 247, 0.3);
-  box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.14);
+  border-color: rgba(102, 198, 167, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(102, 198, 167, 0.14);
 }
 
 .koma-shortcuts-modal__item--fixed {
@@ -4777,8 +4779,8 @@ body {
 .koma-bug-report-modal .koma-field textarea:focus,
 .koma-bug-report-modal .koma-field select:focus {
   outline: none;
-  border-color: rgba(168, 85, 247, 0.48);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
+  border-color: rgba(102, 198, 167, 0.48);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.16);
 }
 
 .koma-bug-report-modal__twoCols {
@@ -4837,8 +4839,8 @@ body {
   gap: 6px;
   padding: 7px 10px;
   border-radius: 10px;
-  border: 1px dashed rgba(168, 85, 247, 0.36);
-  background: rgba(168, 85, 247, 0.08);
+  border: 1px dashed rgba(102, 198, 167, 0.36);
+  background: rgba(102, 198, 167, 0.08);
   color: rgba(226, 232, 255, 0.95);
   font-size: 11px;
   font-weight: 700;
@@ -4896,9 +4898,9 @@ body {
 }
 
 .koma-bug-report-modal__state--info {
-  border-color: rgba(6, 182, 212, 0.28);
+  border-color: rgba(217, 154, 103, 0.28);
   background:
-    linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(168, 85, 247, 0.08)),
+    linear-gradient(135deg, rgba(217, 154, 103, 0.12), rgba(102, 198, 167, 0.08)),
     rgba(7, 20, 33, 0.72);
   color: rgba(207, 250, 254, 0.96);
 }
@@ -5123,7 +5125,7 @@ body {
 }
 
 /* ============================================================
-   KŌMA STUDIO — DASHBOARD DESIGN SYSTEM
+   AiAN Studio — DASHBOARD DESIGN SYSTEM
    Extends auth.css / components.css
    ============================================================ */
 
@@ -5144,13 +5146,13 @@ body {
   z-index: 0;
   background:
     radial-gradient(ellipse at 12% 8%,
-      rgba(168, 85, 247, 0.08),
+      rgba(102, 198, 167, 0.08),
       transparent 55%),
     radial-gradient(ellipse at 88% 88%,
-      rgba(6, 182, 212, 0.07),
+      rgba(217, 154, 103, 0.07),
       transparent 52%),
     radial-gradient(ellipse at 50% 40%,
-      rgba(244, 63, 94, 0.03),
+      rgba(215, 123, 130, 0.03),
       transparent 50%);
   pointer-events: none;
 }
@@ -5199,7 +5201,7 @@ body {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid rgba(168, 85, 247, 0.1);
+  border-right: 1px solid rgba(102, 198, 167, 0.1);
   background: rgba(10, 12, 24, 0.82);
   backdrop-filter: blur(12px) saturate(1.2);
   overflow: visible;
@@ -5239,7 +5241,7 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 140;
-  border: 1px solid rgba(168, 85, 247, 0.18);
+  border: 1px solid rgba(102, 198, 167, 0.18);
   border-radius: 10px;
   background: rgba(18, 21, 38, 0.92);
   color: rgba(241, 245, 249, 0.92);
@@ -5306,7 +5308,7 @@ body {
 .koma-sidebar-resize-handle:hover .koma-sidebar-resize-handle__inner,
 .koma-sidebar-resize-handle:focus-visible .koma-sidebar-resize-handle__inner {
   color: rgba(255, 255, 255, 0.92);
-  border-color: rgba(168, 85, 247, 0.22);
+  border-color: rgba(102, 198, 167, 0.22);
   background: rgba(24, 28, 48, 0.98);
 }
 
@@ -5327,8 +5329,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(168, 85, 247, 0.1);
-  border: 1px solid rgba(168, 85, 247, 0.14);
+  background: rgba(102, 198, 167, 0.1);
+  border: 1px solid rgba(102, 198, 167, 0.14);
   color: var(--auth-purple);
   flex-shrink: 0;
 }
@@ -5436,7 +5438,7 @@ body {
   padding: 10px 8px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.05);
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(6, 182, 212, 0.08));
+  background: linear-gradient(135deg, rgba(102, 198, 167, 0.12), rgba(217, 154, 103, 0.08));
   text-align: center;
 }
 
@@ -5534,14 +5536,14 @@ body {
 }
 
 .koma-fileitem:hover {
-  border-color: rgba(168, 85, 247, 0.12);
-  background: rgba(168, 85, 247, 0.04);
+  border-color: rgba(102, 198, 167, 0.12);
+  background: rgba(102, 198, 167, 0.04);
 }
 
 .koma-fileitem--active {
-  border-color: rgba(168, 85, 247, 0.3) !important;
-  background: rgba(168, 85, 247, 0.06) !important;
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.06);
+  border-color: rgba(102, 198, 167, 0.3) !important;
+  background: rgba(102, 198, 167, 0.06) !important;
+  box-shadow: 0 0 20px rgba(102, 198, 167, 0.06);
 }
 
 .koma-fileitem__thumb {
@@ -5604,8 +5606,8 @@ body {
   margin: 10px;
   padding: 14px 12px;
   border-radius: 14px;
-  border: 1.5px dashed rgba(168, 85, 247, 0.18);
-  background: rgba(168, 85, 247, 0.03);
+  border: 1.5px dashed rgba(102, 198, 167, 0.18);
+  background: rgba(102, 198, 167, 0.03);
   cursor: pointer;
   display: flex;
   gap: 10px;
@@ -5615,20 +5617,20 @@ body {
 }
 
 .koma-dropzone:hover {
-  border-color: rgba(168, 85, 247, 0.35);
-  background: rgba(168, 85, 247, 0.06);
+  border-color: rgba(102, 198, 167, 0.35);
+  background: rgba(102, 198, 167, 0.06);
 }
 
 .koma-dropzone--active {
-  border-color: rgba(6, 182, 212, 0.5);
-  background: rgba(6, 182, 212, 0.06);
+  border-color: rgba(217, 154, 103, 0.5);
+  background: rgba(217, 154, 103, 0.06);
 }
 
 .koma-dropzone--loading {
   cursor: wait;
   pointer-events: none;
-  border-color: rgba(6, 182, 212, 0.4);
-  background: rgba(6, 182, 212, 0.1);
+  border-color: rgba(217, 154, 103, 0.4);
+  background: rgba(217, 154, 103, 0.1);
 }
 
 .koma-dropzone__text p {
@@ -5808,17 +5810,17 @@ body {
 }
 
 .koma-mode-tab:hover {
-  border-color: rgba(168, 85, 247, 0.15);
+  border-color: rgba(102, 198, 167, 0.15);
   color: rgba(241, 245, 249, 0.8);
 }
 
 .koma-mode-tab--active {
-  border-color: rgba(168, 85, 247, 0.25);
+  border-color: rgba(102, 198, 167, 0.25);
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.15),
-      rgba(6, 182, 212, 0.08));
+      rgba(102, 198, 167, 0.15),
+      rgba(217, 154, 103, 0.08));
   color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.12);
+  box-shadow: 0 6px 18px rgba(102, 198, 167, 0.12);
 }
 
 .koma-mode-tab__label {
@@ -5862,7 +5864,7 @@ body {
   min-width: 210px;
   padding: 6px;
   border-radius: 12px;
-  border: 1px solid rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(102, 198, 167, 0.16);
   background: rgba(10, 12, 24, 0.96);
   backdrop-filter: blur(12px) saturate(1.2);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
@@ -5887,14 +5889,14 @@ body {
 }
 
 .koma-utils-dropdown__item:hover {
-  background: rgba(168, 85, 247, 0.08);
+  background: rgba(102, 198, 167, 0.08);
   color: rgba(241, 245, 249, 0.95);
 }
 
 .koma-utils-dropdown__item--active {
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.16),
-      rgba(6, 182, 212, 0.1));
+      rgba(102, 198, 167, 0.16),
+      rgba(217, 154, 103, 0.1));
   color: rgba(255, 255, 255, 0.95);
 }
 
@@ -6024,7 +6026,7 @@ body {
   z-index: 100;
   background: rgba(10, 12, 24, 0.98);
   backdrop-filter: blur(12px) saturate(1.2);
-  border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+  border-bottom: 1px solid rgba(102, 198, 167, 0.15);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   max-height: calc(100vh - 56px);
   overflow-y: auto;
@@ -6076,14 +6078,14 @@ body {
 }
 
 .koma-mobile-nav__item:hover {
-  background: rgba(168, 85, 247, 0.06);
+  background: rgba(102, 198, 167, 0.06);
   color: rgba(241, 245, 249, 0.9);
 }
 
 .koma-mobile-nav__item--active {
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.12),
-      rgba(6, 182, 212, 0.06));
+      rgba(102, 198, 167, 0.12),
+      rgba(217, 154, 103, 0.06));
   color: rgba(255, 255, 255, 0.95);
 }
 
@@ -6115,7 +6117,7 @@ body {
   letter-spacing: 0.05em;
   padding: 2px 6px;
   border-radius: 6px;
-  background: rgba(168, 85, 247, 0.15);
+  background: rgba(102, 198, 167, 0.15);
   color: var(--auth-purple);
   text-transform: uppercase;
 }
@@ -6241,8 +6243,8 @@ body {
 }
 
 .koma-topbar__batch-input:focus {
-  border-color: rgba(168, 85, 247, 0.42);
-  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.16);
+  border-color: rgba(102, 198, 167, 0.42);
+  box-shadow: 0 0 0 2px rgba(102, 198, 167, 0.16);
 }
 
 .koma-topbar__batch-input:disabled {
@@ -6290,7 +6292,7 @@ body {
   border-radius: var(--koma-topbar-item-radius);
   padding: 0 7px;
   gap: 4px;
-  box-shadow: 0 6px 16px rgba(168, 85, 247, 0.16);
+  box-shadow: 0 6px 16px rgba(102, 198, 167, 0.16);
 }
 
 .koma-topbar__download-label {
@@ -6309,7 +6311,7 @@ body {
   width: 320px;
   max-width: min(88vw, 320px);
   border-radius: 14px;
-  border: 1px solid rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(102, 198, 167, 0.14);
   background: rgba(10, 12, 24, 0.98);
   backdrop-filter: blur(12px) saturate(1.2);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
@@ -6364,15 +6366,15 @@ body {
 }
 
 .koma-iconbtn--primary {
-  border-color: rgba(168, 85, 247, 0.42);
+  border-color: rgba(102, 198, 167, 0.42);
   background: linear-gradient(135deg, #9333ea, var(--auth-purple) 55%, #7c3aed);
   color: #fff;
 }
 
 .koma-iconbtn--primary:hover:enabled {
   filter: brightness(1.07);
-  border-color: rgba(168, 85, 247, 0.52);
-  background: linear-gradient(135deg, #a855f7, #9333ea 55%, #7c3aed);
+  border-color: rgba(102, 198, 167, 0.52);
+  background: linear-gradient(135deg, #66c6a7, #9333ea 55%, #7c3aed);
 }
 
 @media (max-width: 1500px) {
@@ -6438,7 +6440,7 @@ body {
 .koma-btn--primary {
   background: linear-gradient(135deg, #9333ea, var(--auth-purple) 55%, #7c3aed);
   color: #fff;
-  box-shadow: 0 12px 30px rgba(168, 85, 247, 0.2);
+  box-shadow: 0 12px 30px rgba(102, 198, 167, 0.2);
 }
 
 .koma-btn--primary:hover:enabled {
@@ -6453,9 +6455,9 @@ body {
 }
 
 .koma-btn--ghost:hover:enabled {
-  border-color: rgba(168, 85, 247, 0.2);
+  border-color: rgba(102, 198, 167, 0.2);
   color: rgba(241, 245, 249, 0.9);
-  background: rgba(168, 85, 247, 0.05);
+  background: rgba(102, 198, 167, 0.05);
 }
 
 .koma-btn--amber {
@@ -6492,9 +6494,9 @@ body {
 }
 
 .koma-iconbtn:hover {
-  border-color: rgba(168, 85, 247, 0.18);
+  border-color: rgba(102, 198, 167, 0.18);
   color: rgba(241, 245, 249, 0.9);
-  background: rgba(168, 85, 247, 0.06);
+  background: rgba(102, 198, 167, 0.06);
 }
 
 .koma-iconbtn--sm {
@@ -6512,13 +6514,13 @@ body {
 }
 
 .koma-iconbtn--danger {
-  color: rgba(244, 63, 94, 0.65);
+  color: rgba(215, 123, 130, 0.65);
 }
 
 .koma-iconbtn--danger:hover {
-  border-color: rgba(244, 63, 94, 0.2);
-  background: rgba(244, 63, 94, 0.06);
-  color: rgba(244, 63, 94, 0.95);
+  border-color: rgba(215, 123, 130, 0.2);
+  background: rgba(215, 123, 130, 0.06);
+  color: rgba(215, 123, 130, 0.95);
 }
 
 .koma-iconbtn:disabled {
@@ -6586,10 +6588,10 @@ body {
 
 .koma-seg__btn--active {
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.16),
-      rgba(6, 182, 212, 0.1));
+      rgba(102, 198, 167, 0.16),
+      rgba(217, 154, 103, 0.1));
   color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.1);
+  box-shadow: 0 6px 18px rgba(102, 198, 167, 0.1);
 }
 
 /* ── Sub-mode Toggle ── */
@@ -6626,10 +6628,10 @@ body {
 
 .koma-submode-toggle__btn--active {
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.18),
-      rgba(6, 182, 212, 0.1));
+      rgba(102, 198, 167, 0.18),
+      rgba(217, 154, 103, 0.1));
   color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.12);
+  box-shadow: 0 4px 16px rgba(102, 198, 167, 0.12);
 }
 
 /* ── Pipeline Steps ── */
@@ -6655,13 +6657,13 @@ body {
 }
 
 .koma-pipeline-step:hover {
-  border-color: rgba(168, 85, 247, 0.12);
-  background: rgba(168, 85, 247, 0.03);
+  border-color: rgba(102, 198, 167, 0.12);
+  background: rgba(102, 198, 167, 0.03);
 }
 
 .koma-pipeline-step--active {
-  border-color: rgba(168, 85, 247, 0.2);
-  background: rgba(168, 85, 247, 0.05);
+  border-color: rgba(102, 198, 167, 0.2);
+  background: rgba(102, 198, 167, 0.05);
 }
 
 .koma-pipeline-step--disabled {
@@ -6681,14 +6683,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(168, 85, 247, 0.08);
+  background: rgba(102, 198, 167, 0.08);
   color: rgba(186, 199, 247, 0.5);
   flex-shrink: 0;
   transition: color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .koma-pipeline-step--active .koma-pipeline-step__icon {
-  background: rgba(168, 85, 247, 0.15);
+  background: rgba(102, 198, 167, 0.15);
   color: var(--auth-purple);
 }
 
@@ -6802,9 +6804,9 @@ body {
 }
 
 .koma-preset-toolbar {
-  border-color: rgba(168, 85, 247, 0.18);
+  border-color: rgba(102, 198, 167, 0.18);
   background:
-    linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(6, 182, 212, 0.05)),
+    linear-gradient(135deg, rgba(102, 198, 167, 0.08), rgba(217, 154, 103, 0.05)),
     rgba(255, 255, 255, 0.015);
 }
 
@@ -6826,7 +6828,7 @@ body {
 .koma-preset-toolbar__editor {
   margin-top: 10px;
   border-radius: 12px;
-  border: 1px solid rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(102, 198, 167, 0.16);
   background: rgba(10, 12, 24, 0.6);
   backdrop-filter: blur(14px) saturate(1.3);
   padding: 10px;
@@ -6899,8 +6901,8 @@ body {
 }
 
 .koma-user__btn:hover {
-  border-color: rgba(168, 85, 247, 0.18);
-  background: rgba(168, 85, 247, 0.04);
+  border-color: rgba(102, 198, 167, 0.18);
+  background: rgba(102, 198, 167, 0.04);
   color: rgba(241, 245, 249, 0.9);
 }
 
@@ -6917,7 +6919,7 @@ body {
   top: calc(100% + 8px);
   width: 240px;
   border-radius: 16px;
-  border: 1px solid rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(102, 198, 167, 0.12);
   background: rgba(10, 12, 24, 0.96);
   backdrop-filter: blur(12px) saturate(1.2);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
@@ -6960,17 +6962,17 @@ body {
 }
 
 .koma-menu__item:hover {
-  background: rgba(168, 85, 247, 0.06);
+  background: rgba(102, 198, 167, 0.06);
   color: rgba(241, 245, 249, 0.95);
 }
 
 .koma-menu__item--danger {
-  color: rgba(244, 63, 94, 0.8);
+  color: rgba(215, 123, 130, 0.8);
 }
 
 .koma-menu__item--danger:hover {
-  background: rgba(244, 63, 94, 0.08);
-  color: rgba(244, 63, 94, 1);
+  background: rgba(215, 123, 130, 0.08);
+  color: rgba(215, 123, 130, 1);
 }
 
 /* Alerts */
@@ -7018,10 +7020,10 @@ body {
   padding: 24px;
   background:
     radial-gradient(ellipse at 35% 25%,
-      rgba(168, 85, 247, 0.03),
+      rgba(102, 198, 167, 0.03),
       transparent 50%),
     radial-gradient(ellipse at 65% 75%,
-      rgba(6, 182, 212, 0.025),
+      rgba(217, 154, 103, 0.025),
       transparent 50%);
 }
 
@@ -7073,9 +7075,9 @@ body {
   max-width: 640px;
   padding: 14px 16px;
   border-radius: 18px;
-  border: 1px solid rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(102, 198, 167, 0.14);
   background:
-    linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(6, 182, 212, 0.08)),
+    linear-gradient(135deg, rgba(102, 198, 167, 0.12), rgba(217, 154, 103, 0.08)),
     rgba(9, 12, 24, 0.72);
   box-shadow:
     0 18px 40px rgba(0, 0, 0, 0.24),
@@ -7169,13 +7171,13 @@ body {
 }
 
 .koma-preview-card:hover {
-  border-color: rgba(168, 85, 247, 0.15);
+  border-color: rgba(102, 198, 167, 0.15);
 }
 
 .koma-preview-card--active {
-  border-color: rgba(168, 85, 247, 0.35);
+  border-color: rgba(102, 198, 167, 0.35);
   box-shadow:
-    0 0 30px rgba(168, 85, 247, 0.06),
+    0 0 30px rgba(102, 198, 167, 0.06),
     0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
@@ -7327,8 +7329,8 @@ body {
 }
 
 .koma-detect-box--manual {
-  border-color: rgba(168, 85, 247, 0.9);
-  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(102, 198, 167, 0.9);
+  background: rgba(102, 198, 167, 0.16);
 }
 
 .koma-detect-box--selected {
@@ -7698,7 +7700,7 @@ body {
 
 .koma-render-overlay--editable {
   cursor: crosshair;
-  box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(102, 198, 167, 0.3);
 }
 
 .koma-manual-dock {
@@ -7739,7 +7741,7 @@ body {
 
 .koma-manual-dock__btn:hover:not(:disabled) {
   transform: translateX(-1px);
-  border-color: rgba(168, 85, 247, 0.78);
+  border-color: rgba(102, 198, 167, 0.78);
   color: rgba(186, 230, 253, 0.98);
 }
 
@@ -7749,7 +7751,7 @@ body {
 }
 
 .koma-manual-dock__btn--active {
-  border-color: rgba(168, 85, 247, 0.78);
+  border-color: rgba(102, 198, 167, 0.78);
   background: linear-gradient(135deg,
       rgba(126, 34, 206, 0.85),
       rgba(76, 29, 149, 0.92));
@@ -7774,7 +7776,7 @@ body {
 }
 
 .koma-manual-dock__btn--danger:hover:not(:disabled) {
-  border-color: rgba(244, 63, 94, 0.42);
+  border-color: rgba(215, 123, 130, 0.42);
   background: rgba(127, 29, 29, 0.26);
   color: rgba(254, 205, 211, 0.98);
 }
@@ -7785,9 +7787,9 @@ body {
   width: 286px;
   max-height: calc(100vh - 120px);
   border-radius: 16px;
-  border: 1px solid rgba(168, 85, 247, 0.2);
+  border: 1px solid rgba(102, 198, 167, 0.2);
   background:
-    linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(6, 182, 212, 0.08)),
+    linear-gradient(135deg, rgba(102, 198, 167, 0.12), rgba(217, 154, 103, 0.08)),
     rgba(10, 12, 24, 0.9);
   backdrop-filter: blur(12px) saturate(1.2);
   box-shadow:
@@ -7840,7 +7842,7 @@ body {
 .koma-manual-dock__btn:focus-visible,
 .koma-tools__config .koma-iconbtn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.24);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.24);
 }
 
 .koma-render-box {
@@ -7870,11 +7872,11 @@ body {
 }
 
 .koma-render-box--selected {
-  border-color: rgba(168, 85, 247, 0.92);
-  background: rgba(168, 85, 247, 0.14);
+  border-color: rgba(102, 198, 167, 0.92);
+  background: rgba(102, 198, 167, 0.14);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.34),
-    0 0 16px rgba(168, 85, 247, 0.38);
+    0 0 16px rgba(102, 198, 167, 0.38);
 }
 
 .koma-render-box--manual.koma-render-box--selected {
@@ -7902,10 +7904,10 @@ body {
 }
 
 .koma-render-box--multi-selected.koma-render-box--selected {
-  border-color: rgba(168, 85, 247, 0.92);
+  border-color: rgba(102, 198, 167, 0.92);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.34),
-    0 0 16px rgba(168, 85, 247, 0.38);
+    0 0 16px rgba(102, 198, 167, 0.38);
 }
 
 .koma-render-box__multi-badge {
@@ -8053,7 +8055,7 @@ body {
 }
 
 .koma-render-inline-editor::selection {
-  background: rgba(168, 85, 247, 0.32);
+  background: rgba(102, 198, 167, 0.32);
 }
 
 .koma-render-inline-editor--canvas-selection {
@@ -8102,7 +8104,7 @@ body {
 .koma-render-inline-selection__range {
   position: absolute;
   border-radius: 2px;
-  background: rgba(168, 85, 247, 0.34);
+  background: rgba(102, 198, 167, 0.34);
 }
 
 .koma-render-inline-selection__caret {
@@ -8131,14 +8133,14 @@ body {
   width: min(560px, calc(100% - 16px));
   padding: 9px;
   border-radius: 14px;
-  border: 1px solid rgba(168, 85, 247, 0.24);
+  border: 1px solid rgba(102, 198, 167, 0.24);
   background:
-    linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(6, 182, 212, 0.1)),
+    linear-gradient(135deg, rgba(102, 198, 167, 0.16), rgba(217, 154, 103, 0.1)),
     rgba(10, 12, 24, 0.92);
   backdrop-filter: blur(12px) saturate(1.2);
   box-shadow:
     0 22px 52px rgba(2, 6, 23, 0.62),
-    0 0 24px rgba(168, 85, 247, 0.2);
+    0 0 24px rgba(102, 198, 167, 0.2);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -8196,8 +8198,8 @@ body {
 }
 
 .koma-render-dock__select:focus {
-  border-color: rgba(168, 85, 247, 0.54);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14);
+  border-color: rgba(102, 198, 167, 0.54);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.14);
 }
 
 .koma-render-dock__stepper {
@@ -8231,7 +8233,7 @@ body {
 }
 
 .koma-render-dock__stepBtn:hover {
-  background: rgba(168, 85, 247, 0.16);
+  background: rgba(102, 198, 167, 0.16);
   color: #fff;
 }
 
@@ -8271,18 +8273,18 @@ body {
 }
 
 .koma-render-dock__iconBtn:hover {
-  border-color: rgba(168, 85, 247, 0.45);
+  border-color: rgba(102, 198, 167, 0.45);
   color: rgba(241, 245, 249, 0.96);
   transform: translateY(-1px);
 }
 
 .koma-render-dock__iconBtn--active {
-  border-color: rgba(168, 85, 247, 0.65);
+  border-color: rgba(102, 198, 167, 0.65);
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.25),
-      rgba(6, 182, 212, 0.18));
+      rgba(102, 198, 167, 0.25),
+      rgba(217, 154, 103, 0.18));
   color: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 8px 16px rgba(168, 85, 247, 0.25);
+  box-shadow: 0 8px 16px rgba(102, 198, 167, 0.25);
 }
 
 .koma-render-dock__expandBtn {
@@ -8301,9 +8303,9 @@ body {
 
 .koma-render-dock__expandBtn:hover,
 .koma-render-dock__expandBtn--active {
-  border-color: rgba(168, 85, 247, 0.6);
+  border-color: rgba(102, 198, 167, 0.6);
   color: rgba(248, 250, 252, 0.96);
-  background: rgba(168, 85, 247, 0.14);
+  background: rgba(102, 198, 167, 0.14);
 }
 
 .koma-render-dock__fine {
@@ -8337,7 +8339,7 @@ body {
 .koma-render-dock__toggleInput {
   width: 15px;
   height: 15px;
-  accent-color: rgba(168, 85, 247, 0.9);
+  accent-color: rgba(102, 198, 167, 0.9);
 }
 
 .koma-render-dock__fineLabel {
@@ -8382,7 +8384,7 @@ body {
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background:
-    linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(6, 182, 212, 0.05)),
+    linear-gradient(135deg, rgba(102, 198, 167, 0.08), rgba(217, 154, 103, 0.05)),
     rgba(6, 8, 18, 0.72);
   color: rgba(241, 245, 255, 0.94);
   cursor: pointer;
@@ -8394,7 +8396,7 @@ body {
 }
 
 .koma-color-popover__trigger:hover:not(:disabled) {
-  border-color: rgba(168, 85, 247, 0.28);
+  border-color: rgba(102, 198, 167, 0.28);
   transform: translateY(-1px);
 }
 
@@ -8422,7 +8424,7 @@ body {
     radial-gradient(circle at 30% 30%,
       rgba(255, 255, 255, 0.2),
       transparent 45%),
-    linear-gradient(135deg, rgba(168, 85, 247, 0.95), rgba(6, 182, 212, 0.92));
+    linear-gradient(135deg, rgba(102, 198, 167, 0.95), rgba(217, 154, 103, 0.92));
   color: rgba(255, 255, 255, 0.96);
   font-size: 12px;
   font-weight: 900;
@@ -8463,11 +8465,11 @@ body {
 .koma-color-popover__panel {
   padding: 14px;
   border-radius: 18px;
-  border: 1px solid rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(102, 198, 167, 0.16);
   background:
     linear-gradient(145deg, rgba(14, 18, 35, 0.97), rgba(8, 10, 20, 0.9)),
     radial-gradient(circle at top right,
-      rgba(6, 182, 212, 0.1),
+      rgba(217, 154, 103, 0.1),
       transparent 40%);
   backdrop-filter: blur(12px) saturate(1.2);
   box-shadow:
@@ -8520,8 +8522,8 @@ body {
 
 .koma-color-popover__hexInput:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
-  border-color: rgba(168, 85, 247, 0.38);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.18);
+  border-color: rgba(102, 198, 167, 0.38);
 }
 
 .koma-color-popover__panel .react-colorful {
@@ -8571,10 +8573,10 @@ body {
   background:
     linear-gradient(145deg, rgba(14, 18, 35, 0.96), rgba(8, 10, 20, 0.9)),
     radial-gradient(circle at top right,
-      rgba(6, 182, 212, 0.08),
+      rgba(217, 154, 103, 0.08),
       transparent 36%);
   border-radius: 16px;
-  border: 1px solid rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(102, 198, 167, 0.14);
   box-shadow:
     0 18px 44px rgba(2, 6, 23, 0.34),
     inset 0 1px 0 rgba(255, 255, 255, 0.03);
@@ -8619,11 +8621,11 @@ body {
 
 .koma-color-popover__panel .popup_tabs-header .popup_tabs-header-label-active {
   background:
-    linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(6, 182, 212, 0.08)),
+    linear-gradient(135deg, rgba(102, 198, 167, 0.16), rgba(217, 154, 103, 0.08)),
     rgba(255, 255, 255, 0.02);
   color: rgba(241, 245, 255, 0.96);
   cursor: default;
-  box-shadow: inset 0 -1px 0 rgba(168, 85, 247, 0.34);
+  box-shadow: inset 0 -1px 0 rgba(102, 198, 167, 0.34);
 }
 
 .koma-color-popover__panel .popup_tabs-body {
@@ -8815,9 +8817,9 @@ body {
 }
 
 .koma-effect-picker__item--active {
-  border-color: rgba(168, 85, 247, 0.42);
+  border-color: rgba(102, 198, 167, 0.42);
   background:
-    linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(6, 182, 212, 0.08)),
+    linear-gradient(135deg, rgba(102, 198, 167, 0.12), rgba(217, 154, 103, 0.08)),
     rgba(20, 26, 46, 0.92);
 }
 
@@ -9118,7 +9120,7 @@ body {
   background:
     linear-gradient(145deg, rgba(14, 18, 35, 0.92), rgba(8, 10, 20, 0.86)),
     radial-gradient(circle at top right,
-      rgba(6, 182, 212, 0.08),
+      rgba(217, 154, 103, 0.08),
       transparent 36%);
   box-shadow:
     0 18px 40px rgba(2, 6, 23, 0.24),
@@ -9166,7 +9168,7 @@ body {
 }
 
 .koma-stg-fill-swatches__item:hover {
-  border-color: rgba(168, 85, 247, 0.24);
+  border-color: rgba(102, 198, 167, 0.24);
   transform: translateY(-1px);
 }
 
@@ -9207,7 +9209,7 @@ body {
 .koma-render-dock__colorField input[type='color']:focus-visible,
 .koma-color-popover__trigger:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.24);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.24);
 }
 
 /* Footer bar */
@@ -9257,7 +9259,7 @@ body {
 }
 
 .koma-footerbar__msg--debug {
-  color: rgba(168, 85, 247, 0.65);
+  color: rgba(102, 198, 167, 0.65);
 }
 
 .koma-footerbar__progress {
@@ -9279,7 +9281,7 @@ body {
   min-height: 22px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(102, 198, 167, 0.14);
   background: rgba(12, 15, 30, 0.78);
   color: rgba(226, 232, 255, 0.86);
   backdrop-filter: blur(14px) saturate(1.25);
@@ -9338,8 +9340,8 @@ body {
 .koma-footerbar__workspace--error .koma-footerbar__workspaceDot {
   background: var(--auth-rose);
   box-shadow:
-    0 0 0 3px rgba(244, 63, 94, 0.12),
-    0 0 14px rgba(244, 63, 94, 0.24);
+    0 0 0 3px rgba(215, 123, 130, 0.12),
+    0 0 14px rgba(215, 123, 130, 0.24);
 }
 
 .koma-footerbar__runtime--cuda {
@@ -9363,7 +9365,7 @@ body {
 }
 
 .koma-footerbar__runtime--legacy {
-  border-color: rgba(168, 85, 247, 0.24);
+  border-color: rgba(102, 198, 167, 0.24);
   background: linear-gradient(180deg, rgba(28, 16, 48, 0.92), rgba(13, 15, 30, 0.88));
 }
 
@@ -9392,12 +9394,12 @@ body {
 }
 
 .koma-footerbar__runtime--fallback {
-  border-color: rgba(244, 63, 94, 0.26);
+  border-color: rgba(215, 123, 130, 0.26);
   background: linear-gradient(180deg, rgba(44, 11, 22, 0.92), rgba(17, 11, 16, 0.88));
 }
 
 .koma-footerbar__runtime--fallback .koma-footerbar__runtimeIcon {
-  background: rgba(244, 63, 94, 0.16);
+  background: rgba(215, 123, 130, 0.16);
   color: rgba(253, 164, 175, 0.98);
 }
 
@@ -9412,12 +9414,12 @@ body {
 }
 
 .koma-footerbar__runtime--progress {
-  border-color: rgba(6, 182, 212, 0.26);
+  border-color: rgba(217, 154, 103, 0.26);
   background: linear-gradient(180deg, rgba(9, 30, 40, 0.92), rgba(12, 15, 30, 0.88));
 }
 
 .koma-footerbar__runtime--progress .koma-footerbar__runtimeIcon {
-  background: rgba(6, 182, 212, 0.16);
+  background: rgba(217, 154, 103, 0.16);
   color: rgba(103, 232, 249, 0.98);
 }
 
@@ -9471,7 +9473,7 @@ body {
 
 .koma-footerbar__tooltip {
   max-width: 260px;
-  border: 1px solid rgba(168, 85, 247, 0.26);
+  border: 1px solid rgba(102, 198, 167, 0.26);
   background: rgba(8, 11, 24, 0.96);
   color: rgba(226, 232, 255, 0.95);
 }
@@ -9533,7 +9535,7 @@ body {
   width: 310px;
   min-width: 0;
   flex-shrink: 0;
-  border-left: 1px solid rgba(168, 85, 247, 0.1);
+  border-left: 1px solid rgba(102, 198, 167, 0.1);
   background: rgba(10, 12, 24, 0.82);
   backdrop-filter: blur(12px) saturate(1.2);
   display: flex;
@@ -9688,8 +9690,8 @@ body {
 
 .koma-input:focus,
 .koma-select:focus {
-  border-color: rgba(168, 85, 247, 0.35);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.08);
+  border-color: rgba(102, 198, 167, 0.35);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.08);
 }
 
 .koma-color-input {
@@ -9724,17 +9726,17 @@ body {
 }
 
 .koma-toggle-pill:hover {
-  border-color: rgba(168, 85, 247, 0.15);
+  border-color: rgba(102, 198, 167, 0.15);
   color: rgba(241, 245, 249, 0.8);
 }
 
 .koma-toggle-pill--on {
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.18),
-      rgba(6, 182, 212, 0.1));
-  border-color: rgba(168, 85, 247, 0.3);
+      rgba(102, 198, 167, 0.18),
+      rgba(217, 154, 103, 0.1));
+  border-color: rgba(102, 198, 167, 0.3);
   color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.1);
+  box-shadow: 0 6px 18px rgba(102, 198, 167, 0.1);
 }
 
 /* Notes */
@@ -9770,12 +9772,12 @@ body {
 }
 
 .koma-note--info {
-  border-color: rgba(6, 182, 212, 0.15);
+  border-color: rgba(217, 154, 103, 0.15);
   background: rgba(8, 51, 68, 0.1);
 }
 
 .koma-note--info svg {
-  color: rgba(6, 182, 212, 0.7);
+  color: rgba(217, 154, 103, 0.7);
 }
 
 /* Sliders */
@@ -9816,7 +9818,7 @@ body {
 .koma-inline-info-button:hover,
 .koma-inline-info-button:focus-visible {
   color: rgba(192, 132, 252, 0.95);
-  background: rgba(168, 85, 247, 0.1);
+  background: rgba(102, 198, 167, 0.1);
   outline: none;
 }
 
@@ -9843,7 +9845,7 @@ body {
   cursor: pointer;
   font-size: 11px;
   font-weight: 900;
-  color: rgba(168, 85, 247, 0.85);
+  color: rgba(102, 198, 167, 0.85);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -9869,7 +9871,7 @@ body {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--auth-purple), var(--auth-cyan));
   border: 2px solid rgba(0, 0, 0, 0.35);
-  box-shadow: 0 6px 16px rgba(168, 85, 247, 0.2);
+  box-shadow: 0 6px 16px rgba(102, 198, 167, 0.2);
   cursor: pointer;
 }
 
@@ -9879,7 +9881,7 @@ body {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--auth-purple), var(--auth-cyan));
   border: 2px solid rgba(0, 0, 0, 0.35);
-  box-shadow: 0 6px 16px rgba(168, 85, 247, 0.2);
+  box-shadow: 0 6px 16px rgba(102, 198, 167, 0.2);
   cursor: pointer;
 }
 
@@ -10067,7 +10069,7 @@ body {
   bottom: 12px;
   z-index: 90;
   border-radius: 14px;
-  border: 1px solid rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(102, 198, 167, 0.1);
   background: rgba(10, 12, 24, 0.92);
   backdrop-filter: blur(12px) saturate(1.2);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
@@ -10100,7 +10102,7 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   KŌMA Studio — Settings Page
+   AiAN Studio — Settings Page
    Design System: Dark, glass morphism, purple/cyan
    ═══════════════════════════════════════════════════════════ */
 
@@ -10121,10 +10123,10 @@ body {
   inset: 0;
   background:
     radial-gradient(ellipse 70% 50% at 20% 20%,
-      rgba(168, 85, 247, 0.06),
+      rgba(102, 198, 167, 0.06),
       transparent),
     radial-gradient(ellipse 60% 50% at 80% 80%,
-      rgba(6, 182, 212, 0.04),
+      rgba(217, 154, 103, 0.04),
       transparent);
   z-index: 0;
 }
@@ -10161,7 +10163,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(168, 85, 247, 0.18) transparent;
+  scrollbar-color: rgba(102, 198, 167, 0.18) transparent;
 }
 
 .koma-stg__scroll::-webkit-scrollbar {
@@ -10173,7 +10175,7 @@ body {
 }
 
 .koma-stg__scroll::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.18);
+  background: rgba(102, 198, 167, 0.18);
   border-radius: 999px;
 }
 
@@ -10204,13 +10206,13 @@ body {
 }
 
 .koma-back-btn:hover {
-  background: rgba(168, 85, 247, 0.06);
-  border-color: rgba(168, 85, 247, 0.18);
+  background: rgba(102, 198, 167, 0.06);
+  border-color: rgba(102, 198, 167, 0.18);
   color: var(--auth-text);
 }
 
 .koma-back-btn:focus-visible {
-  outline: 2px solid rgba(168, 85, 247, 0.7);
+  outline: 2px solid rgba(102, 198, 167, 0.7);
   outline-offset: 2px;
 }
 
@@ -10256,9 +10258,9 @@ body {
   height: 52px;
   border-radius: 14px;
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.2),
-      rgba(6, 182, 212, 0.15));
-  border: 1.5px solid rgba(168, 85, 247, 0.25);
+      rgba(102, 198, 167, 0.2),
+      rgba(217, 154, 103, 0.15));
+  border: 1.5px solid rgba(102, 198, 167, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10389,10 +10391,10 @@ body {
 
 .koma-stg-tab--active {
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.16),
-      rgba(6, 182, 212, 0.1));
+      rgba(102, 198, 167, 0.16),
+      rgba(217, 154, 103, 0.1));
   color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.12);
+  box-shadow: 0 6px 20px rgba(102, 198, 167, 0.12);
 }
 
 .koma-stg-tab--active svg {
@@ -10400,7 +10402,7 @@ body {
 }
 
 .koma-stg-tab:focus-visible {
-  outline: 2px solid rgba(168, 85, 247, 0.7);
+  outline: 2px solid rgba(102, 198, 167, 0.7);
   outline-offset: -2px;
 }
 
@@ -10548,12 +10550,12 @@ body {
 
 .koma-stg-chip--purple {
   color: #c084fc;
-  background: rgba(168, 85, 247, 0.12);
+  background: rgba(102, 198, 167, 0.12);
 }
 
 .koma-stg-chip--cyan {
   color: #67e8f9;
-  background: rgba(6, 182, 212, 0.12);
+  background: rgba(217, 154, 103, 0.12);
 }
 
 .koma-stg-chip--ok {
@@ -10643,20 +10645,20 @@ body {
 }
 
 .koma-btn:focus-visible {
-  outline: 2px solid rgba(168, 85, 247, 0.7);
+  outline: 2px solid rgba(102, 198, 167, 0.7);
   outline-offset: 2px;
 }
 
 .koma-btn--primary {
   background: linear-gradient(135deg, #9333ea, var(--auth-purple) 55%, #7c3aed);
   color: #fff;
-  box-shadow: 0 12px 32px rgba(168, 85, 247, 0.2);
+  box-shadow: 0 12px 32px rgba(102, 198, 167, 0.2);
 }
 
 .koma-btn--primary:hover:not(:disabled) {
   filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 16px 40px rgba(168, 85, 247, 0.25);
+  box-shadow: 0 16px 40px rgba(102, 198, 167, 0.25);
 }
 
 .koma-btn--primary::after {
@@ -10684,8 +10686,8 @@ body {
 }
 
 .koma-btn--ghost:hover:not(:disabled) {
-  background: rgba(168, 85, 247, 0.06);
-  border-color: rgba(168, 85, 247, 0.2);
+  background: rgba(102, 198, 167, 0.06);
+  border-color: rgba(102, 198, 167, 0.2);
   color: var(--auth-text);
 }
 
@@ -10713,9 +10715,9 @@ body {
 }
 
 .koma-runtime-profile__select-btn:hover:not(:disabled) {
-  border-color: rgba(168, 85, 247, 0.35);
+  border-color: rgba(102, 198, 167, 0.35);
   background:
-    linear-gradient(180deg, rgba(168, 85, 247, 0.14), rgba(59, 130, 246, 0.08)),
+    linear-gradient(180deg, rgba(102, 198, 167, 0.14), rgba(59, 130, 246, 0.08)),
     rgba(255, 255, 255, 0.04);
   color: #fff;
   transform: translateY(-1px);
@@ -10756,13 +10758,13 @@ body {
 }
 
 .koma-iconbtn--danger:hover {
-  background: rgba(244, 63, 94, 0.08);
-  border-color: rgba(244, 63, 94, 0.2);
+  background: rgba(215, 123, 130, 0.08);
+  border-color: rgba(215, 123, 130, 0.2);
   color: #fda4af;
 }
 
 .koma-iconbtn:focus-visible {
-  outline: 2px solid rgba(168, 85, 247, 0.7);
+  outline: 2px solid rgba(102, 198, 167, 0.7);
   outline-offset: 2px;
 }
 
@@ -10802,7 +10804,7 @@ body {
 }
 
 .koma-stg-alert--error {
-  border-color: rgba(244, 63, 94, 0.25);
+  border-color: rgba(215, 123, 130, 0.25);
   background: rgba(127, 29, 29, 0.2);
   color: #fda4af;
 }
@@ -10814,7 +10816,7 @@ body {
 }
 
 .koma-stg-alert--info {
-  border-color: rgba(6, 182, 212, 0.25);
+  border-color: rgba(217, 154, 103, 0.25);
   background: rgba(8, 51, 68, 0.2);
   color: #67e8f9;
 }
@@ -10848,7 +10850,7 @@ body {
 
 .koma-toggle--on .koma-toggle__track {
   background: linear-gradient(135deg, var(--auth-purple), #7c3aed);
-  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.25);
+  box-shadow: 0 4px 12px rgba(102, 198, 167, 0.25);
 }
 
 .koma-toggle__thumb {
@@ -10898,7 +10900,7 @@ body {
 }
 
 .koma-stg-toggle-wide:hover {
-  border-color: rgba(168, 85, 247, 0.15);
+  border-color: rgba(102, 198, 167, 0.15);
 }
 
 .koma-stg-toggle-wide__title {
@@ -10953,7 +10955,7 @@ body {
   stroke-width: 8;
   stroke-linecap: round;
   transition: stroke-dashoffset 0.8s ease;
-  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.3));
+  filter: drop-shadow(0 0 8px rgba(102, 198, 167, 0.3));
 }
 
 /* Fallback solid gradient stroke */
@@ -11046,8 +11048,8 @@ body {
 }
 
 .koma-stg-countdown__ring--critical {
-  border-color: rgba(244, 63, 94, 0.3);
-  background: rgba(244, 63, 94, 0.04);
+  border-color: rgba(215, 123, 130, 0.3);
+  background: rgba(215, 123, 130, 0.04);
   animation: koma-stg-pulse 2s ease-in-out infinite;
 }
 
@@ -11130,8 +11132,8 @@ body {
 }
 
 .koma-stg-filter--active {
-  background: rgba(168, 85, 247, 0.12);
-  border-color: rgba(168, 85, 247, 0.25);
+  background: rgba(102, 198, 167, 0.12);
+  border-color: rgba(102, 198, 167, 0.25);
   color: #c084fc;
 }
 
@@ -11139,8 +11141,8 @@ body {
 
 .koma-stg-preset-form {
   border-radius: 14px;
-  border: 1px solid rgba(168, 85, 247, 0.12);
-  background: rgba(168, 85, 247, 0.04);
+  border: 1px solid rgba(102, 198, 167, 0.12);
+  background: rgba(102, 198, 167, 0.04);
   padding: 20px;
   margin-bottom: 18px;
 }
@@ -11169,8 +11171,8 @@ body {
 
 .koma-stg-preset-form--aio {
   background:
-    linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(6, 182, 212, 0.05)),
-    rgba(168, 85, 247, 0.03);
+    linear-gradient(135deg, rgba(102, 198, 167, 0.1), rgba(217, 154, 103, 0.05)),
+    rgba(102, 198, 167, 0.03);
 }
 
 .koma-stg-preset-form__stages {
@@ -11223,8 +11225,8 @@ body {
 .koma-stg-field__input:focus,
 .koma-stg-field__select:focus {
   outline: none;
-  border-color: rgba(168, 85, 247, 0.4);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+  border-color: rgba(102, 198, 167, 0.4);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.1);
 }
 
 .koma-stg-field__input::placeholder {
@@ -11269,7 +11271,7 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 5px;
-  border: 1.5px solid rgba(168, 85, 247, 0.3);
+  border: 1.5px solid rgba(102, 198, 167, 0.3);
   background: var(--auth-input-bg);
   flex-shrink: 0;
   position: relative;
@@ -11347,7 +11349,7 @@ body {
 }
 
 .koma-stg-preset:hover {
-  border-color: rgba(168, 85, 247, 0.12);
+  border-color: rgba(102, 198, 167, 0.12);
   background: rgba(255, 255, 255, 0.03);
 }
 
@@ -11476,7 +11478,7 @@ body {
 
 .koma-stg-webhook__test--error {
   color: var(--auth-rose) !important;
-  border-color: rgba(244, 63, 94, 0.25) !important;
+  border-color: rgba(215, 123, 130, 0.25) !important;
 }
 
 .koma-stg-webhook__footer {
@@ -11548,8 +11550,8 @@ body {
 
 .koma-stg-field__input:focus {
   outline: none;
-  border-color: rgba(168, 85, 247, 0.4);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+  border-color: rgba(102, 198, 167, 0.4);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.1);
 }
 
 /* ─── Events (checkboxes) ────────────────────────────────── */
@@ -11576,7 +11578,7 @@ body {
 }
 
 .koma-stg-event:hover {
-  background: rgba(168, 85, 247, 0.03);
+  background: rgba(102, 198, 167, 0.03);
 }
 
 /* sr-only: esconde o input nativo */
@@ -11595,7 +11597,7 @@ body {
   height: 18px;
   min-width: 18px;
   border-radius: 5px;
-  border: 1.5px solid rgba(168, 85, 247, 0.3);
+  border: 1.5px solid rgba(102, 198, 167, 0.3);
   background: var(--auth-input-bg);
   display: flex;
   align-items: center;
@@ -11625,7 +11627,7 @@ body {
 .koma-stg-event>input[type='checkbox']:checked+.koma-stg-checkbox__box {
   background: var(--auth-purple);
   border-color: var(--auth-purple);
-  box-shadow: 0 2px 10px rgba(168, 85, 247, 0.25);
+  box-shadow: 0 2px 10px rgba(102, 198, 167, 0.25);
 }
 
 .koma-stg-event>input[type='checkbox']:checked+.koma-stg-checkbox__box::after {
@@ -11634,7 +11636,7 @@ body {
 
 /* Focus-visible on checkbox */
 .koma-stg-event>input[type='checkbox']:focus-visible+.koma-stg-checkbox__box {
-  outline: 2px solid rgba(168, 85, 247, 0.7);
+  outline: 2px solid rgba(102, 198, 167, 0.7);
   outline-offset: 2px;
 }
 
@@ -11748,7 +11750,7 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.15);
+  background: rgba(102, 198, 167, 0.15);
   border-radius: 999px;
 }
 
@@ -11757,13 +11759,13 @@ body {
 }
 
 :root {
-  --mm-accent-border: rgba(168, 85, 247, 0.1);
-  --mm-accent-glow: rgba(168, 85, 247, 0.04);
-  --mm-accent-line: rgba(168, 85, 247, 0.15);
-  --mm-accent-line2: rgba(6, 182, 212, 0.08);
-  --mm-accent-focus: rgba(168, 85, 247, 0.5);
-  --mm-accent-dim: rgba(168, 85, 247, 0.4);
-  --mm-accent-ring: rgba(168, 85, 247, 0.08);
+  --mm-accent-border: rgba(102, 198, 167, 0.1);
+  --mm-accent-glow: rgba(102, 198, 167, 0.04);
+  --mm-accent-line: rgba(102, 198, 167, 0.15);
+  --mm-accent-line2: rgba(217, 154, 103, 0.08);
+  --mm-accent-focus: rgba(102, 198, 167, 0.5);
+  --mm-accent-dim: rgba(102, 198, 167, 0.4);
+  --mm-accent-ring: rgba(102, 198, 167, 0.08);
 }
 
 :root[data-theme-family='noir'] {
@@ -11786,7 +11788,7 @@ body {
     width: min(340px, 92vw);
     transform: translateX(100%);
     z-index: 95;
-    border-left: 1px solid rgba(168, 85, 247, 0.16);
+    border-left: 1px solid rgba(102, 198, 167, 0.16);
     opacity: 1;
     pointer-events: auto;
   }
@@ -11843,7 +11845,7 @@ body {
     width: min(310px, 88vw);
     transform: translateX(-100%);
     z-index: 95;
-    border-right: 1px solid rgba(168, 85, 247, 0.16);
+    border-right: 1px solid rgba(102, 198, 167, 0.16);
     background: rgba(10, 12, 24, 0.95);
     backdrop-filter: blur(12px) saturate(1.2);
   }
@@ -12031,7 +12033,7 @@ body {
 }
 
 /* ============================================================
-   KŌMA STUDIO — LIGHT THEME (comprehensive)
+   AiAN Studio — LIGHT THEME (comprehensive)
    ============================================================ */
 
 [data-theme="light"] {
@@ -12536,7 +12538,7 @@ html[data-theme="light"] #root {
 
 [data-theme="light"] .koma-usage-card__statTile {
   border-color: rgba(0, 0, 0, 0.06);
-  background: linear-gradient(135deg, rgba(147, 51, 234, 0.08), rgba(6, 182, 212, 0.06));
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.08), rgba(217, 154, 103, 0.06));
 }
 
 [data-theme="light"] .koma-usage-card__statLabel {
@@ -12739,7 +12741,7 @@ html[data-theme="light"] #root {
   border-color: rgba(147, 51, 234, 0.14);
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.94)),
-    radial-gradient(circle at top right, rgba(6, 182, 212, 0.08), transparent 42%);
+    radial-gradient(circle at top right, rgba(217, 154, 103, 0.08), transparent 42%);
   box-shadow:
     0 24px 56px rgba(15, 23, 42, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
@@ -12761,7 +12763,7 @@ html[data-theme="light"] #root {
 [data-theme="light"] .koma-color-popover__panel .popup_tabs {
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.94)),
-    radial-gradient(circle at top right, rgba(6, 182, 212, 0.06), transparent 36%);
+    radial-gradient(circle at top right, rgba(217, 154, 103, 0.06), transparent 36%);
   border-color: rgba(147, 51, 234, 0.12);
   box-shadow:
     0 18px 44px rgba(15, 23, 42, 0.12),
@@ -13472,7 +13474,7 @@ html[data-theme="light"] #root {
 }
 
 [data-theme="light"] .koma-footerbar__runtime--fallback {
-  border-color: rgba(244, 63, 94, 0.2);
+  border-color: rgba(215, 123, 130, 0.2);
   background: linear-gradient(180deg, rgba(255, 228, 230, 0.6), rgba(255, 255, 255, 0.5));
 }
 
@@ -13664,8 +13666,8 @@ html[data-theme="light"] #root {
 }
 
 .koma-stg-channel:hover {
-  border-color: rgba(168, 85, 247, 0.15);
-  background: rgba(168, 85, 247, 0.04);
+  border-color: rgba(102, 198, 167, 0.15);
+  background: rgba(102, 198, 167, 0.04);
 }
 
 .koma-stg-channel:disabled {
@@ -13674,9 +13676,9 @@ html[data-theme="light"] #root {
 }
 
 .koma-stg-channel--active {
-  border-color: rgba(168, 85, 247, 0.25);
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(6, 182, 212, 0.06));
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.08);
+  border-color: rgba(102, 198, 167, 0.25);
+  background: linear-gradient(135deg, rgba(102, 198, 167, 0.1), rgba(217, 154, 103, 0.06));
+  box-shadow: 0 4px 16px rgba(102, 198, 167, 0.08);
 }
 
 .koma-stg-channel__dot {
@@ -14120,8 +14122,8 @@ html[data-theme="light"] #root {
 }
 
 [data-theme="light"] .koma-ban-card {
-  border-color: rgba(244, 63, 94, 0.18);
-  background: linear-gradient(135deg, rgba(244, 63, 94, 0.07), rgba(255, 255, 255, 0.92));
+  border-color: rgba(215, 123, 130, 0.18);
+  background: linear-gradient(135deg, rgba(215, 123, 130, 0.07), rgba(255, 255, 255, 0.92));
 }
 
 [data-theme="light"] .koma-ban-card__row {
@@ -14226,7 +14228,7 @@ html[data-theme="light"] #root {
 }
 
 .koma-stg-theme:hover {
-  border-color: rgba(168, 85, 247, 0.15);
+  border-color: rgba(102, 198, 167, 0.15);
   background: rgba(255, 255, 255, 0.04);
 }
 
@@ -14236,8 +14238,8 @@ html[data-theme="light"] #root {
 }
 
 .koma-stg-theme--active {
-  border-color: rgba(168, 85, 247, 0.35);
-  background: rgba(168, 85, 247, 0.06);
+  border-color: rgba(102, 198, 167, 0.35);
+  background: rgba(102, 198, 167, 0.06);
   color: var(--auth-text);
 }
 
@@ -14269,12 +14271,12 @@ html[data-theme="light"] #root {
 }
 
 .koma-stg-theme__preview--classic {
-  background: linear-gradient(135deg, #060810, #a855f7 140%);
+  background: linear-gradient(135deg, #060810, #66c6a7 140%);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .koma-stg-theme__preview--noir {
-  background: linear-gradient(135deg, #07070c, #ff2e63 160%);
+  background: linear-gradient(135deg, #07070c, #d77b82 160%);
   border: 1px solid rgba(242, 237, 227, 0.18);
   color: #f2ede3;
   font-family: 'JetBrains Mono', monospace;
@@ -14319,7 +14321,7 @@ html[data-theme="light"] #root {
   width: 180px;
   height: 180px;
   background: radial-gradient(circle,
-      rgba(168, 85, 247, 0.16),
+      rgba(102, 198, 167, 0.16),
       transparent 68%);
   pointer-events: none;
   filter: blur(18px);
@@ -14369,16 +14371,16 @@ html[data-theme="light"] #root {
 
 .koma-typo-toolBtn:hover {
   transform: translateY(-1px);
-  border-color: rgba(168, 85, 247, 0.18);
-  background: rgba(168, 85, 247, 0.08);
-  box-shadow: 0 12px 28px rgba(168, 85, 247, 0.16);
+  border-color: rgba(102, 198, 167, 0.18);
+  background: rgba(102, 198, 167, 0.08);
+  box-shadow: 0 12px 28px rgba(102, 198, 167, 0.16);
 }
 
 .koma-typo-toolBtn--active {
-  border-color: rgba(168, 85, 247, 0.35);
+  border-color: rgba(102, 198, 167, 0.35);
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.22),
-      rgba(6, 182, 212, 0.12));
+      rgba(102, 198, 167, 0.22),
+      rgba(217, 154, 103, 0.12));
   color: var(--auth-text);
 }
 
@@ -14386,8 +14388,8 @@ html[data-theme="light"] #root {
 .koma-typo-queue__item:focus-visible,
 .koma-typo-queue__editor:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
-  border-color: rgba(168, 85, 247, 0.35);
+  box-shadow: 0 0 0 3px rgba(102, 198, 167, 0.2);
+  border-color: rgba(102, 198, 167, 0.35);
 }
 
 .koma-typo-queue__editor {
@@ -14438,16 +14440,16 @@ html[data-theme="light"] #root {
 
 .koma-typo-queue__item:hover {
   transform: translateY(-1px);
-  border-color: rgba(6, 182, 212, 0.18);
-  background: rgba(6, 182, 212, 0.07);
+  border-color: rgba(217, 154, 103, 0.18);
+  background: rgba(217, 154, 103, 0.07);
 }
 
 .koma-typo-queue__item--active {
-  border-color: rgba(168, 85, 247, 0.32);
+  border-color: rgba(102, 198, 167, 0.32);
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.16),
-      rgba(6, 182, 212, 0.08));
-  box-shadow: 0 16px 36px rgba(168, 85, 247, 0.14);
+      rgba(102, 198, 167, 0.16),
+      rgba(217, 154, 103, 0.08));
+  box-shadow: 0 16px 36px rgba(102, 198, 167, 0.14);
 }
 
 .koma-typo-queue__index {
@@ -14529,9 +14531,9 @@ html[data-theme="light"] #root {
   margin: 18px 0;
   padding: 18px;
   border-radius: 18px;
-  border: 1px solid rgba(244, 63, 94, 0.18);
+  border: 1px solid rgba(215, 123, 130, 0.18);
   background: linear-gradient(135deg,
-      rgba(244, 63, 94, 0.08),
+      rgba(215, 123, 130, 0.08),
       rgba(15, 23, 42, 0.88));
 }
 
@@ -14633,7 +14635,7 @@ html[data-theme="light"] #root {
   flex: 0 0 auto;
   background: linear-gradient(135deg,
       rgba(56, 189, 248, 0.95),
-      rgba(168, 85, 247, 0.95));
+      rgba(102, 198, 167, 0.95));
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
 }
 
@@ -14695,9 +14697,9 @@ html[data-theme="light"] #root {
 }
 
 .koma-legal-sidebar__item--active {
-  border-color: rgba(168, 85, 247, 0.4);
+  border-color: rgba(102, 198, 167, 0.4);
   background: linear-gradient(135deg,
-      rgba(168, 85, 247, 0.16),
+      rgba(102, 198, 167, 0.16),
       rgba(56, 189, 248, 0.08));
   box-shadow: 0 18px 32px rgba(2, 6, 23, 0.22);
 }
@@ -14939,7 +14941,7 @@ html[data-theme="light"] #root {
   height: 100%;
   max-width: 1600px;
   border-radius: var(--auth-radius-lg);
-  border: 1px solid rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(102, 198, 167, 0.12);
   background: rgba(10, 12, 24, 0.96);
   backdrop-filter: blur(12px) saturate(1.2);
   padding: 14px;
@@ -14997,7 +14999,7 @@ html[data-theme="light"] #root {
 }
 
 .koma-compare-modal__viewBtn--active {
-  background: rgba(168, 85, 247, 0.16);
+  background: rgba(102, 198, 167, 0.16);
   color: rgba(233, 239, 255, 0.98);
 }
 
@@ -15100,7 +15102,7 @@ html[data-theme="light"] #root {
 }
 
 .koma-compare-pane__maskPolygon {
-  fill: rgba(168, 85, 247, 0.3);
+  fill: rgba(102, 198, 167, 0.3);
   stroke: rgba(216, 140, 255, 0.9);
   stroke-width: 2;
 }
@@ -15168,7 +15170,7 @@ html[data-theme="light"] #root {
   max-height: min(62vh, 480px);
   overflow-y: auto;
   padding: 14px;
-  border: 1px solid rgba(168, 85, 247, 0.28);
+  border: 1px solid rgba(102, 198, 167, 0.28);
   border-radius: 14px;
   background: linear-gradient(145deg, rgba(14, 18, 35, 0.98), rgba(8, 10, 20, 0.94));
   backdrop-filter: blur(14px) saturate(1.2);
@@ -15176,11 +15178,11 @@ html[data-theme="light"] #root {
   color: rgba(241, 245, 255, 0.92);
   font-family: var(--auth-font-body);
   scrollbar-width: thin;
-  scrollbar-color: rgba(168, 85, 247, 0.4) transparent;
+  scrollbar-color: rgba(102, 198, 167, 0.4) transparent;
 }
 
 .koma-aio-cloud-preview::-webkit-scrollbar { width: 8px; }
-.koma-aio-cloud-preview::-webkit-scrollbar-thumb { border-radius: 4px; background: rgba(168, 85, 247, 0.4); }
+.koma-aio-cloud-preview::-webkit-scrollbar-thumb { border-radius: 4px; background: rgba(102, 198, 167, 0.4); }
 
 .koma-aio-cloud-preview::after {
   content: "";
@@ -15190,8 +15192,8 @@ html[data-theme="light"] #root {
   width: 10px;
   height: 10px;
   transform: rotate(45deg);
-  border-right: 1px solid rgba(168, 85, 247, 0.28);
-  border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+  border-right: 1px solid rgba(102, 198, 167, 0.28);
+  border-bottom: 1px solid rgba(102, 198, 167, 0.28);
   background: rgba(8, 10, 20, 0.96);
 }
 
@@ -15217,14 +15219,14 @@ html[data-theme="light"] #root {
   width: 22px;
   height: 22px;
   padding: 0;
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  border: 1px solid rgba(102, 198, 167, 0.25);
   border-radius: 6px;
-  background: rgba(168, 85, 247, 0.08);
+  background: rgba(102, 198, 167, 0.08);
   color: rgba(241, 245, 255, 0.75);
   cursor: pointer;
 }
 
-.koma-aio-cloud-preview__close:hover { background: rgba(168, 85, 247, 0.18); color: rgba(241, 245, 255, 0.95); }
+.koma-aio-cloud-preview__close:hover { background: rgba(102, 198, 167, 0.18); color: rgba(241, 245, 255, 0.95); }
 
 .koma-aio-cloud-preview__desc {
   margin: 0;
@@ -15238,9 +15240,9 @@ html[data-theme="light"] #root {
   flex-direction: column;
   gap: 6px;
   padding: 10px 12px;
-  border: 1px solid rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(102, 198, 167, 0.16);
   border-radius: 10px;
-  background: rgba(168, 85, 247, 0.05);
+  background: rgba(102, 198, 167, 0.05);
 }
 
 .koma-aio-cloud-preview__stageHead {
@@ -15299,9 +15301,9 @@ html[data-theme="light"] #root {
   flex-direction: column;
   gap: 6px;
   padding: 10px 12px;
-  border: 1px solid rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(102, 198, 167, 0.16);
   border-radius: 10px;
-  background: rgba(168, 85, 247, 0.05);
+  background: rgba(102, 198, 167, 0.05);
 }
 
 .koma-aio-cloud-preview__estHead {
@@ -15329,7 +15331,7 @@ html[data-theme="light"] #root {
 }
 
 .koma-aio-cloud-preview__costRow--total {
-  border-top: 1px solid rgba(168, 85, 247, 0.2);
+  border-top: 1px solid rgba(102, 198, 167, 0.2);
   padding-top: 6px;
   color: rgba(241, 245, 255, 0.95);
   font-weight: 700;
@@ -15374,7 +15376,7 @@ html[data-theme="light"] #root {
   width: 100%;
   height: 26px;
   padding: 0 8px;
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  border: 1px solid rgba(102, 198, 167, 0.25);
   border-radius: 6px;
   background: rgba(6, 8, 18, 0.6);
   color: rgba(241, 245, 255, 0.92);
@@ -15383,8 +15385,8 @@ html[data-theme="light"] #root {
 }
 
 .koma-aio-cloud-preview__rateField input:focus {
-  border-color: rgba(168, 85, 247, 0.5);
-  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.1);
+  border-color: rgba(102, 198, 167, 0.5);
+  box-shadow: 0 0 0 2px rgba(102, 198, 167, 0.1);
   outline: none;
 }
 
@@ -15397,7 +15399,7 @@ html[data-theme="light"] #root {
   font-size: 11px;
 }
 
-.koma-aio-cloud-preview__dontask input { accent-color: #a855f7; }
+.koma-aio-cloud-preview__dontask input { accent-color: #66c6a7; }
 
 .koma-aio-cloud-preview__actions {
   display: flex;
@@ -15407,9 +15409,9 @@ html[data-theme="light"] #root {
 .koma-aio-cloud-preview__start {
   flex: 1;
   height: 30px;
-  border: 1px solid rgba(168, 85, 247, 0.4);
+  border: 1px solid rgba(102, 198, 167, 0.4);
   border-radius: 8px;
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.85), rgba(139, 92, 246, 0.85));
+  background: linear-gradient(135deg, rgba(102, 198, 167, 0.85), rgba(139, 92, 246, 0.85));
   color: #fff;
   cursor: pointer;
   font-size: 11px;
@@ -15444,9 +15446,9 @@ html[data-theme="light"] #root {
   width: 20px;
   height: 20px;
   padding: 0;
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(102, 198, 167, 0.3);
   border-radius: 6px;
-  background: rgba(168, 85, 247, 0.08);
+  background: rgba(102, 198, 167, 0.08);
   color: rgba(196, 181, 253, 0.9);
   cursor: pointer;
   flex-shrink: 0;
@@ -15455,7 +15457,7 @@ html[data-theme="light"] #root {
 
 .koma-status-details-btn:hover,
 .koma-status-details-btn--open {
-  background: rgba(168, 85, 247, 0.2);
+  background: rgba(102, 198, 167, 0.2);
   color: rgba(241, 245, 255, 0.95);
 }
 
@@ -15470,7 +15472,7 @@ html[data-theme="light"] #root {
   max-height: min(52vh, 420px);
   overflow-y: auto;
   padding: 14px;
-  border: 1px solid rgba(168, 85, 247, 0.28);
+  border: 1px solid rgba(102, 198, 167, 0.28);
   border-radius: 14px;
   background: linear-gradient(145deg, rgba(14, 18, 35, 0.98), rgba(8, 10, 20, 0.94));
   backdrop-filter: blur(14px) saturate(1.2);
@@ -15478,7 +15480,7 @@ html[data-theme="light"] #root {
   color: rgba(241, 245, 255, 0.92);
   font-family: var(--auth-font-body);
   scrollbar-width: thin;
-  scrollbar-color: rgba(168, 85, 247, 0.4) transparent;
+  scrollbar-color: rgba(102, 198, 167, 0.4) transparent;
 }
 
 .koma-status-details__head {
@@ -15512,14 +15514,14 @@ html[data-theme="light"] #root {
   width: 22px;
   height: 22px;
   padding: 0;
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  border: 1px solid rgba(102, 198, 167, 0.25);
   border-radius: 6px;
-  background: rgba(168, 85, 247, 0.08);
+  background: rgba(102, 198, 167, 0.08);
   color: rgba(241, 245, 255, 0.75);
   cursor: pointer;
 }
 
-.koma-status-details__close:hover { background: rgba(168, 85, 247, 0.18); color: rgba(241, 245, 255, 0.95); }
+.koma-status-details__close:hover { background: rgba(102, 198, 167, 0.18); color: rgba(241, 245, 255, 0.95); }
 
 .koma-status-details__body {
   margin: 0;

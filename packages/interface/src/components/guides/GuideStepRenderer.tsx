@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Step Renderer
+   AiAN Studio — Step Renderer
    Renders guide step content based on step type
    ============================================================ */
 

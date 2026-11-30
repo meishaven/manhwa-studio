@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — SFX Library Section (Resources Tab)
+   AiAN Studio — SFX Library Section (Resources Tab)
    Japanese onomatopoeia with copy-to-clipboard
    ============================================================ */
 

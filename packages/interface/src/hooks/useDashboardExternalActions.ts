@@ -37,12 +37,12 @@ export function useDashboardExternalActions({ onOpenSettings }: UseDashboardExte
   }, []);
 
   const projectWebsiteUrl = useMemo(
-    () => toExternalUrl((import.meta.env.VITE_PROJECT_WEBSITE_URL as string | undefined)?.trim() || 'https://koma-studio.site'),
+    () => toExternalUrl((import.meta.env.VITE_PROJECT_WEBSITE_URL as string | undefined)?.trim() || 'https://github.com/meishaven/manhwa-studio'),
     [toExternalUrl],
   );
 
   const projectDiscordUrl = useMemo(
-    () => toExternalUrl((import.meta.env.VITE_PROJECT_DISCORD_URL as string | undefined)?.trim() || 'https://discord.gg/tzaV2efD4e'),
+    () => toExternalUrl((import.meta.env.VITE_PROJECT_DISCORD_URL as string | undefined)?.trim() || ''),
     [toExternalUrl],
   );
 

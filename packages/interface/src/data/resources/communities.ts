@@ -86,7 +86,7 @@ export const COMMUNITIES_DATA: CommunityEntry[] = [
     verifiedOn: '2026-11-22',
   },
   {
-    name: 'KŌMA Studio Discord',
+    name: 'AiAN Studio Discord',
     platform: 'discord',
     url: 'https://discord.gg/koma',
     description:

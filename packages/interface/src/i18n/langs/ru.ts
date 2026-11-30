@@ -292,7 +292,7 @@ export const ruMessages: TranslationCatalog = {
   'login.travel.eyebrow': 'Проверка безопасности',
   'login.travel.title': 'Этот компьютер требует временной авторизации',
   'login.travel.copy':
-    'Откройте KŌMA Studio на основном ПК и перейдите в Настройки > Токен доступа, чтобы отправить код и завершить вход.',
+    'Откройте AiAN Studio на основном ПК и перейдите в Настройки > Токен доступа, чтобы отправить код и завершить вход.',
   'login.travel.accountInUse': 'Используемый аккаунт: {email}',
   'login.travel.sameAccount':
     'Используйте тот же аккаунт, который открыт на вашем основном ПК.',
@@ -1516,7 +1516,7 @@ export const ruMessages: TranslationCatalog = {
   'resources.action.visit': 'Перейти',
   'resources.externalTools.title': 'Внешние инструменты',
   'resources.externalTools.desc':
-    'Рекомендуемые программы и приложения, дополняющие KŌMA Studio в вашем рабочем процессе сканлейта.',
+    'Рекомендуемые программы и приложения, дополняющие AiAN Studio в вашем рабочем процессе сканлейта.',
   'resources.category.editing': 'Редактирова��ие',
   'resources.category.ocr': 'OCR',
   'resources.category.translation': 'Перевод',
@@ -1900,7 +1900,7 @@ export const ruMessages: TranslationCatalog = {
   'dashboard.topbar.scanlationFeed': 'Лента сканлейта',
   'dashboard.topbar.rankings': 'Рейтинги',
   'dashboard.topbar.logout': 'Выйти',
-  'dashboard.topbar.brand': 'KŌMA Studio',
+  'dashboard.topbar.brand': 'AiAN Studio',
   'dashboard.topbar.autoManualBadge': 'А/Р',
   'dashboard.topbar.zoomOut': 'Уменьшить',
   'dashboard.topbar.zoomIn': 'Увеличить',
@@ -2387,7 +2387,7 @@ export const ruMessages: TranslationCatalog = {
   'guides.common.advanced': 'Продвинутый',
   'guides.home.title': 'Руководства и обучение',
   'guides.home.description':
-    'Научитесь мастерски владеть каждым инструментом KŌMA Studio с пошаговыми руководствами, советами по продуктивности и реальными примерами.',
+    'Научитесь мастерски владеть каждым инструментом AiAN Studio с пошаговыми руководствами, советами по продуктивности и реальными примерами.',
   'guides.home.searchPlaceholder':
     'Поиск руководств, горячих клавиш, советов...',
   'guides.home.searchAria': 'Поиск руководств',
@@ -3361,7 +3361,7 @@ export const ruMessages: TranslationCatalog = {
   'dashboard.cleaner.ai.defaultProvider': 'Облако / API / ИИ',
   'bugReport.screenshot.alt': 'Скриншот',
   'pageTransition.loading.ariaLabel': 'Загрузка',
-  'watermark.text.placeholder': 'KŌMA Studio',
+  'watermark.text.placeholder': 'AiAN Studio',
   'watermark.logo.alt': 'Логотип',
   'dashboard.textDetection.regionActions.aria': 'Действия с областью',
   'dashboard.textDetection.manualModeRequired': 'Требуется ручной режим',
@@ -4277,7 +4277,7 @@ export const ruMessages: TranslationCatalog = {
   'dashboard.tour.preview.stageEmpty':
     'Загрузите изображения для начала работы',
   'dashboard.tour.welcome.title':
-    'Добро пожаловать на панель управления KŌMA Studio',
+    'Добро пожаловать на панель управления AiAN Studio',
   'dashboard.tour.welcome.body':
     'Этот тур проведёт вас по основному рабочему процессу: организация страниц, выбор режимов, настройка конвейера AIO и экспорт результатов без необходимости угадывать, где находится каждая функция.',
   'dashboard.tour.sidebar.title':
@@ -4899,7 +4899,7 @@ export const ruMessages: TranslationCatalog = {
   'common.editorialDescription': "Редакционное описание",
   'common.removeValue': "Удалить {value}",
   'settings.integrations.discordWebhook': "Discord Webhook",
-  'discord.presence.appName': "KŌMA Studio",
+  'discord.presence.appName': "AiAN Studio",
   'discord.presence.button.website': "Сайт",
   'discord.presence.button.download': "Скачать",
   'discord.presence.idle.details': "Изучает инструменты scanlation",

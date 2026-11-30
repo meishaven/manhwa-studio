@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Theme family skin picker
+   AiAN Studio — Theme family skin picker
    One typed seam for classic/noir React skins. Callers never
    branch on `family === 'noir'` themselves.
    ============================================================ */

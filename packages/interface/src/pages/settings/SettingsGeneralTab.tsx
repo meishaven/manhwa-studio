@@ -4,8 +4,7 @@ import { navigateToLegalDocument } from "../../legal/navigation";
 import type { AuthUser } from "../../contexts/AuthContext";
 import type { useI18n } from "../../i18n";
 import type { AppLocale } from "../../i18n/config";
-import type { KomaTheme, KomaThemeFamily } from "@koma/ui/stores/theme-store";
-import { THEME_FAMILIES } from "@koma/ui/themes/registry";
+import type { KomaTheme } from "@koma/ui/stores/theme-store";
 import { UI_SCALE_OPTIONS, useUiScaleStore } from "@koma/ui/stores/ui-scale-store";
 import type { LocalResetFeedbackState, TravelTokenMetadata } from "./settings.types";
 import { shortId } from "./settings.constants";
@@ -36,8 +35,6 @@ interface SettingsGeneralTabArgs {
   travelError: string | null;
   currentTheme: KomaTheme;
   setCurrentTheme: (theme: KomaTheme) => void;
-  currentFamily: KomaThemeFamily;
-  setCurrentFamily: (family: KomaThemeFamily) => void;
   locale: AppLocale;
   localeLabels: Record<AppLocale, string>;
   setLocale: (locale: AppLocale) => void;
@@ -45,8 +42,6 @@ interface SettingsGeneralTabArgs {
   systemLocales: AppLocale[];
   toolTipsEnabled: boolean;
   setToolTipsEnabled: (enabled: boolean) => void;
-  customCursorEnabled: boolean;
-  setCustomCursorEnabled: (enabled: boolean) => void;
   localResetBusy: boolean;
   handleResetLocalAppSettings: () => Promise<void>;
   localResetFeedback: LocalResetFeedbackState;
@@ -92,13 +87,9 @@ export const renderSettingsGeneralTab = ({
   travelError,
   currentTheme,
   setCurrentTheme,
-  currentFamily,
-  setCurrentFamily,
   localeLabels,
   toolTipsEnabled,
   setToolTipsEnabled,
-  customCursorEnabled,
-  setCustomCursorEnabled,
   localResetBusy,
   handleResetLocalAppSettings,
   localResetFeedback,
@@ -250,36 +241,6 @@ export const renderSettingsGeneralTab = ({
     </div>
   </section>
 
-  {/* Theme Family Selector (design system: classic / noir) */}
-  <section className="koma-stg-section">
-    <div className="koma-stg-section__head">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" className="koma-stg-section__ico">
-        <path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm11.5 0L18 16.5 20.5 14 22 15.5 18 19.5 14 15.5 15.5 14z" />
-      </svg>
-      <h3 className="koma-stg-section__title">{t("settings.theme.styleLabel")}</h3>
-    </div>
-    <p className="koma-stg-section__desc">{t("settings.theme.styleDescription")}</p>
-
-    <div className="koma-stg-themes">
-      {THEME_FAMILIES.map((family) => (
-        <button
-          key={family.id}
-          type="button"
-          className={`koma-stg-theme ${currentFamily === family.id ? "koma-stg-theme--active" : ""}`}
-          onClick={() => setCurrentFamily(family.id)}
-        >
-          <div className={`koma-stg-theme__preview koma-stg-theme__preview--${family.id}`}>
-            {family.glyph}
-          </div>
-          <div className="koma-stg-theme__info">
-            <span className="koma-stg-theme__name">{t(family.nameKey)}</span>
-            <span className="koma-stg-theme__desc">{t(family.descKey)}</span>
-          </div>
-        </button>
-      ))}
-    </div>
-  </section>
-
   {/* Theme Selector */}
   <section className="koma-stg-section">
     <div className="koma-stg-section__head">
@@ -348,38 +309,7 @@ export const renderSettingsGeneralTab = ({
     </label>
   </section>
 
-  {/* Custom Cursor */}
-  <section className="koma-stg-section">
-    <div className="koma-stg-section__head">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" className="koma-stg-section__ico">
-        <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
-      </svg>
-      <h3 className="koma-stg-section__title">{t("settings.customCursor.title")}</h3>
-    </div>
-    <p className="koma-stg-section__desc">
-      {t("settings.customCursor.description")}
-    </p>
 
-    <label className="koma-stg-toggle-wide">
-      <div>
-        <span className="koma-stg-toggle-wide__title">{t("settings.customCursor.enableTitle")}</span>
-        <p className="koma-stg-toggle-wide__desc">
-          {t("settings.customCursor.enableDesc")}
-        </p>
-      </div>
-      <div className={`koma-toggle ${customCursorEnabled ? "koma-toggle--on" : ""}`}>
-        <input
-          type="checkbox"
-          className="koma-toggle__input"
-          checked={customCursorEnabled}
-          onChange={(e) => setCustomCursorEnabled(e.target.checked)}
-        />
-        <span className="koma-toggle__track">
-          <span className="koma-toggle__thumb" />
-        </span>
-      </div>
-    </label>
-  </section>
 
   <section className="koma-stg-section">
     <div className="koma-stg-section__head">

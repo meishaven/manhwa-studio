@@ -13,7 +13,7 @@
 
 :root[data-theme-family='noir'] .noir-doc h2::before {
   content: "¶ ";
-  color: #ff2e63;
+  color: #d77b82;
 }
 
 :root[data-theme-family='noir'] .noir-doc section:first-child h2 {
@@ -49,7 +49,7 @@
   top: 8px;
   width: 6px;
   height: 6px;
-  background: #ff2e63;
+  background: #d77b82;
   transform: rotate(45deg);
 }
 

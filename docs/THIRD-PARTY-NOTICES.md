@@ -1,15 +1,22 @@
 # Third-party notices
 
-KŌMA Studio's own source code is licensed under the [MIT License](../LICENSE). It depends on, bundles
-adapters for, and downloads at runtime a number of third-party components that carry **their own
-licenses**. This document lists what we know, and — importantly — flags the parts that are **not**
-permissive.
+AiAN Studio includes code, adapters, libraries, fonts and model integrations that carry
+**their own licenses**. This inventory summarizes the obligations currently known to the
+project; it is not legal advice and is not a substitute for checking each upstream license
+and model card before redistribution.
 
-> **This is not legal advice.** It is an engineering inventory produced by reading package metadata
-> and upstream repositories. If you plan to redistribute a build of KŌMA Studio, review each item
-> yourself.
+The root [MIT license](../LICENSE) is retained with the source distribution. It includes
+required upstream copyright and permission text for source covered by that notice. That
+attribution must not be deleted or rewritten while the corresponding upstream-derived
+material remains. This is separate from the AiAN product name and visual identity.
 
----
+Some components and model weights have licenses that are not interchangeable with the
+project's MIT license. In particular, check GPL, LGPL and non-commercial model restrictions
+before bundling or redistributing those artifacts. Keep all applicable vendor license files.
+
+> **This is not legal advice.** It is an engineering inventory. Re-check source repositories,
+> package metadata, model cards and asset licenses whenever dependencies or model sources change.
+
 
 ## 1. Items that need attention before redistribution
 
@@ -48,7 +55,7 @@ requirement.
 ## 2. AI models downloaded at runtime
 
 No model weights are committed to this repository. They are fetched on demand by the Model Manager
-and cached under `KOMA_MODELS_ROOT`. Each carries its own license and, in some cases, restrictions on
+and cached under `legacy model-cache environment setting`. Each carries its own license and, in some cases, restrictions on
 commercial use or on the datasets it was trained on.
 
 | Model | Source | License |
@@ -63,7 +70,7 @@ commercial use or on the datasets it was trained on.
 | Offline translation models | CTranslate2 / GGUF conversions, per-model | Varies — **check each model card** |
 
 Translation models the user installs (CTranslate2 or llama.cpp/GGUF) may be under non-commercial or
-research-only terms depending on the checkpoint. KŌMA Studio does not vet them.
+research-only terms depending on the checkpoint. AiAN Studio does not vet them.
 
 ---
 
@@ -154,5 +161,5 @@ published work — several popular comic lettering fonts are **not** free for co
 
 ## Reporting a problem
 
-If you believe a component is misattributed here, or that KŌMA Studio is violating a license, please
-email <klaus@koma-studio.site>. We will correct it promptly.
+If you believe a component is misattributed here, or that AiAN Studio is violating a license, please
+open an issue in the [AiAN Studio repository](https://github.com/meishaven/manhwa-studio/issues). We will review it promptly.

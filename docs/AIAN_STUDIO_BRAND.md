@@ -1,62 +1,72 @@
-# AiAN Studio — Brand Direction
+# AiAN Studio — Brand and Product Identity
 
-## Product name
+## Product identity
+**AiAN Studio** is an distinctive, manhwa-first desktop production workspace. It helps creators take a chapter from source pages to a reviewed, cleaned, translated and typeset release without losing control of the artwork or text.
 
-**AiAN Studio**
+- Primary content: **manhwa and vertical webtoons**.
+- Initial translation direction: Korean → English.
+- Product character: precise, calm, creative, dependable and local-first.
+- AiAN Studio must have its own visual language, product voice, documentation, release process, website and community links.
 
-Use this exact display casing in user-facing app copy, window titles, installers, release notes, and the project website.
+## Independence rule
+the former upstream product must not appear as the current product identity, destination, support channel, website, community or design reference in any user-facing AiAN surface. Remove inherited KOMA logos, mascots, product names, URLs, screenshots, promotional media, badges, descriptions, labels and copy.
 
-## Product positioning
+This is a product and interface replacement, not a cosmetic global search-and-replace. Where inherited code implements useful capabilities, replace or refactor the surface into an AiAN-owned design and keep the capability working. Do not retain distinctive KOMA visual motifs or mascots.
 
-A local-first manga, manhwa, manhua, and webtoon translation and scanlation workspace. Korean → English is the initial translation default. The project keeps original source pages and supports local processing, manual corrections, and optional connected services.
+## Visual direction for the 1.0.6 reset
+Create a purpose-built creative production environment rather than a generic AI dashboard or a clone of another scanlation app.
 
-## Visual direction
+- Use a restrained dark graphite foundation, readable neutral surfaces, and a small set of purposeful accents.
+- Suggested starting palette: ink #111518, raised surface #1B2225, border #303A3D, warm text #F1F0E9, muted text #A4B0AE, jade #66C6A7, copper #D99A67, and soft rose #D77B82 for destructive or error states.
+- Avoid neon gradients, pervasive glass blur, ornamental glow, and constant motion.
+- Use typography with clear hierarchy and comfortable reading at Windows 100%, 125% and 150% scaling.
+- Build a reusable AiAN design system with named tokens, documented components, semantic colors, focus states and density variants.
+- Keep a high-quality light theme as a considered alternative; do not make it a separate visual system.
 
-- Keep the existing Noir workspace layout and density.
-- Use dark graphite surfaces as the base.
-- Add restrained violet and mint accents for active controls, selection, and progress.
-- Reserve warm coral for warnings and destructive actions.
-- Do not turn every panel into a colored surface; color should communicate state and hierarchy.
+The palette is a proposed starting point for implementation, not a claim that the final colors have been approved.
 
-Suggested initial palette:
-- Graphite background: `#101218`
-- Raised panel: `#191D27`
-- Violet accent: `#8B5CF6`
-- Mint accent: `#57D9BC`
-- Coral status: `#FB7185`
-- Primary text: `#F3F4F6`
-- Secondary text: `#9CA3AF`
+## Product layout decision
+The default navigation should be **library-first**:
 
-## Favicon and icon concept
+1. Opening AiAN Studio lands on Library / Home, showing recent projects, series, chapters, import actions and connection status.
+2. Opening a chapter enters a dedicated production workspace designed around the page/canvas.
+3. The chapter workspace uses a compact left navigation/filmstrip, a central page canvas, and a resizable contextual inspector. Panels can be collapsed, reordered where useful, and restored.
+4. The reader and editor share chapter context. Users should not have to navigate through unrelated dashboard pages to move from OCR to translation, cleanup and typesetting.
+5. The AIO pipeline is an understandable workflow attached to the chapter, not a wall of unrelated settings.
 
-Use a compact, text-free monogram:
+## Interaction and performance standards
+- Remove the laggy custom-cursor treatment. Use the operating-system pointer and clear native-feeling hover/focus states.
+- Support keyboard operation, visible focus, useful shortcuts, screen-reader labels and reduced motion.
+- Make dialogs movable only where movement is useful; constrain them to the window and provide keyboard-accessible alternatives.
+- Use resizable/collapsible panels with persistent preferences and sensible defaults.
+- Avoid layout shifts, overlapping controls and dialogs that cover the page being edited.
+- Virtualize long chapter, page, series and history lists. Lazy-load thumbnails and full-resolution page images. Decode only visible/needed pages.
+- Avoid expensive always-on blur, large animated backgrounds and excessive re-rendering. Heavy OCR/inpainting stays in workers or the Python sidecar; keep UI interactions responsive.
+- Provide conservative hardware-aware defaults for older PCs, while leaving advanced options available.
 
-- A bold geometric letter **A**.
-- Construct the A from two overlapping comic-panel/page outlines.
-- Give one panel a small speech-bubble notch to hint at dialogue and translation.
-- Use a violet A on a graphite rounded-square field, with a small mint corner accent.
-- Keep the silhouette legible in monochrome at 16×16; do not rely on gradients or tiny text.
+## Data and compatibility rules
+- Preserve local projects, model downloads, user preferences, custom fonts, OCR/translation settings, and Supabase connection configuration.
+- Preserve Supabase table and storage contracts unless a separate migration is designed, documented and explicitly tested.
+- Do not silently change existing localStorage keys, application data folders, IPC contracts, deep-link schemes or updater channels.
+- Migrate internal identifiers in deliberate steps with compatibility reads and tests. Namespace cleanup must not strand existing user data.
+- Keep local models usable without requiring cloud providers. Keep cloud services optional and clearly identified.
 
-Use the same master mark across:
-- Browser favicon (SVG plus 16, 32, and 48 px PNG/ICO variants).
-- Windows `.ico`.
-- macOS `.icns`.
-- PWA / mobile 192 and 512 px icons.
-- In-app logo and splash artwork.
+## Brand assets and web presence
+- Use the AiAN master mark in docs/branding as the source for app, installer, browser and social assets; verify every generated size.
+- Remove old KOMA promotional/demo media and replace it with genuine AiAN screenshots captured from the redesigned app.
+- The landing site must be original AiAN content and must not reuse KOMA page composition, text, SEO pages, logos or navigation.
+- Do not invent a public domain. Keep the site URL configurable through environment configuration until the user supplies a domain.
+- Use only AiAN-owned GitHub links and support destinations. Leave Discord/chat links unset until the user provides or approves replacements.
 
-## Compatibility and migration rules
+## License and attribution boundary
+The repository's existing MIT license includes a required upstream copyright notice. Preserve that notice and any applicable third-party license/NOTICE files for code or assets still used. Do not remove legal attribution to make the repository look independent. Instead, replace inherited product branding, replace or rewrite inherited surfaces, and maintain a transparent third-party notice inventory. A later legal review should distinguish original AiAN-authored work from upstream-derived work before any license or ownership claim changes.
 
-- Preserve the existing Electron user-data directory name during the first rebrand so installed model files, local preferences, workspace data, and the saved Supabase connection are not abandoned.
-- Keep existing localStorage keys that hold settings or data until a deliberate, tested migration exists. Branding changes must not silently reset the user's workspace.
-- The first AiAN Studio release should use a new application identity/update channel rather than attempting an automatic downgrade from the current Manhwa Studio 1.3.1 build.
-- The initial public AiAN Studio version is planned as 1.0.0 (Build 1); the current Manhwa Studio installation remains separate until the first AiAN installer is verified.
-
-## First implementation pass
-
-The vector master assets live in `docs/branding/` and are reused by the Electron, Tauri, and landing-app favicon paths. The Electron and Tauri window titles now display **AiAN Studio**.
-
-The first AiAN Windows installer uses the distinct application identity `com.aian-studio.desktop` and the product name **AiAN Studio**. Electron startup deliberately keeps `app.setName("manhwa-studio")`, preserving the existing user-data directory (models, preferences, workspaces, and the saved Supabase connection). The new app therefore installs separately from Manhwa Studio while reusing the existing profile. Because both applications share that profile during this transition, do not run both copies at the same time.
-
-The updater feed temporarily remains on the current `meishaven/manhwa-studio` repository. Move it to the standalone AiAN repository when that repository is created; the first AiAN release is version `1.0.0`, separate from the installed Manhwa Studio `1.3.1` line.
-
-The Windows ICO master includes a 256×256 image and is shared by the Electron and Tauri Windows bundles. The SVG remains the scalable source for browser and in-app use.
+## Definition of done
+The redesign is not complete because the app says AiAN Studio. It is complete only when:
+- The desktop app, landing site, GitHub README, docs, installers, icons, menus, dialogs and release notes present one coherent AiAN identity.
+- No KOMA-branded public website, Discord invite, badges, screenshots, mascots or visible interface names remain.
+- Useful features from the current application still work, including AIO, local models, fonts, chapter tools, export and Supabase library access.
+- The new library-first flow and chapter workspace are usable at 1366×768 and common Windows scaling settings.
+- Keyboard, focus, reduced-motion and contrast checks pass.
+- Performance tests cover long chapters, large images and lower-memory hardware.
+- Unit, integration, build, installer and smoke tests pass before the 1.0.6 installer is offered.

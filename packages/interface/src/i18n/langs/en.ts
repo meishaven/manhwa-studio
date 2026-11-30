@@ -234,8 +234,8 @@ export const enMessages = {
   'settings.theme.styleDescription': 'Choose the design system applied across the interface.',
   'settings.theme.family.classic': 'Classic',
   'settings.theme.family.classicDesc': 'Original Classic design (legacy)',
-  'settings.theme.family.noir': 'Noir',
-  'settings.theme.family.noirDesc': 'Editorial manga noir redesign',
+  'settings.theme.family.noir': 'AiAN',
+  'settings.theme.family.noirDesc': 'AiAN production workspace',
   'settings.language.title': 'Interface language',
   'settings.language.description':
     "Choose the app language. On desktop, initial detection uses your system's preferred languages.",
@@ -273,7 +273,7 @@ export const enMessages = {
   'auth.community.join': 'Join the community',
   'auth.cover.popular': 'POPULAR',
 
-  'auth.themeSwitch.toNoir': 'Try Noir',
+  'auth.themeSwitch.toNoir': 'Try AiAN',
   'auth.themeSwitch.toClassic': 'Back to Classic',
   'auth.noir.cap': 'Cap.',
   'auth.noir.serverOnline': 'Server online',

@@ -10,7 +10,7 @@ pub const UPDATER_EVENT_CHANNEL: &str = "updater:event";
 const PROGRESS_EVENT_MIN_INTERVAL_MS: u128 = 100;
 
 const BETA_UPDATER_FEED_URL: &str =
-    "https://github.com/klaus-2/koma-studio/releases/download/beta/latest.json";
+    "https://github.com/meishaven/manhwa-studio/releases/download/beta/latest.json";
 
 fn now_ms() -> u64 {
     SystemTime::now()
@@ -631,7 +631,7 @@ mod tests {
         let feed = updater_feed_override("beta").expect("beta feed parses");
         assert_eq!(
             feed.as_ref().map(url::Url::as_str),
-            Some("https://github.com/klaus-2/koma-studio/releases/download/beta/latest.json")
+            Some("https://github.com/meishaven/manhwa-studio/releases/download/beta/latest.json")
         );
         assert_eq!(updater_feed_override("stable").expect("stable parses"), None);
         assert_eq!(updater_feed_override("canary").expect("unknown parses"), None);

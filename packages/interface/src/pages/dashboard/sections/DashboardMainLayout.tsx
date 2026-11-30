@@ -3,7 +3,8 @@ import { Suspense, lazy, memo, useCallback } from 'react';
 import { memoLoad } from '../../../utils/lazyModule';
 import { AlertTriangle } from 'lucide-react';
 
-import KomaTopbar from '../../KomaTopbar.tsx';
+import AianProductionTopbar from '../../AianProductionTopbar';
+import AianLibraryHome from './AianLibraryHome';
 import DashboardMobileBackdrop from '../../../components/dashboard/DashboardMobileBackdrop';
 import DashboardRightSidebar from '../../../components/dashboard/DashboardRightSidebar';
 import DashboardLazyFallback from '../../../components/dashboard/DashboardLazyFallback';
@@ -885,7 +886,7 @@ export default memo(function DashboardMainLayout({
   const setEnhanceModelId = useEnhanceStore((s) => s.setEnhanceModelId);
 
   return (
-    <div className="koma-dash">
+    <div className={images.length === 0 ? "koma-dash aian-library-empty" : "koma-dash"}>
       <div className="koma-dash__bg" aria-hidden="true" />
       <div className="koma-dash__halftone" aria-hidden="true" />
 
@@ -900,6 +901,7 @@ export default memo(function DashboardMainLayout({
       />
 
       {/* ═══════════ LEFT SIDEBAR ═══════════ */}
+      {images.length > 0 && (
       <ImageCollectionSidebar
         mobileSidebarOpen={mobileSidebarOpen}
         isCompactViewport={isCompactViewport}
@@ -921,104 +923,63 @@ export default memo(function DashboardMainLayout({
         forwardAioPipelineForImage={forwardAioPipelineForImage}
         removeImage={removeImage}
       />
+      )}
 
       {/* ═══════════ CENTER STAGE ═══════════ */}
       <main className="koma-dash__main">
-        <KomaTopbar
-          mode={mode}
-          onModeChange={handleModeChange}
-          forcedDropdown={forcedTourDropdown}
-          translatorWorkspaceMode={
-            mode === 'translator' ? translatorWorkspaceMode : null
-          }
-          batchThreads={batchThreads}
-          onBatchThreadsChange={setBatchThreads}
-          batchThreadsEnabled={batchThreadsEnabled}
-          onBatchThreadsToggle={setBatchThreadsEnabled}
-          viewMode={viewMode}
-          onViewModeChange={setViewMode}
-          processing={processing}
-          activeId={activeImage?.id ?? null}
-          onRotateImage={rotateImage}
-          canUndoWorkspace={workspaceHistory.canUndo}
-          canRedoWorkspace={workspaceHistory.canRedo}
-          onUndoWorkspace={handleUndoWorkspace}
-          onRedoWorkspace={handleRedoWorkspace}
-          onExportWorkspace={handleExportWorkspace}
-          onImportWorkspace={handleImportWorkspaceFile}
-          onCloseWorkspace={handleCloseWorkspace}
-          hasDownloadActions={hasDownloadActions}
-          hasDownloads={hasDownloads}
-          activeDownloadScope={activeDownloadScope}
-          outFormat={outFormat}
-          onOutFormatChange={setOutFormat}
-          outQuality={outQuality}
-          onOutQualityChange={setOutQuality}
-          downloadBundleFormat={downloadBundleFormat}
-          onDownloadBundleFormatChange={setDownloadBundleFormat}
-          canExportAioMetadata={canExportAioMetadata}
-          downloadIncludeRawText={downloadIncludeRawText}
-          onDownloadIncludeRawTextChange={setDownloadIncludeRawText}
-          downloadIncludeTranslatedText={downloadIncludeTranslatedText}
-          onDownloadIncludeTranslatedTextChange={
-            setDownloadIncludeTranslatedText
-          }
-          downloadIncludeInpaintedImage={downloadIncludeInpaintedImage}
-          onDownloadIncludeInpaintedImageChange={
-            setDownloadIncludeInpaintedImage
-          }
-          hasInpaintedOutputs={hasInpaintedOutputs}
-          onDownload={handleTopbarDownload}
-          canExportPsd={canExportPsd}
-          downloadPsdLoading={downloadPsdLoading}
-          downloadPsdCompression={downloadPsdCompression}
-          onDownloadPsdCompressionChange={setDownloadPsdCompression}
-          downloadPsdDpi={downloadPsdDpi}
-          onDownloadPsdDpiChange={setDownloadPsdDpi}
-          downloadPsdIncludeOcrOverlay={downloadPsdIncludeOcrOverlay}
-          onDownloadPsdIncludeOcrOverlayChange={setDownloadPsdIncludeOcrOverlay}
-          downloadPsdIncludeIndividualCrops={downloadPsdIncludeIndividualCrops}
-          onDownloadPsdIncludeIndividualCropsChange={
-            setDownloadPsdIncludeIndividualCrops
-          }
-          downloadPsdIncludeRawTextLayer={downloadPsdIncludeRawTextLayer}
-          onDownloadPsdIncludeRawTextLayerChange={
-            setDownloadPsdIncludeRawTextLayer
-          }
-          downloadPsdIncludeTranslatedTextLayer={
-            downloadPsdIncludeTranslatedTextLayer
-          }
-          onDownloadPsdIncludeTranslatedTextLayerChange={
-            setDownloadPsdIncludeTranslatedTextLayer
-          }
-          downloadPsdUsePhotoshopTextLayers={downloadPsdUsePhotoshopTextLayers}
-          onDownloadPsdUsePhotoshopTextLayersChange={
-            setDownloadPsdUsePhotoshopTextLayers
-          }
-          downloadPsdIncludeMetadataJson={downloadPsdIncludeMetadataJson}
-          onDownloadPsdIncludeMetadataJsonChange={
-            setDownloadPsdIncludeMetadataJson
-          }
-          hasAioRenderRegionsForPsd={hasAioRenderRegionsForPsd}
-          onDownloadPsd={handleDownloadPsd}
-          toolsPanelVisible={toolsPanelVisible}
-          onToolsPanelToggle={handleToolsToggle}
-          isCompactViewport={isCompactViewport}
-          toolsRevealButtonRef={setToolsRevealNode}
-          sidebarCollapsed={desktopSidebarCollapsed}
-          onSidebarToggle={handleSidebarToggle}
-          sidebarRevealButtonRef={setSidebarRevealNode}
-          userDisplayName={userDisplayName ?? ''}
-          userDisplayEmail={userDisplayEmail}
-          onLogout={logout}
-          onOpenSettings={onOpenSettings}
-          onOpenModelRankings={onOpenModelRankings}
-          onOpenScanlationFeed={onOpenScanlationFeed}
-          onReplayTour={replayTour}
-          onOpenShortcuts={openShortcutCenter}
-          shortcutModalOpen={shortcutCenterOpen}
-        />
+        {images.length > 0 && (
+          <AianProductionTopbar
+            mode={mode}
+            onModeChange={handleModeChange}
+            processing={processing}
+            activeId={activeImage?.id ?? null}
+            onRotateImage={rotateImage}
+            canUndoWorkspace={workspaceHistory.canUndo}
+            canRedoWorkspace={workspaceHistory.canRedo}
+            onUndoWorkspace={handleUndoWorkspace}
+            onRedoWorkspace={handleRedoWorkspace}
+            onExportWorkspace={handleExportWorkspace}
+            onImportWorkspace={handleImportWorkspaceFile}
+            onCloseWorkspace={handleCloseWorkspace}
+            hasDownloadActions={hasDownloadActions}
+            hasDownloads={hasDownloads}
+            onDownload={handleTopbarDownload}
+            canExportPsd={canExportPsd}
+            downloadPsdLoading={downloadPsdLoading}
+            onDownloadPsd={handleDownloadPsd}
+            toolsPanelVisible={toolsPanelVisible}
+            onToolsPanelToggle={handleToolsToggle}
+            isCompactViewport={isCompactViewport}
+            onOpenShortcuts={openShortcutCenter}
+            sidebarCollapsed={desktopSidebarCollapsed}
+            onSidebarToggle={handleSidebarToggle}
+            userDisplayName={userDisplayName ?? ''}
+            userDisplayEmail={userDisplayEmail}
+            onOpenSettings={onOpenSettings}
+            onOpenModelRankings={onOpenModelRankings}
+            onOpenScanlationFeed={onOpenScanlationFeed}
+            onReplayTour={replayTour}
+            onLogout={logout}
+            batchThreads={batchThreads}
+            onBatchThreadsChange={setBatchThreads}
+            batchThreadsEnabled={batchThreadsEnabled}
+            onBatchThreadsToggle={setBatchThreadsEnabled}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+          />
+        )}
 
+        {images.length === 0 ? (
+          <AianLibraryHome
+            getRootProps={getRootProps}
+            getInputProps={getInputProps}
+            isDragActive={isDragActive}
+            onDrop={onDrop}
+            onImportWorkspace={handleImportWorkspaceFile}
+            onOpenSettings={onOpenSettings}
+          />
+        ) : (
+          <>
         {/* Email verify banner */}
         {emailVerificationRequired && (
           <div className="koma-alert koma-alert--amber">
@@ -1115,6 +1076,8 @@ export default memo(function DashboardMainLayout({
           projectWebsiteUrl={projectWebsiteUrl}
           runtimeExecutionNotice={runtimeExecutionNotice} openSettingsOnRuntimeTab={openSettingsOnRuntimeTab}
         />
+          </>
+        )}
       </main>
 
       <ManualToolsDockSection

@@ -108,8 +108,8 @@ describe("tauri api wrapper", () => {
   });
 
   it("keeps production Vite URLs when Tauri runtime config returns local defaults", async () => {
-    vi.stubEnv("VITE_AUTH_API_URL", "https://auth.koma-studio.site");
-    vi.stubEnv("VITE_MINI_BACKEND_ARTIFACTS_URL", "https://api.koma-studio.site/updates/");
+    vi.stubEnv("VITE_AUTH_API_URL", "https://auth.example.invalid");
+    vi.stubEnv("VITE_MINI_BACKEND_ARTIFACTS_URL", "https://updates.example.invalid/");
     mockedIsTauri.mockReturnValue(true);
     mockedInvoke.mockResolvedValueOnce({
       authApiUrl: "http://127.0.0.1:3001",
@@ -120,9 +120,9 @@ describe("tauri api wrapper", () => {
     const result = await hydrateTauriRuntimeConfig();
 
     expect(result).toEqual({
-      authApiUrl: "https://auth.koma-studio.site",
+      authApiUrl: "https://auth.example.invalid",
       localApiUrl: "http://127.0.0.1:8001",
-      runtimeArtifactsUrl: "https://api.koma-studio.site/updates/",
+      runtimeArtifactsUrl: "https://updates.example.invalid/",
       appPackaged: true,
     });
     expect(getCachedTauriRuntimeConfig()).toEqual(result);

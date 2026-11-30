@@ -1,45 +1,20 @@
-# KŌMA Studio API Overview
+# AiAN Studio — Integration Overview
 
-This document lists the main machine-relevant endpoints in the KŌMA Studio ecosystem.
+AiAN Studio is distributed as a desktop application. It does not currently publish a central public application API or hosted model endpoint.
 
-## Public hosts
+## Desktop-side processing
+The desktop application coordinates its local interface with a Python processing service running on the user's machine. Local endpoints are implementation details of the installed application and should not be treated as public internet APIs.
 
-- Main site: https://koma-studio.site/
-- Source repository (MIT): https://github.com/klaus-2/koma-studio
-- Chat / Open WebUI: https://chat.koma-studio.site/
-- Auth host: https://auth.koma-studio.site/
-- Update host: https://api.koma-studio.site/updates/
+## Supabase library
+Users may configure their own Supabase project to browse series and chapter records and import original page images. The project URL and publishable key are supplied by the user. The connector is not a shared AiAN-hosted data service.
 
-## Auth
+## Model providers
+Local models are supported. Optional cloud or OpenAI-compatible endpoints are configured by the user and remain subject to the selected provider's availability, quotas, pricing and terms.
 
-Common Better Auth routes live under:
+## Public project resources
+- Source repository: https://github.com/meishaven/manhwa-studio
+- Releases: https://github.com/meishaven/manhwa-studio/releases
+- Issues: https://github.com/meishaven/manhwa-studio/issues
+- Product roadmap: https://github.com/meishaven/manhwa-studio/blob/main/docs/AIAN_STUDIO_ROADMAP.md
 
-- `https://auth.koma-studio.site/api/auth/sign-up/email`
-- `https://auth.koma-studio.site/api/auth/sign-in/email`
-- `https://auth.koma-studio.site/api/auth/get-session`
-- `https://auth.koma-studio.site/api/auth/sign-out`
-
-## Update and artifact distribution
-
-- Releases (compiled installers + checksums): https://github.com/klaus-2/koma-studio/releases/latest
-- Runtime feed manifests (per platform, schema v2 multi-part):
-  `https://github.com/klaus-2/koma-studio/releases/latest/download/mini-backend-latest-{platform}-{arch}.json`
-  (each with its `.sig` Ed25519 twin; the multi-GB parts live on immutable
-  `runtime-v<version>` releases)
-- The previous `api.koma-studio.site` update feed is no longer updated
-
-## Open source
-
-KŌMA Studio is MIT-licensed and self-hostable. Build from source with:
-
-- `git clone https://github.com/klaus-2/koma-studio.git`
-
-Releases and changelogs: https://github.com/klaus-2/koma-studio/releases
-
-## Agent discovery
-
-- API catalog: `https://koma-studio.site/.well-known/api-catalog`
-- OAuth authorization server metadata: `https://koma-studio.site/.well-known/oauth-authorization-server`
-- OAuth protected resource metadata: `https://koma-studio.site/.well-known/oauth-protected-resource`
-- MCP server card: `https://koma-studio.site/.well-known/mcp/server-card.json`
-- Agent skills index: `https://koma-studio.site/.well-known/agent-skills/index.json`
+An official custom domain, OAuth discovery endpoint, MCP server card and public hosted API have not yet been configured. Do not use prior third-party service hostnames as AiAN endpoints.

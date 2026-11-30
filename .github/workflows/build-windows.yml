@@ -6,6 +6,7 @@ on:
       - main
       - fix/1.0.4-discord-ocr-model-memory
       - work/1.0.5-feature-set
+      - work/1.0.6-aian-independent-redesign
   workflow_dispatch:
 
 permissions:
@@ -477,7 +478,7 @@ jobs:
           retention-days: 14
 
       - name: Publish standalone installer as GitHub Release asset
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/work/1.0.6-aian-independent-redesign'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -496,4 +497,8 @@ jobs:
           if (-not (Test-Path -LiteralPath $latest -PathType Leaf)) { throw "Updater metadata latest.yml is missing." }
           $blockmaps = @(Get-ChildItem "apps/electron/release-desktop/ci" -Filter "*.blockmap" -File | ForEach-Object { $_.FullName })
           $releaseAssets = @($installer.FullName, $latest) + $blockmaps
-          gh release create $tag @releaseAssets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title $title --notes $notes
+          if ($env:GITHUB_REF -eq "refs/heads/main") {
+            gh release create $tag @releaseAssets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title $title --notes $notes
+          } else {
+            gh release create $tag @releaseAssets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "$title (Preview)" --notes $notes --prerelease
+          }

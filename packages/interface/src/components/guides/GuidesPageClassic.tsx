@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Guides Page (Router)
+   AiAN Studio — Guides Page (Router)
    ============================================================ */
 
    import { useInfoNavStore } from '../../stores/info-nav-store';
