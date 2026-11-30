@@ -106,7 +106,8 @@ describe("free AI provider catalog", () => {
     expect(provider?.stages.translation?.defaultApiBase).toBe(
       "https://your-gpu-host.example/v1",
     );
-    expect(provider?.requiresUserApiKey).toBeUndefined();
+    expect(provider?.stages.translation?.requiresUserApiKey).toBe(false);
+    expect(provider?.stages.ocr?.requiresUserApiKey).toBe(false);
     expect(provider?.limitsSummary).toMatch(/does not provide GPU capacity/i);
   });
 
