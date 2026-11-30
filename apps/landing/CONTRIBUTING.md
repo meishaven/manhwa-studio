@@ -1,7 +1,7 @@
 # Contributing
 
 Thanks for helping out. This repository is the **landing page** for
-[KŌMA Studio](https://github.com/klaus-2/koma-studio) — the desktop app lives in its own repository.
+[AiAN Studio](https://github.com/klaus-2/koma-studio) — the desktop app lives in its own repository.
 
 - Landing page bugs, copy, and SEO → open an issue or PR **here**
 - Desktop app bugs and features → [klaus-2/koma-studio](https://github.com/klaus-2/koma-studio/issues)
