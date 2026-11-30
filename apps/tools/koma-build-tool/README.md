@@ -1,39 +1,38 @@
-# KŌMA Build Tool
+# AiAN Release Tool
 
-Internal build and deployment orchestrator for KŌMA Studio releases. **Not a
-public product**. Only project maintainers need to run it.
+An internal Tauri utility for building AiAN Studio desktop releases and optional runtime/site artifacts. This tool is for maintainers and is not part of the end-user desktop application.
 
-This is a Tauri + Svelte 5 application used by maintainers to:
-- Build Windows MSI installers
-- Build and sign update manifests
-- Build mini-backend runtime artifacts (CPU/CUDA profiles)
-- Deploy artifacts and landing page to the update server
+## Capabilities
+- Build the Windows desktop installer from the Tauri workspace.
+- Build mini-backend runtime artifacts for selected CPU/GPU profiles.
+- Optionally publish runtime artifacts to a deployment target supplied by the maintainer.
+- Optionally deploy the AiAN landing site after an explicit host and remote path are configured.
+- Stream task progress and logs in one desktop utility.
+
+No deployment hostname, domain, SSH destination or remote directory is baked into the application. Deployment commands are unavailable until the relevant `AIAN_*` environment variables are configured.
 
 ## Usage
 
 ```bash
-# from the repo root
 bun install
-bun run --filter @koma/build-tool tauri dev      # development
-bun run --filter @koma/build-tool tauri build    # production build
+bun run --filter @aian/release-tool tauri dev
+bun run --filter @aian/release-tool tauri build
 ```
-
-## Stack
-
-- **Frontend**: Svelte 5 + TailwindCSS 4
-- **Backend**: Tauri 2 + Rust
-- **Package manager**: Bun
-
 
 ## Configuration
 
-Set the following environment variables (or copy `.env.example` to `.env`):
+Copy `.env.example` and set only the deployment targets you control.
 
 | Variable | Purpose |
-|----------|---------|
-| `KOMA_VPS_HOST` | Update server hostname |
-| `KOMA_VPS_USER` | SSH user |
-| `KOMA_VPS_PATH` | Remote path for updates |
-| `KOMA_VPS_SSH_KEY` | SSH private key path |
-| `BUILD_VERSION` | Version string for the build |
+| --- | --- |
+| `AIAN_DEPLOY_HOST` | Host for runtime artifact publishing |
+| `AIAN_DEPLOY_USER` | SSH user |
+| `AIAN_DEPLOY_ROOT` | Remote root for update/runtime artifacts |
+| `AIAN_DEPLOY_SSH_KEY` | SSH private-key path |
+| `AIAN_SITE_SOURCE_DIR` | Local landing-site source directory |
+| `AIAN_SITE_HOST` | Host header for site verification |
+| `AIAN_SITE_DEPLOY_PATH` | Remote directory for the site |
+| `BUILD_VERSION` | Build version label |
 | `UPDATE_CHANNEL` | Update channel (stable/beta) |
+
+Remote publishing settings default to empty. They must be explicitly configured before a deploy action can run.
