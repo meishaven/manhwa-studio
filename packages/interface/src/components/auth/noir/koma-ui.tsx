@@ -3,7 +3,7 @@ import { forwardRef, InputHTMLAttributes, ReactNode } from "react";
 export const Hanko = ({ size = 44 }: { size?: number }) => (
   <div
     aria-hidden
-    className="panel-cut-sm grid shrink-0 place-items-center bg-crimson"
+    className="panel-cut-sm grid shrink-0 place-items-center bg-azure"
     style={{ width: size, height: size }}
   >
     <span className="font-display font-black leading-none text-ink" style={{ fontSize: size * 0.34 }}>
@@ -32,7 +32,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(
     <div>
       <div className="mb-2 flex items-baseline justify-between">
         <label htmlFor={id} className="font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-paper/50">
-          <span className="text-crimson">//</span> {label}
+          <span className="text-azure">//</span> {label}
         </label>
         {trailing}
       </div>
