@@ -46,6 +46,27 @@ describe("DEFAULT_LLM_REQUEST_SETTINGS", () => {
     ]);
   });
 
+  it("clamps ordered translation fallback model keys", () => {
+    const settings = clampLlmRequestSettings({
+      translation_fallback_chain: [
+        "  groq/llama-3.3-70b-versatile ",
+        "google_translate",
+        "google_translate",
+        "",
+        "cerebras/llama-3.3-70b",
+        "deepseek-chat",
+        "ignored-fifth-backup",
+      ],
+    });
+    expect(settings.translation_fallback_chain).toEqual([
+      "groq/llama-3.3-70b-versatile",
+      "google_translate",
+      "cerebras/llama-3.3-70b",
+      "deepseek-chat",
+    ]);
+    expect(clampLlmRequestSettings({}).translation_fallback_chain).toEqual([]);
+  });
+
   it("coerces translation_memory_enabled to a strict boolean", () => {
     expect(clampLlmRequestSettings({ translation_memory_enabled: true }).translation_memory_enabled).toBe(true);
     expect(clampLlmRequestSettings({ translation_memory_enabled: "yes" }).translation_memory_enabled).toBe(false);
