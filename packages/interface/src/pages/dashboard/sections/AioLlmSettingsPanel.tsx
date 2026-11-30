@@ -144,7 +144,11 @@ export default memo(function AioLlmSettingsPanel({
           </label>
           <select
             id="aian-translation-fallback-add"
-            className="koma-select"
+            className={
+              noir
+                ? "panel-cut-sm w-full border border-paper/12 bg-ink px-2.5 py-2 font-mono text-[11px] text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-crimson"
+                : "koma-select"
+            }
             value=""
             disabled={llmTranslationFallbackChain.length >= 4}
             onChange={(event) => {
