@@ -211,7 +211,7 @@ describe.each([
       endpointUrl: string;
       includeLogs: boolean;
     };
-    expect(firstPayload.endpointUrl).toBe('https://koma-studio.site/api/bug-reports');
+    expect(firstPayload.endpointUrl).toBe('');
     expect(firstPayload.includeLogs).toBe(true);
 
     await act(async () => {
