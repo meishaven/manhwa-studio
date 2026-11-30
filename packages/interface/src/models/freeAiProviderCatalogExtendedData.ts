@@ -30,7 +30,7 @@ export const FREE_AI_PROVIDER_CATALOG_EXTENDED: FreeAiProviderCatalogEntry[] = [
           notes: "Replace the model ID and API Base with the values from your remote inference server.",
         }],
         false,
-        { modelInputPlaceholder: "your-text-model" },
+        { modelInputPlaceholder: "your-text-model", allowCustomApiBase: true },
       ),
       ocr: createOcrStage(
         "https://your-gpu-host.example/v1",
@@ -42,7 +42,7 @@ export const FREE_AI_PROVIDER_CATALOG_EXTENDED: FreeAiProviderCatalogEntry[] = [
           notes: "Requires an OpenAI-compatible vision/chat endpoint that accepts image input.",
         }],
         false,
-        { modelInputPlaceholder: "your-vision-model" },
+        { modelInputPlaceholder: "your-vision-model", allowCustomApiBase: true },
       ),
     },
   },
