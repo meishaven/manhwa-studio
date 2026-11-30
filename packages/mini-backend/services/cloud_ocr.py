@@ -8,7 +8,7 @@ from urllib.parse import quote
 import httpx
 from PIL import Image
 
-from core.cloud_registry import get_env_value, get_ocr_model_spec
+from core.cloud_registry import get_env_value, get_ocr_model_spec, list_cloud_ocr_models
 from core.config import (
     LLMRequestSettings,
     clamp_llm_request_settings,
@@ -346,7 +346,7 @@ async def _ocr_microsoft_vision(
     return _extract_microsoft_vision_text(response.json())
 
 
-async def recognize_text_regions(
+async def _recognize_text_regions_with_model(
     *,
     image: Image.Image,
     model_key: str,
@@ -465,3 +465,74 @@ async def recognize_text_regions(
 
     _ = language
     return canonical_model_key, results
+
+_RETRYABLE_CLOUD_OCR_STATUSES = frozenset({408, 429, 500, 502, 503, 504})
+
+
+async def recognize_text_regions(
+    *,
+    image: Image.Image,
+    model_key: str,
+    language: str,
+    regions: list[dict[str, Any]],
+    llm_settings: str | dict[str, Any] | None,
+    custom_llm: dict[str, Any] | None,
+) -> tuple[str, list[dict[str, Any]]]:
+    """Run cloud OCR with an explicitly configured, ordered provider fallback chain.
+
+    Configuration/authentication errors do not switch providers. Only network
+    failures and transient provider statuses (timeout, quota, server errors)
+    advance to the next configured cloud OCR model.
+    """
+    settings = clamp_llm_request_settings(llm_settings)
+    primary_key = normalize_stage_model_key("ocr", model_key)
+    candidates = [primary_key]
+    for raw_key in settings.ocr_fallback_chain:
+        backup_key = normalize_stage_model_key("ocr", raw_key)
+        if (
+            backup_key == primary_key
+            or backup_key in candidates
+            or backup_key == "custom_ocr"
+            or backup_key.startswith("custom_ocr:")
+        ):
+            continue
+        spec = get_ocr_model_spec(backup_key)
+        if spec is None:
+            raise RuntimeError(f"Unsupported cloud OCR fallback model: {backup_key}")
+        available = {
+            str(item.get("key") or "")
+            for item in list_cloud_ocr_models()
+            if item.get("available") is True
+        }
+        if backup_key not in available:
+            raise RuntimeError(
+                f"Cloud OCR fallback model {backup_key!r} is not available; "
+                "check its provider credentials before selecting it."
+            )
+        candidates.append(backup_key)
+
+    last_error: Exception | None = None
+    for index, candidate in enumerate(candidates):
+        try:
+            result = await _recognize_text_regions_with_model(
+                image=image,
+                model_key=candidate,
+                language=language,
+                regions=regions,
+                llm_settings=llm_settings,
+                custom_llm=custom_llm if candidate == primary_key else None,
+            )
+            return result
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code not in _RETRYABLE_CLOUD_OCR_STATUSES:
+                raise
+            last_error = exc
+        except httpx.HTTPError as exc:
+            last_error = exc
+
+        if index < len(candidates) - 1:
+            continue
+
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("Cloud OCR fallback chain contains no usable provider.")
