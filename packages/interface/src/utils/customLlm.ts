@@ -21,6 +21,8 @@ export interface LlmRequestSettings {
   translation_memory_enabled: boolean;
   /** Ordered backup translation model keys; tried only after retryable provider failures. */
   translation_fallback_chain: string[];
+  /** Ordered OCR provider backup keys for cloud OCR. */
+  ocr_fallback_chain: string[];
   glossary: GlossaryTerm[];
 }
 
@@ -114,6 +116,7 @@ export const DEFAULT_LLM_REQUEST_SETTINGS: LlmRequestSettings = {
   neighbor_image_context_enabled: false,
   translation_memory_enabled: false,
   translation_fallback_chain: [],
+  ocr_fallback_chain: [],
   glossary: [],
 };
 
@@ -816,6 +819,13 @@ export const clampLlmRequestSettings = (
     translation_memory_enabled: source.translation_memory_enabled === true,
     translation_fallback_chain: Array.isArray(source.translation_fallback_chain)
       ? source.translation_fallback_chain
+          .filter((value): value is string => typeof value === 'string')
+          .map((value) => value.trim())
+          .filter((value, index, values) => value.length > 0 && values.indexOf(value) === index)
+          .slice(0, 4)
+      : [],
+    ocr_fallback_chain: Array.isArray(source.ocr_fallback_chain)
+      ? source.ocr_fallback_chain
           .filter((value): value is string => typeof value === 'string')
           .map((value) => value.trim())
           .filter((value, index, values) => value.length > 0 && values.indexOf(value) === index)
