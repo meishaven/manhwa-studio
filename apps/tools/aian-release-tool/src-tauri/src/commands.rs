@@ -506,8 +506,14 @@ pub async fn deploy_landing(app: AppHandle, state: State<'_, AppState>) -> Resul
         config.site_host
     );
     let _ = run_command(
-        &app, &mut log, "ssh", &[&ssh_target, &verify_cmd],
-        &config.landing_dir, "Verify Site", 0.1, 95.0,
+        &app,
+        &mut log,
+        "ssh",
+        &[&ssh_target, &verify_cmd],
+        &config.landing_dir,
+        "Verify Site",
+        0.1,
+        95.0,
     );
 
     write_log(&mut log, "AiAN site publishing completed.");
@@ -525,7 +531,10 @@ pub async fn get_vps_status(state: State<'_, AppState>) -> Result<VpsStatus, Str
     let config = &state.config;
     require_artifact_target(config)?;
     let ssh_target = format!("{}@{}", config.vps_user, config.vps_host);
-    let df_command = format!("df -h {} | tail -1 | awk '{{print $2,$3,$4,$5}}'", config.vps_path);
+    let df_command = format!(
+        "df -h {} | tail -1 | awk '{{print $2,$3,$4,$5}}'",
+        config.vps_path
+    );
     let output = Command::new("ssh")
         .args([&ssh_target, &df_command])
         .output()
@@ -563,7 +572,4 @@ pub async fn cancel_task(state: State<'_, AppState>) -> Result<(), String> {
     }
     Ok(())
 }
-
-
-
 
