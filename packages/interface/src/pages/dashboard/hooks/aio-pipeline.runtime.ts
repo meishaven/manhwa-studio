@@ -7,6 +7,7 @@ import type {
   AioStageOption,
 } from '@/models/aioStageCatalog';
 import { reportAioEvent } from '@/pages/dashboard/lib/aio-observability';
+import { hasSavedAioStageSelection } from '@/pages/dashboard/stores/aio-pipeline-storage';
 import { useAioPipelineStore } from '@/pages/dashboard/stores/aio-pipeline-store';
 import { useImageCollectionStore } from '@/pages/dashboard/stores/image-collection-store';
 import { useLlmProvidersStore } from '@/pages/dashboard/stores/llm-providers-store';
@@ -188,6 +189,7 @@ export function useAioStageSelectionFallbacks(
   const pendingTranslation = useLlmProvidersStore(
     (state) => state.pendingCustomSelections.translation,
   );
+  const hasRememberedSelection = hasSavedAioStageSelection();
 
   const {
     availableDetectStageOptions,
@@ -224,27 +226,27 @@ export function useAioStageSelectionFallbacks(
         detectText: resolveSelection(
           previous.detectText,
           availableDetectStageOptions,
-          false,
+          hasRememberedSelection,
         ),
         recognizeText: resolveSelection(
           previous.recognizeText,
           availableOcrStageOptions,
-          preserveOcr,
+          preserveOcr || hasRememberedSelection,
         ),
         getTranslations: resolveSelection(
           previous.getTranslations,
           availableTranslationStageOptions,
-          preserveTranslation,
+          preserveTranslation || hasRememberedSelection,
         ),
         segmentText: resolveSelection(
           previous.segmentText,
           availableSegmentStageOptions,
-          false,
+          hasRememberedSelection,
         ),
         cleanImage: resolveSelection(
           previous.cleanImage,
           availableCleanStageOptions,
-          false,
+          hasRememberedSelection,
         ),
       };
 
