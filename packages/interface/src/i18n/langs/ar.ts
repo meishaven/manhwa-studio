@@ -271,7 +271,7 @@ export const arMessages: TranslationCatalog = {
   'login.travel.eyebrow': 'نقطة تحقق أمنية',
   'login.travel.title': 'هذا الحاسوب يحتاج إلى تفويض مؤقت',
   'login.travel.copy':
-    'افتح KŌMA Studio على حاسوبك الرئيسي وانتقل إلى الإعدادات > وصول التنقل لإرسال الرمز وإكمال تسجيل الدخول.',
+    'افتح AiAN Studio على حاسوبك الرئيسي وانتقل إلى الإعدادات > وصول التنقل لإرسال الرمز وإكمال تسجيل الدخول.',
   'login.travel.accountInUse': 'الحساب المستخدم: {email}',
   'login.travel.sameAccount':
     'استخدم نفس الحساب المفتوح بالفعل على حاسوبك الرئيسي.',
@@ -1445,7 +1445,7 @@ export const arMessages: TranslationCatalog = {
   'resources.action.visit': 'زيارة',
   'resources.externalTools.title': 'أدوات خارجية',
   'resources.externalTools.desc':
-    'برامج وتطبيقات موصى بها تُكمّل KŌMA Studio في سير عمل الترجمة.',
+    'برامج وتطبيقات موصى بها تُكمّل AiAN Studio في سير عمل الترجمة.',
   'resources.category.editing': 'تحرير',
   'resources.category.ocr': 'OCR',
   'resources.category.translation': 'ترجمة',
@@ -1811,7 +1811,7 @@ export const arMessages: TranslationCatalog = {
   'dashboard.topbar.scanlationFeed': 'موجز الترجمة',
   'dashboard.topbar.rankings': 'التصنيفات',
   'dashboard.topbar.logout': 'تسجيل الخروج',
-  'dashboard.topbar.brand': 'KŌMA Studio',
+  'dashboard.topbar.brand': 'AiAN Studio',
   'dashboard.topbar.autoManualBadge': 'ت/ي',
   'dashboard.topbar.zoomOut': 'تصغير',
   'dashboard.topbar.zoomIn': 'تكبير',
@@ -2285,7 +2285,7 @@ export const arMessages: TranslationCatalog = {
   'guides.common.advanced': 'متقدم',
   'guides.home.title': 'أدلة وشروحات',
   'guides.home.description':
-    'تعلّم إتقان كل أداة في KŌMA Studio مع أدلة خطوة بخطوة ونصائح الإنتاجية وأمثلة واقعية.',
+    'تعلّم إتقان كل أداة في AiAN Studio مع أدلة خطوة بخطوة ونصائح الإنتاجية وأمثلة واقعية.',
   'guides.home.searchPlaceholder': 'ابحث عن أدلة، اختصارات، نصائح...',
   'guides.home.searchAria': 'البحث في الأدلة',
   'guides.home.continueReading': 'استمر من حيث توقفت',
@@ -3230,7 +3230,7 @@ export const arMessages: TranslationCatalog = {
   'dashboard.cleaner.ai.defaultProvider': 'سحابي / API / ذكاء اصطناعي',
   'bugReport.screenshot.alt': 'لقطة شاشة',
   'pageTransition.loading.ariaLabel': 'جارٍ التحميل',
-  'watermark.text.placeholder': 'KŌMA Studio',
+  'watermark.text.placeholder': 'AiAN Studio',
   'watermark.logo.alt': 'شعار',
   'dashboard.textDetection.regionActions.aria': 'إجراءات المنطقة',
   'dashboard.textDetection.manualModeRequired': 'يتطلب الوضع اليدوي',
@@ -4065,7 +4065,7 @@ export const arMessages: TranslationCatalog = {
   'dashboard.tour.preview.upload.formats':
     'JPG · PNG · WEBP · ZIP · PDF · CBZ · CB7 · PSD',
   'dashboard.tour.preview.stageEmpty': 'حمّل صورًا للبدء',
-  'dashboard.tour.welcome.title': 'مرحبًا بك في لوحة تحكم KŌMA Studio',
+  'dashboard.tour.welcome.title': 'مرحبًا بك في لوحة تحكم AiAN Studio',
   'dashboard.tour.welcome.body':
     'تأخذك هذه الجولة عبر التدفق الرئيسي للتطبيق: تنظيم الصفحات واختيار الأوضاع وتكوين خط أنابيب AIO وتصدير النتائج دون الحاجة إلى تخمين موقع كل ميزة.',
   'dashboard.tour.sidebar.title': 'الشريط الجانبي: الحصة والملفات وسياق الدفعة',
@@ -4677,7 +4677,7 @@ export const arMessages: TranslationCatalog = {
   'common.editorialDescription': "الوصف التحريري",
   'common.removeValue': "إزالة {value}",
   'settings.integrations.discordWebhook': "Discord Webhook",
-  'discord.presence.appName': "KŌMA Studio",
+  'discord.presence.appName': "AiAN Studio",
   'discord.presence.button.website': "الموقع",
   'discord.presence.button.download': "تنزيل",
   'discord.presence.idle.details': "يستكشف أدوات الترجمة والتنضيد",
