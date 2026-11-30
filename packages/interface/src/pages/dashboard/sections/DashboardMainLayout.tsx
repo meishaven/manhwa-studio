@@ -3,7 +3,7 @@ import { Suspense, lazy, memo, useCallback } from 'react';
 import { memoLoad } from '../../../utils/lazyModule';
 import { AlertTriangle } from 'lucide-react';
 
-import AianProductionTopbar from '../../AianProductionTopbar.tsx';
+import AianProductionTopbar from '../../AianProductionTopbar';
 import AianLibraryHome from './AianLibraryHome';
 import DashboardMobileBackdrop from '../../../components/dashboard/DashboardMobileBackdrop';
 import DashboardRightSidebar from '../../../components/dashboard/DashboardRightSidebar';
@@ -427,6 +427,7 @@ export interface DashboardMainLayoutProps {
   handleTypographerToggleMultiBubble: TypographerControlsApi['handleTypographerToggleMultiBubble'];
   handleTypographerImportQueueText: TypographerControlsApi['handleTypographerImportQueueText'];
   handleUpdateTypographyPreset: AioRegionEditingApi['handleUpdateTypographyPreset'];
+
   /* ── Utility / enhance panels ── */
   stitchBatchPlans: StitchWorkspaceApi['stitchBatchPlans'];
   stitchAutoBatchIndexes: StitchWorkspaceApi['stitchAutoBatchIndexes'];
@@ -437,6 +438,7 @@ export interface DashboardMainLayoutProps {
   importSelectedEnhanceModel: EnhanceActionsApi['importSelectedEnhanceModel'];
   installSelectedEnhanceModel: ReturnType<typeof useEnhanceInstallAction>;
   processEnhance: EnhanceActionsApi['processEnhance'];
+
   /* ── Model managers modal ── */
   activeModelManagerStage: ModelManagerPanelApi['activeModelManagerStage'];
   ocrStageOptionsForSelect: AioStageOption[];
@@ -459,6 +461,7 @@ export interface DashboardMainLayoutProps {
   enhanceModelManagerOpen: ModelManagerPanelApi['enhanceModelManagerOpen'];
   refreshModelState: ModelManagerApi['refreshModelState'];
 }
+
 export default memo(function DashboardMainLayout({
   resolvedActiveId,
   translationNotesEnabled,
@@ -636,6 +639,7 @@ export default memo(function DashboardMainLayout({
   modelModalLanguageFilter,
   selectedTranslationModelState,
   selectedCustomTranslationProfile,
+
   selectedLegacyTranslationOption,
   aioStageLabels,
   STAGE_TABS,
@@ -712,6 +716,7 @@ export default memo(function DashboardMainLayout({
 }: DashboardMainLayoutProps) {
   const { t } = useI18n();
   const apiConfig = getApiConfig();
+
   // ── Store-backed values (granular selectors) ──
   const mode = useUiShellStore((s) => s.mode);
   const subMode = useUiShellStore((s) => s.subMode);
@@ -728,6 +733,7 @@ export default memo(function DashboardMainLayout({
   const images = useImageCollectionStore((s) => s.images);
   const setActiveId = useImageCollectionStore((s) => s.setActiveId);
   const rotateImage = useImageCollectionStore((s) => s.rotateImage);
+
   const handleUndoWorkspace = useCallback(() => {
     void handleWorkspaceUndo();
   }, [handleWorkspaceUndo]);
@@ -776,6 +782,7 @@ export default memo(function DashboardMainLayout({
   const handleSidebarToggle = useCallback(() => {
     toggleDesktopSidebar(false);
   }, [toggleDesktopSidebar]);
+
   const batchThreads = useAioPipelineStore((s) => s.batchThreads);
   const setBatchThreads = useAioPipelineStore((s) => s.setBatchThreads);
   const batchThreadsEnabled = useAioPipelineStore((s) => s.batchThreadsEnabled);
@@ -877,10 +884,12 @@ export default memo(function DashboardMainLayout({
   const user = useAuthAccountStore((s) => s.user);
   const enhanceModelId = useEnhanceStore((s) => s.enhanceModelId);
   const setEnhanceModelId = useEnhanceStore((s) => s.setEnhanceModelId);
+
   return (
     <div className={images.length === 0 ? "koma-dash aian-library-empty" : "koma-dash"}>
       <div className="koma-dash__bg" aria-hidden="true" />
       <div className="koma-dash__halftone" aria-hidden="true" />
+
       {/* Mobile overlay backdrop */}
       <DashboardMobileBackdrop
         visible={mobileNavOpen || mobileSidebarOpen || mobileToolsOpen}
@@ -890,7 +899,9 @@ export default memo(function DashboardMainLayout({
           setMobileToolsOpen(false);
         }}
       />
+
       {/* ═══════════ LEFT SIDEBAR ═══════════ */}
+      {images.length > 0 && (
       <ImageCollectionSidebar
         mobileSidebarOpen={mobileSidebarOpen}
         isCompactViewport={isCompactViewport}
@@ -912,49 +923,61 @@ export default memo(function DashboardMainLayout({
         forwardAioPipelineForImage={forwardAioPipelineForImage}
         removeImage={removeImage}
       />
+      )}
+
       {/* ═══════════ CENTER STAGE ═══════════ */}
       <main className="koma-dash__main">
-        <AianProductionTopbar
-          mode={mode}
-          onModeChange={handleModeChange}
-          processing={processing}
-          activeId={activeImage?.id ?? null}
-          onRotateImage={rotateImage}
-          canUndoWorkspace={workspaceHistory.canUndo}
-          canRedoWorkspace={workspaceHistory.canRedo}
-          onUndoWorkspace={handleUndoWorkspace}
-          onRedoWorkspace={handleRedoWorkspace}
-          onExportWorkspace={handleExportWorkspace}
-          onImportWorkspace={handleImportWorkspaceFile}
-          onCloseWorkspace={handleCloseWorkspace}
-          hasDownloadActions={hasDownloadActions}
-          hasDownloads={hasDownloads}
-          onDownload={handleTopbarDownload}
-          canExportPsd={canExportPsd}
-          downloadPsdLoading={downloadPsdLoading}
-          onDownloadPsd={handleDownloadPsd}
-          toolsPanelVisible={toolsPanelVisible}
-          onToolsPanelToggle={handleToolsToggle}
-          isCompactViewport={isCompactViewport}
-          onOpenShortcuts={openShortcutCenter}
-          sidebarCollapsed={desktopSidebarCollapsed}
-          onSidebarToggle={handleSidebarToggle}
-          userDisplayName={userDisplayName ?? ''}
-          userDisplayEmail={userDisplayEmail}
-          onOpenSettings={onOpenSettings}
-          onOpenModelRankings={onOpenModelRankings}
-          onOpenScanlationFeed={onOpenScanlationFeed}
-          onReplayTour={replayTour}
-          onLogout={logout}
-          batchThreads={batchThreads}
-          onBatchThreadsChange={setBatchThreads}
-          batchThreadsEnabled={batchThreadsEnabled}
-          onBatchThreadsToggle={setBatchThreadsEnabled}
-          viewMode={viewMode}
-          onViewModeChange={setViewMode}
-        />>
+        {images.length > 0 && (
+          <AianProductionTopbar
+            mode={mode}
+            onModeChange={handleModeChange}
+            processing={processing}
+            activeId={activeImage?.id ?? null}
+            onRotateImage={rotateImage}
+            canUndoWorkspace={workspaceHistory.canUndo}
+            canRedoWorkspace={workspaceHistory.canRedo}
+            onUndoWorkspace={handleUndoWorkspace}
+            onRedoWorkspace={handleRedoWorkspace}
+            onExportWorkspace={handleExportWorkspace}
+            onImportWorkspace={handleImportWorkspaceFile}
+            onCloseWorkspace={handleCloseWorkspace}
+            hasDownloadActions={hasDownloadActions}
+            hasDownloads={hasDownloads}
+            onDownload={handleTopbarDownload}
+            canExportPsd={canExportPsd}
+            downloadPsdLoading={downloadPsdLoading}
+            onDownloadPsd={handleDownloadPsd}
+            toolsPanelVisible={toolsPanelVisible}
+            onToolsPanelToggle={handleToolsToggle}
+            isCompactViewport={isCompactViewport}
+            onOpenShortcuts={openShortcutCenter}
+            sidebarCollapsed={desktopSidebarCollapsed}
+            onSidebarToggle={handleSidebarToggle}
+            userDisplayName={userDisplayName ?? ''}
+            userDisplayEmail={userDisplayEmail}
+            onOpenSettings={onOpenSettings}
+            onOpenModelRankings={onOpenModelRankings}
+            onOpenScanlationFeed={onOpenScanlationFeed}
+            onReplayTour={replayTour}
+            onLogout={logout}
+            batchThreads={batchThreads}
+            onBatchThreadsChange={setBatchThreads}
+            batchThreadsEnabled={batchThreadsEnabled}
+            onBatchThreadsToggle={setBatchThreadsEnabled}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+          />
+        )}
+
         {images.length === 0 ? (
-          <AianLibraryHome getRootProps={getRootProps} getInputProps={getInputProps} isDragActive={isDragActive} onDrop={onDrop} onImportWorkspace={handleImportWorkspaceFile} onOpenSettings={onOpenSettings} />
+          <AianLibraryHome
+            getRootProps={getRootProps}
+            getInputProps={getInputProps}
+            isDragActive={isDragActive}
+            onDrop={onDrop}
+            onImportWorkspace={handleImportWorkspaceFile}
+            onOpenSettings={onOpenSettings}
+          />
         ) : (
           <>
         {/* Email verify banner */}
@@ -1092,7 +1115,6 @@ export default memo(function DashboardMainLayout({
       />
 
       {/* ═══════════ RIGHT TOOLS ═══════════ */}
-      {images.length > 0 && (
       <DashboardRightSidebar
         mobileToolsOpen={mobileToolsOpen}
         isCompactViewport={isCompactViewport}
@@ -1298,62 +1320,6 @@ export default memo(function DashboardMainLayout({
           setStatusMessage={setStatusMessage}
         />
       </DashboardRightSidebar>
-
-      <DashboardOverlays
-        shortcutCenterOpen={shortcutCenterOpen}
-        keyboardShortcutConfig={keyboardShortcutConfig}
-        handleKeyboardShortcutConfigChange={handleKeyboardShortcutConfigChange}
-        closeShortcutCenter={closeShortcutCenter}
-        bugReportModalOpen={bugReportModalOpen}
-        setBugReportModalOpen={setBugReportModalOpen}
-        mode={mode}
-        statusMessage={statusMessage}
-        userEmail={authUser?.email ?? user.email}
-      />
-      <DashboardModelManagers
-        activeModelManagerStage={activeModelManagerStage}
-        aioSrcLang={aioSrcLang}
-        aioStageSelection={aioStageSelection}
-        aioStageOptions={aioStageOptions}
-        aioOcrStageOptions={ocrStageOptionsForSelect}
-        translationFreeProviderManagerSection={
-          translationFreeProviderManagerSection
-        }
-        ocrFreeProviderManagerSection={ocrFreeProviderManagerSection}
-        translationCustomProfilesManagerSection={
-          translationCustomProfilesManagerSection
-        }
-        ocrCustomProfilesManagerSection={ocrCustomProfilesManagerSection}
-        closeModelManagerForStage={closeModelManagerForStage}
-        setModelModalLanguageFilter={setModelModalLanguageFilter}
-        installTranslationModel={installTranslationModel}
-        updateTranslationModel={updateTranslationModel}
-        uninstallTranslationModel={uninstallTranslationModel}
-        retryTranslationModel={retryTranslationModel}
-        cancelTranslationModel={cancelTranslationModel}
-        installAllTranslationModels={installAllTranslationModels}
-        cancelAllTranslationModels={cancelAllTranslationModels}
-        checkModelUpdatesNow={checkModelUpdatesNow}
-        setAioStageSelection={setAioStageSelection}
-        selectAioRecognizeTextModel={selectAioRecognizeTextModel}
-        setStatusMessage={setStatusMessage}
-        enhanceModelManagerOpen={enhanceModelManagerOpen}
-        setEnhanceModelManagerOpen={setEnhanceModelManagerOpen}
-        enhanceModelId={enhanceModelId}
-        setEnhanceModelId={setEnhanceModelId}
-        importOnnxModelFromStorage={importOnnxModelFromStorage}
-        refreshModelState={refreshModelState}
-      />
-      <CleanerAiRecognizeTextModelManagerModal
-        freeProviderSection={cleanerAiFreeProviderManagerSection}
-        customProfilesSection={cleanerAiCustomProfilesManagerSection}
-        defaultLanguageFilter={modelModalLanguageFilter || aioSrcLang}
-        selectCleanerAiModel={selectCleanerAiModel}
-      />
-    </div>
-  );
-});
-      )}debar>
 
       <DashboardOverlays
         shortcutCenterOpen={shortcutCenterOpen}

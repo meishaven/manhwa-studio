@@ -156,3 +156,5 @@ export const PRIVACY: LegalDocument = {
     },
   ],
 };
+
+export const LEGAL_PATHS = ["/terms-of-service", "/privacy-policy"] as const;
