@@ -1,51 +1,23 @@
-# Contributing
+# Contributing to AiAN Studio
 
-Thanks for helping out. This repository is the **landing page** for
-[AiAN Studio](https://github.com/klaus-2/koma-studio) — the desktop app lives in its own repository.
+AiAN Studio is developed in the public repository: https://github.com/meishaven/manhwa-studio.
 
-- Landing page bugs, copy, and SEO → open an issue or PR **here**
-- Desktop app bugs and features → [klaus-2/koma-studio](https://github.com/klaus-2/koma-studio/issues)
-- Questions and roadmap talk → [Discord](https://discord.gg/tzaV2efD4e)
+## Where to contribute
 
-## Getting set up
+- Desktop app and processing issues: https://github.com/meishaven/manhwa-studio/issues
+- Source code and pull requests: https://github.com/meishaven/manhwa-studio/pulls
+- Product direction: https://github.com/meishaven/manhwa-studio/blob/main/docs/AIAN_STUDIO_ROADMAP.md
+
+There is no official Discord or separate community website configured at this time. Please use the repository issue tracker for reproducible bugs and feature proposals.
+
+## Local development
+
+The website is a Next.js static export in `apps/landing`. From the repository root:
 
 ```bash
 bun install
-bun run dev        # http://localhost:3000
-bun run build      # static export to out/
-bun run lint
+bun run --filter @koma/landing dev
+bun run --filter @koma/landing build
 ```
 
-`npm install` / `npm run dev` work as well.
-
-## Where things live
-
-| Path | What it holds |
-| --- | --- |
-| `src/app/page.tsx` | The landing page and its section order |
-| `src/components/` | Sections and shared UI |
-| `src/content/seo-pages.ts` | Copy for guide pages (features, workflow, faq, download, …) |
-| `src/content/compare-pages.ts` | Copy for `/compare` and the "vs" pages |
-| `src/content/site-faqs.ts` | Shared FAQ items |
-| `src/lib/project.ts` | Repository, license, and community links |
-
-To add a page, append an entry to `seo-pages.ts` or `compare-pages.ts`. Routes, metadata, JSON-LD,
-and the sitemap are generated from those arrays — no routing changes needed.
-
-## Pull requests
-
-1. Fork the repository and create a branch (`git switch -c fix/hero-copy`).
-2. Keep one concern per pull request.
-3. Run `bun run lint` and `bun run build` before pushing.
-4. Describe the change and add a screenshot for anything visual.
-
-## Content rules
-
-Claims on this site must be **verifiable**. Do not add user counts, ratings, testimonials, or
-performance numbers that cannot be pointed back to something real. Project facts (license,
-platforms, self-hosting, telemetry) live in `src/lib/project.ts` so they stay consistent.
-
-## License
-
-By contributing you agree that your work is released under the [MIT license](./LICENSE).
-
+Follow the root [README](../../README.md), [brand guide](../../docs/AIAN_STUDIO_BRAND.md), and [third-party notices](../../docs/THIRD-PARTY-NOTICES.md). Keep required license and attribution notices intact.

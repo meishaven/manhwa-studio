@@ -9,21 +9,21 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PLAYWRIGHT_PATH =
-  "C:/Github/koma-studio/node_modules/.bun/playwright@1.62.1/node_modules/playwright";
+  "C:/Github/manhwa-studio/node_modules/.bun/playwright@1.62.1/node_modules/playwright";
 
 const require = createRequire(import.meta.url);
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const OUT_ROOT = path.resolve(scriptDir, "..", "out");
-const EVIDENCE_DIR = "C:/Github/koma-studio/.sisyphus/evidence/legal";
+const EVIDENCE_DIR = "C:/Github/manhwa-studio/.sisyphus/evidence/legal";
 const HOST = "127.0.0.1";
 const PORT = 4390;
 const ORIGIN = `http://${HOST}:${PORT}`;
 
 // Asserted against the published pages; keep byte-identical to src/content/legal.ts.
-const EFFECTIVE_LINE = "Effective 2026-10-27";
+const EFFECTIVE_LINE = "Effective 2026-11-30";
 const SCOPE_NOTE =
-  "This page governs the website and the distributed artifacts. The legal text you accept inside the app is versioned in the app itself — this page does not replace it.";
+  "These pages describe the AiAN Studio project and its public materials. They do not replace the licenses that apply to the software, models, fonts or other third-party components.";
 const FOOTER_LEGAL_PATHS = ["/terms-of-service/", "/privacy-policy/"];
 
 const DOCS = [
@@ -31,15 +31,15 @@ const DOCS = [
     slug: "terms-of-service",
     path: "/terms-of-service/",
     otherPath: "/privacy-policy/",
-    sectionCount: 10,
-    lead: "These terms govern your use of the KOMA Studio website and of the application and artifacts we distribute from it.",
+    sectionCount: 6,
+    lead: "These terms govern your use of the AiAN Studio website and of the application and artifacts we distribute from it.",
   },
   {
     slug: "privacy-policy",
     path: "/privacy-policy/",
     otherPath: "/terms-of-service/",
-    sectionCount: 12,
-    lead: "This policy says what data the KOMA Studio website, the software on your machine, and the optional services we host actually handle.",
+    sectionCount: 7,
+    lead: "This policy says what data the AiAN Studio website, the software on your machine, and the optional services we host actually handle.",
   },
 ];
 
@@ -204,7 +204,7 @@ async function verifyLoad(browser, doc, viewport) {
     check(facts.h1Count === 1, `[${label}] exactly one <h1>`, `h1 count = ${facts.h1Count}`);
     check(facts.bodyText.includes(doc.lead), `[${label}] locked lead string in document.body.textContent`, `lead searched = ${doc.lead}`);
     check(facts.bodyText.includes(EFFECTIVE_LINE), `[${label}] '${EFFECTIVE_LINE}' rendered in document.body.textContent (body, not only <head>)`);
-    check(facts.bodyText.includes(SCOPE_NOTE), `[${label}] scope-note literal present (starts 'This page governs the website and the distributed artifacts.')`);
+    check(facts.bodyText.includes(SCOPE_NOTE), `[${label}] scope-note literal present (starts 'These pages describe the AiAN Studio project')`);
     check(facts.h2Count === doc.sectionCount, `[${label}] <h2> count equals section count (${doc.sectionCount})`, `h2 count = ${facts.h2Count}`);
     check(facts.h3Count === 0, `[${label}] zero <h3> elements (no skipped heading level)`, `h3 count = ${facts.h3Count}`);
     check(facts.hasTocNav, `[${label}] <nav aria-label="Document contents"> exists`);

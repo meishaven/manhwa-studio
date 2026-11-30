@@ -1,6 +1,6 @@
 {
   "identifier": "default",
-  "description": "Default capability for KOMA Build Tool",
+  "description": "Default capability for AiAN Release Tool",
   "windows": ["main"],
   "permissions": [
     "core:default",
