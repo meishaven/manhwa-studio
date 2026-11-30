@@ -215,6 +215,45 @@ class RunCachedTranslationSeamTests(unittest.TestCase):
         self.assertEqual(result.engine_key, "b")
         self.assertEqual(result.model_used, "b")
 
+    def test_request_scoped_custom_translation_falls_back_to_registered_backup(self) -> None:
+        primary = _FakeEngine(
+            "custom:profile-1",
+            TranslatorUnavailableError("custom:profile-1", "provider down"),
+        )
+        backup = _FakeEngine("google_translate")
+        resolver = _Resolver({"google_translate": backup})
+        settings = clamp_llm_request_settings(
+            {"translation_fallback_chain": ["google_translate"]}
+        )
+
+        with (
+            patch(
+                "pipelines.translation_stage.build_request_scoped_custom_translation_engine",
+                return_value=primary,
+            ),
+            patch(
+                "pipelines.translation_stage.request_scoped_custom_identity",
+                return_value=("openai_compatible", "https://example.test/v1", "custom-model"),
+            ),
+            patch.object(fallback, "list_translation_models", return_value=[_option("google_translate")]),
+        ):
+            result = self._run(
+                resolver,
+                model_key="custom:profile-1",
+                custom_llm={
+                    "api_base": "https://example.test/v1",
+                    "model": "custom-model",
+                    "api_key": "test-key",
+                },
+                settings=settings,
+            )
+
+        self.assertEqual(primary.calls, 1)
+        self.assertEqual(backup.calls, 1)
+        self.assertEqual(result.engine_key, "google_translate")
+        self.assertEqual(result.model_used, "google_translate")
+        self.assertEqual(result.records[0]["translator_model_key"], "google_translate")
+
     def test_second_call_is_served_from_cache_without_resolver(self) -> None:
         engine = _FakeEngine("fake")
         resolver = _Resolver({"fake": engine})
