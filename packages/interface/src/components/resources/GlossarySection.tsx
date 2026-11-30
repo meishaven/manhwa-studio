@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Glossary Section (Resources Tab)
+   AiAN Studio — Glossary Section (Resources Tab)
    Expandable terms with alphabet navigation
    ============================================================ */
 
