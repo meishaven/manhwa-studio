@@ -2,11 +2,8 @@
 
 import { useState } from "react";
 import {
-  ArrowDownRight,
   ArrowRight,
-  BookOpen,
   Check,
-  ChevronDown,
   Cloud,
   Cpu,
   Eraser,
@@ -18,7 +15,6 @@ import {
   ScanText,
   Settings2,
   ShieldCheck,
-  Sparkles,
   Type,
   X,
 } from "lucide-react";
@@ -164,11 +160,17 @@ export default function AianHome() {
           <div><p className="text-xs font-semibold uppercase tracking-[.18em] text-copper">Product principles</p><h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">A tool should work with your setup.</h2><p className="mt-5 leading-7 text-muted">AiAN is designed for local workflows first. Use the models that fit your machine, connect cloud services only when you choose, and keep source pages and decisions reviewable.</p></div>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              [Monitor,"Built for desktop","A focused workspace for long chapters and precise page work."],
-              [Cpu,"Local where possible","Choose OCR and translation models according to your available hardware."],
-              [Cloud,"Optional cloud services","Connect your own provider or endpoint when it makes sense."],
-              [Files,"Your chapter, your call","Review text and regions before applying cleanup or rendering changes."],
-            ].map(([Icon,title,description])=>{const I=Icon as typeof Monitor;return <article key={title as string} className="rounded-xl border border-line p-5"><I size={18} className="text-jade"/><h3 className="mt-3 font-semibold">{title as string}</h3><p className="mt-2 text-sm leading-6 text-muted">{description as string}</p></article>})}
+              { icon: Monitor, title: "Built for desktop", description: "A focused workspace for long chapters and precise page work." },
+              { icon: Cpu, title: "Local where possible", description: "Choose OCR and translation models according to your available hardware." },
+              { icon: Cloud, title: "Optional cloud services", description: "Connect your own provider or endpoint when it makes sense." },
+              { icon: Files, title: "Your chapter, your call", description: "Review text and regions before applying cleanup or rendering changes." },
+            ].map(({ icon: Icon, title, description }) => (
+              <article key={title} className="rounded-xl border border-line p-5">
+                <Icon size={18} className="text-jade" />
+                <h3 className="mt-3 font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

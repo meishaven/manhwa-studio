@@ -1,8 +1,36 @@
-/* ============================================================
-   KŌMA STUDIO — Design tokens (shared @koma/ui)
-   Extracted 1:1 from the apps' App.css (identical v1/v2 block).
-   @custom-variant dark and utility CSS live in each app's App.css.
-   ============================================================ */
+/* AiAN Studio — shared semantic design tokens.
+   Existing --auth-* aliases remain for staged component migration. */
+
+:root {
+  --aian-bg: #111518;
+  --aian-surface: #171e21;
+  --aian-surface-raised: #20292c;
+  --aian-line: #303a3d;
+  --aian-text: #f1f0e9;
+  --aian-muted: #a4b0ae;
+  --aian-jade: #66c6a7;
+  --aian-copper: #d99a67;
+  --aian-rose: #d77b82;
+  --auth-bg: var(--aian-bg);
+  --auth-purple: var(--aian-jade);
+  --auth-purple-dim: rgba(102, 198, 167, 0.14);
+  --auth-cyan: var(--aian-copper);
+  --auth-cyan-dim: rgba(217, 154, 103, 0.12);
+  --auth-rose: var(--aian-rose);
+  --auth-rose-dim: rgba(215, 123, 130, 0.12);
+  --auth-amber: var(--aian-copper);
+  --auth-emerald: var(--aian-jade);
+  --auth-text: var(--aian-text);
+  --auth-text-muted: var(--aian-muted);
+  --auth-card-bg: rgba(23, 30, 33, 0.96);
+  --auth-card-border: rgba(164, 176, 174, 0.18);
+  --auth-input-bg: rgba(17, 21, 24, 0.9);
+  --auth-input-border: rgba(164, 176, 174, 0.2);
+  --auth-radius: 12px;
+  --auth-radius-lg: 16px;
+  --auth-font-body: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --auth-font-heading: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --auth-font-display: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
 
 :root {
   --auth-bg: #060810;

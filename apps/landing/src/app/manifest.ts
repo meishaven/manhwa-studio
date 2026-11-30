@@ -4,14 +4,14 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "KOMA Studio",
-    short_name: "KOMA",
+    name: "AiAN Studio",
+    short_name: "AiAN",
     description:
-      "Free and open-source (MIT) scanlation software for manga translation, cleaning, redraw, and typesetting.",
+      "A local-first workspace for Korean OCR, manhwa translation, artwork cleanup and typesetting.",
     start_url: "/",
     display: "standalone",
-    background_color: "#07070c",
-    theme_color: "#ff2e63",
+    background_color: "#111518",
+    theme_color: "#66c6a7",
     icons: [
       {
         src: "/android-chrome-192x192.png",
