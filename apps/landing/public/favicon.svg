@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#060810"/>
-  <rect x="1" y="1" width="30" height="30" rx="7" stroke="#a855f7" stroke-width="1" stroke-opacity="0.3"/>
-  <text x="16" y="22" text-anchor="middle" fill="#a855f7" font-family="system-ui" font-size="16" font-weight="800" letter-spacing="-1">K</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#111518"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#303A3D" stroke-width="1.5"/>
+  <path d="M14 49 29 14c.7-1.6 1.7-2.4 3-2.4s2.3.8 3 2.4L50 49h-8L32 27 22 49h-8Z" fill="#66C6A7"/>
+  <path d="M23 39h18" stroke="#F1F0E9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M39 13h8v8" stroke="#D99A67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
