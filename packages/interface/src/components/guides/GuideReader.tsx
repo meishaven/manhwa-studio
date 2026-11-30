@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Guide Reader
+   AiAN Studio — Guide Reader
    Sidebar navigation + content + progress bar + step nav
    ============================================================ */
 
