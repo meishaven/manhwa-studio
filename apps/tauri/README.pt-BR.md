@@ -1,15 +1,14 @@
-# KŌMA Studio
+# AiAN Studio
 
 > **Um toolkit desktop livre e de código aberto para scanlation**: detecção, OCR, tradução, limpeza, diagramação e exportação, rodando localmente na sua máquina.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord)](https://discord.gg/tzaV2efD4e)
-[![Website](https://img.shields.io/badge/website-koma--studio.site-111827)](https://koma-studio.site/)
 
 [English](./README.md) · **Português (BR)** · [Español](./README.es.md) · [日本語](./README.ja.md)
 
 > ### ⚠️ Esta branch é a v2 — em desenvolvimento
-> A KŌMA Studio v2 é uma reescrita completa em **Tauri 2 + React 18**, substituindo a v1 em Electron.
+> A AiAN Studio v2 é uma reescrita completa em **Tauri 2 + React 18**, substituindo a v1 em Electron.
 > **Não está pronta para produção**: espere mudanças incompatíveis, recursos incompletos e arestas.
 > Versão: `1.1.0`.
 
@@ -17,7 +16,7 @@
 
 ## O que é
 
-KŌMA Studio é um aplicativo desktop para traduzir quadrinhos, mangá, manhwa e manhua. Ele reúne todo
+AiAN Studio é um aplicativo desktop para traduzir quadrinhos, mangá, manhwa e manhua. Ele reúne todo
 o pipeline de scanlation em um só lugar: você joga as páginas dentro e ele detecta o texto, lê,
 traduz, apaga o letreiramento original e ajuda a diagramar o resultado.
 
@@ -85,8 +84,8 @@ atalhos de teclado, Discord Rich Presence e atualizador incremental.
 ## Começando
 
 ```bash
-git clone https://github.com/klaus-2/koma-studio.git
-cd koma-studio
+git clone https://github.com/meishaven/manhwa-studio.git
+cd manhwa-studio
 cd apps/tauri
 
 # 1. Dependências do frontend
@@ -216,7 +215,7 @@ comentada. Nada é obrigatório para rodar localmente. Destaques:
 ### Opcional: o auth server
 
 Contas, login e o feed da comunidade são servidos pelo **auth server que vem no `apps/auth-server/`**.
-A KŌMA Studio funciona inteiramente em modo local sem ele — você
+A AiAN Studio funciona inteiramente em modo local sem ele — você
 só precisa dele para recursos autenticados. Defina `VITE_AUTH_DISABLED=false` para exigir o auth server;
 o `dev:desktop` lê a mesma flag e sobe o servidor para você. Ele emite JWTs com audience `"koma-studio-backend"`; veja
 [`apps/auth-server/.env.example`](../../apps/auth-server/.env.example) para a lista completa de envs e
@@ -224,7 +223,7 @@ o `dev:desktop` lê a mesma flag e sobe o servidor para você. Ele emite JWTs co
 
 ## Privacidade e telemetria
 
-A KŌMA Studio **não tem analytics nem telemetria**. Não há rastreamento de eventos, relatório de uso
+A AiAN Studio **não tem analytics nem telemetria**. Não há rastreamento de eventos, relatório de uso
 nem beaconing em segundo plano. O conjunto completo de requisições que o app pode fazer:
 
 | Chamada | Quando | Como desligar |
@@ -269,8 +268,7 @@ segurança: veja [SECURITY.md](../../SECURITY.md). Por favor não abra uma issue
 ## Comunidade
 
 - Discord: <https://discord.gg/tzaV2efD4e>
-- Site: <https://koma-studio.site/>
-- E-mail: <klaus@koma-studio.site>
+- E-mail: the project issue tracker (https://github.com/meishaven/manhwa-studio/issues)
 
 ## Licença
 

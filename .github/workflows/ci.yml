@@ -26,7 +26,6 @@ jobs:
       electron: ${{ steps.filter.outputs.electron }}
       tauri: ${{ steps.filter.outputs.tauri }}
       auth: ${{ steps.filter.outputs.auth }}
-      landing: ${{ steps.filter.outputs.landing }}
       python: ${{ steps.filter.outputs.python }}
       interface: ${{ steps.filter.outputs.interface }}
     steps:
@@ -52,8 +51,6 @@ jobs:
               - 'apps/tauri/package.json'
             auth:
               - 'apps/auth-server/**'
-            landing:
-              - 'apps/landing/**'
             python:
               - 'packages/mini-backend/**'
 
@@ -142,22 +139,6 @@ jobs:
         run: bun run --filter @koma/auth-server typecheck
       - name: Tests
         run: bun run --filter @koma/auth-server test
-
-  landing:
-    name: Landing (build)
-    needs: changes
-    if: ${{ needs.changes.outputs.landing == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: ${{ env.BUN_VERSION }}
-      - name: Install dependencies (workspace root)
-        run: bun install --frozen-lockfile
-      - name: Build
-        run: bun run --filter @koma/landing build
 
   mini-backend:
     name: Mini-backends (Python)

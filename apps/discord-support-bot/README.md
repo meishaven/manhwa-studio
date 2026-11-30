@@ -1,6 +1,6 @@
-# KŌMA Studio Discord Support Bot
+# AiAN Studio Discord Support Bot
 
-The official KŌMA Studio support bot for end users. It answers questions, builds step-by-step tutorials and explains app workflows and errors, using the KŌMA codebase and documentation as its source of truth.
+The official AiAN Studio support bot for end users. It answers questions, builds step-by-step tutorials and explains app workflows and errors, using the AiAN Studio codebase and documentation as its source of truth.
 
 ## About the bot
 
@@ -10,7 +10,7 @@ The bot behaves like a product assistant, not a developer tool. It:
 - teaches workflows such as AIO, Cleaner, Translator, Stitch, Watermark, and export;
 - explains errors and common issues found in the app;
 - retrieves real context from the codebase with RAG (LlamaIndex + ChromaDB);
-- generates responses through KŌMA's free/cloud provider catalog and fails over automatically when one hits a rate limit or quota;
+- generates responses through AiAN's free/cloud provider catalog and fails over automatically when one hits a rate limit or quota;
 - prioritizes user-facing sources in the product, such as:
   - `packages/interface/src/data/guides-data.ts`
   - `packages/interface/src/data/resources-data.ts`
@@ -72,7 +72,7 @@ Edit `.env` with:
 - at least one `LLM_PROVIDER_*` block enabled with valid credentials
 - `CODEBASE_PATH`
 
-By default, `CODEBASE_PATH=../../` so the KŌMA repository is indexed from this folder.
+By default, `CODEBASE_PATH=../../` so the AiAN Studio repository is indexed from this folder.
 
 ### 5. Index the knowledge base
 
@@ -92,7 +92,7 @@ On first run, the bot can also index automatically if it doesn't find a ready-ma
 
 1. Go to: [Discord Developer Portal](https://discord.com/developers/applications)
 2. Click **New Application**
-3. Give it a name, for example: `Koma Assistant`
+3. Give it a name, for example: `AiAN Assistant`
 4. Go to **Bot** and click **Add Bot**
 5. Copy the token and put it in `DISCORD_BOT_TOKEN`
 6. Enable the intents:
@@ -146,8 +146,8 @@ The index is persisted in `./chroma_db/`, so the bot doesn't need to rebuild emb
 - `!k <question>`: ask the assistant a free-form question
 - `/ask <question>`: same idea, via slash command
 - `/help`: shows examples and capabilities
-- `/tutorial <feature>`: generates a step-by-step guide focused on a KŌMA feature
-- `@KomaBot <question>`: mention the bot directly
+- `/tutorial <feature>`: generates a step-by-step guide focused on an AiAN Studio feature
+- `@AiANBot <question>`: mention the bot directly
 
 ### Admin
 
@@ -228,6 +228,6 @@ python bot.py
 - Conversation history is kept in memory per user (last 10 messages)
 - The retriever boosts the ranking of guides, resources, dashboard constants and UI strings
 - Replies avoid raw paths and large blocks of source code
-- Response generation uses the free/cloud catalog already present in KŌMA and prefers providers configured via `LLM_PROVIDER_PRIORITY`
+- Response generation uses the free/cloud catalog already present in AiAN Studio and prefers providers configured via `LLM_PROVIDER_PRIORITY`
 - When a provider returns `429`, quota exhausted or a temporary backend error, the bot fails over to the next configured provider
 - The reply follows the language detected from the user's message; for short slash commands the bot falls back to the Discord locale

@@ -69,7 +69,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: KŌMA Studio version
+      label: AiAN Studio version
       description: Found in Settings, or the commit SHA if you built from source.
       placeholder: "1.1.0 (or commit abc1234)"
     validations:

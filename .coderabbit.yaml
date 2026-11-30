@@ -100,23 +100,13 @@ reviews:
         Release scripts for the Tauri shell; the Windows installers are built
         locally and the Linux/macOS ones by release-desktop.yml, both through
         these scripts.
-        - `rename-tauri-installers.mjs` appends `-tauri` to bundle names and must
-          stay in sync with the download CTA matcher in
-          `apps/landing/src/components/LatestDownloadButton.tsx`; flag a change to
-          one without the other.
+        - `rename-tauri-installers.mjs` appends `-tauri` to bundle names; flag a
+          change to the naming without a covering test.
         - The renamer must leave no bundle folder holding both the plain and the
           `-tauri` installer name.
         - Flag a script behaviour change without a covering test; scripts are
           tested with `node:test` (`scripts/*.test.mjs`, like the Electron
           scripts) or the vitest unit tests.
-
-    - path: "apps/landing/src/components/LatestDownloadButton.tsx"
-      instructions: |
-        The CTA resolves the Tauri installer by filename suffix against the
-        latest release assets. The suffixes are coupled to the artifact names the
-        builds actually produce (`rename-tauri-installers.mjs` for Tauri, the
-        electron-builder `artifactName` for Electron); flag a change that accepts
-        a name no build produces or drops a name still published.
 
 knowledge_base:
   code_guidelines:

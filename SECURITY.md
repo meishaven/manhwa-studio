@@ -14,11 +14,10 @@ expose the local sidecar to a network you don't control.
 ## Reporting a vulnerability
 
 **Please do not report security vulnerabilities through public GitHub issues,
-pull requests, or the Discord server.**
+pull requests, or chat servers.**
 
-Email **<klaus@koma-studio.site>** with the subject line
-`SECURITY: <short description>`, OR use GitHub's private vulnerability
-reporting at **https://github.com/klaus-2/koma-studio/security/advisories/new**.
+Use GitHub's private vulnerability reporting at
+**https://github.com/meishaven/manhwa-studio/security/advisories/new**.
 
 Please include:
 

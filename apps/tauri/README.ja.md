@@ -1,15 +1,14 @@
-# KŌMA Studio
+# AiAN Studio
 
 > **スキャンレーションのための無料・オープンソースのデスクトップツールキット**：検出、OCR、翻訳、クリーニング、写植、書き出しまで、すべてローカルで動作します。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord)](https://discord.gg/tzaV2efD4e)
-[![Website](https://img.shields.io/badge/website-koma--studio.site-111827)](https://koma-studio.site/)
 
 [English](./README.md) · [Português (BR)](./README.pt-BR.md) · [Español](./README.es.md) · **日本語**
 
 > ### ⚠️ このブランチは v2：開発中です
-> KŌMA Studio v2 は **Tauri 2 + React 18** による完全な書き直しで、Electron ベースの v1 を置き換えます。
+> AiAN Studio v2 は **Tauri 2 + React 18** による完全な書き直しで、Electron ベースの v1 を置き換えます。
 > **本番環境向けではありません**。破壊的変更、未完成の機能、粗い部分があります。
 > バージョン: `1.1.0`。
 
@@ -17,7 +16,7 @@
 
 ## 概要
 
-KŌMA Studio は、コミック・漫画・マンファ・マンホァを翻訳するためのデスクトップアプリケーションです。
+AiAN Studio は、コミック・漫画・マンファ・マンホァを翻訳するためのデスクトップアプリケーションです。
 スキャンレーションのパイプライン全体を 1 つのワークスペースにまとめています。ページを読み込ませると、
 テキストを検出し、読み取り、翻訳し、元の写植を消去し、結果の組版を支援します。
 
@@ -85,8 +84,8 @@ ModelScope、GitHub リリース）から必要に応じてダウンロードさ
 ## はじめかた
 
 ```bash
-git clone https://github.com/klaus-2/koma-studio.git
-cd koma-studio
+git clone https://github.com/meishaven/manhwa-studio.git
+cd manhwa-studio
 cd apps/tauri
 
 # 1. フロントエンドの依存関係
@@ -217,7 +216,7 @@ bun run mini:install-deps --profile nvidia-cuda
 ### 任意: 認証サーバー
 
 アカウント、ログイン、コミュニティフィードは、`apps/auth-server/` に同梱されている**認証サーバー**が
-提供します。KŌMA Studio は認証サーバーなしでも完全にローカルモードで動作します。認証が必要な
+提供します。AiAN Studio は認証サーバーなしでも完全にローカルモードで動作します。認証が必要な
 機能を使う場合のみ必要です。認証を必須にするには `VITE_AUTH_DISABLED=false` を設定してください。
 `dev:desktop` は同じフラグを読み、認証サーバーも一緒に起動します。audience `"koma-studio-backend"` の JWT を発行します。環境変数の全一覧は
 [`apps/auth-server/.env.example`](../../apps/auth-server/.env.example)、セットアップは
@@ -225,7 +224,7 @@ bun run mini:install-deps --profile nvidia-cuda
 
 ## プライバシーとテレメトリ
 
-KŌMA Studio には**解析もテレメトリもありません**。イベントトラッキング、利用状況レポート、バック
+AiAN Studio には**解析もテレメトリもありません**。イベントトラッキング、利用状況レポート、バック
 グラウンドのビーコン送信は行いません。アプリが送信し得るリクエストの全一覧:
 
 | 通信 | タイミング | 無効化の方法 |
@@ -270,8 +269,7 @@ KŌMA Studio には**解析もテレメトリもありません**。イベント
 ## コミュニティ
 
 - Discord: <https://discord.gg/tzaV2efD4e>
-- ウェブサイト: <https://koma-studio.site/>
-- メール: <klaus@koma-studio.site>
+- メール: the project issue tracker (https://github.com/meishaven/manhwa-studio/issues)
 
 ## ライセンス
 

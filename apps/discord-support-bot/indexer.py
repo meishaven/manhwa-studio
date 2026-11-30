@@ -73,7 +73,6 @@ PRIORITY_LABELS = {
     "resources-data.ts": ("In-app resources hub", 0.35),
     "dashboard.constants.ts": ("Dashboard constants", 0.30),
     "ptBR.ts": ("PT-BR interface strings", 0.28),
-    "FAQ.tsx": ("Public site FAQ", 0.24),
     "README.md": ("Main project guide", 0.20),
 }
 CURATED_SOURCE_ROOTS = (
@@ -82,8 +81,6 @@ CURATED_SOURCE_ROOTS = (
     "packages/interface/src/constants/dashboard.constants.ts",
     "packages/interface/src/i18n/langs/ptBR.ts",
     "packages/interface/src/i18n/langs/en.ts",
-    "apps/landing/src/components/FAQ.tsx",
-    "apps/landing/src/components/Features.tsx",
     "README.md",
 )
 @dataclass(slots=True)

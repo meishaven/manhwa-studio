@@ -1,15 +1,14 @@
-# KŌMA Studio
+# AiAN Studio
 
 > **スキャンレーションのための無料・オープンソースのデスクトップツールキット**：検出、OCR、翻訳、クリーニング、写植、書き出しまで、すべてローカルで動作します。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord)](https://discord.gg/tzaV2efD4e)
-[![Website](https://img.shields.io/badge/website-koma--studio.site-111827)](https://koma-studio.site/)
 
 [English](./README.md) · [Português (BR)](./README.pt-BR.md) · [Español](./README.es.md) · **日本語**
 
 > ### ⚠️ このシェルは v1：メンテナンスモード
-> KŌMA Studio v1 は **Electron + React 18** のシェルです。新機能は v2 シェル
+> AiAN Studio v1 は **Electron + React 18** のシェルです。新機能は v2 シェル
 > （**Tauri 2 + Rust**、`apps/tauri/`）に追加されます。v2 は同じ React UI と Python AI バックエンドを
 > 共有しています。v1 は引き続き利用でき修正も行われますが、主力は v2 です。
 
@@ -17,7 +16,7 @@
 
 ## 概要
 
-KŌMA Studio は、コミック・漫画・マンファ・マンホァを翻訳するためのデスクトップアプリケーションです。
+AiAN Studio は、コミック・漫画・マンファ・マンホァを翻訳するためのデスクトップアプリケーションです。
 スキャンレーションのパイプライン全体を 1 つのワークスペースにまとめています。ページを読み込ませると、
 テキストを検出し、読み取り、翻訳し、元の写植を消去し、結果の組版を支援します。
 
@@ -54,12 +53,12 @@ ModelScope、GitHub リリース）から必要に応じてダウンロードさ
 
 ## ダウンロード
 
-ソースからビルドせずに使いたい方は、[GitHub Releases](https://github.com/klaus-2/koma-studio/releases)
-からインストーラーを入手するか、[koma-studio.site](https://koma-studio.site/) にアクセスしてください。
+ソースからビルドせずに使いたい方は、[GitHub Releases](https://github.com/meishaven/manhwa-studio/releases)
+からインストーラーを入手するか、the Releases page にアクセスしてください。
 
 ## アーキテクチャ
 
-このシェルは KŌMA Studio monorepo の 2 つのデスクトップアプリのうちの一つです。もう一方は
+このシェルは AiAN Studio monorepo の 2 つのデスクトップアプリのうちの一つです。もう一方は
 Tauri (v2) で、同じ React UI と同じ Python AI バックエンドを共有しています。
 
 ```
@@ -99,8 +98,8 @@ React アプリケーション自体は [`packages/interface/`](../../packages/i
 ## はじめかた
 
 ```bash
-git clone https://github.com/klaus-2/koma-studio.git
-cd koma-studio
+git clone https://github.com/meishaven/manhwa-studio.git
+cd manhwa-studio
 
 # 1. 依存関係（ワークスペースの接続のため monorepo ルートから実行）
 bun install
@@ -236,7 +235,7 @@ bun run build:mini -- --force        # または MINI_BACKEND_FORCE_REBUILD=1
 ### 任意: 認証サーバー
 
 アカウント、ログイン、コミュニティフィードは、`apps/auth-server/` に同梱されている**認証サーバー**が
-提供します。KŌMA Studio は認証サーバーなしでも完全にローカルモードで動作します。変数を設定しない
+提供します。AiAN Studio は認証サーバーなしでも完全にローカルモードで動作します。変数を設定しない
 dev サーバーがその既定で、ログインをスキップして認証が必要な機能（フィード、モデルランキング、
 アカウント設定）を非表示にし、ダッシュボードから直接開きます。auth サーバーを必須にするには
 `VITE_AUTH_DISABLED=false` を設定してください。audience
@@ -246,7 +245,7 @@ dev サーバーがその既定で、ログインをスキップして認証が�
 
 ## プライバシーとテレメトリ
 
-KŌMA Studio には**解析もテレメトリもありません**。イベントトラッキング、利用状況レポート、バック
+AiAN Studio には**解析もテレメトリもありません**。イベントトラッキング、利用状況レポート、バック
 グラウンドのビーコン送信は行いません。アプリが送信し得るリクエストの全一覧:
 
 | 通信 | タイミング | 無効化の方法 |
@@ -291,8 +290,7 @@ KŌMA Studio には**解析もテレメトリもありません**。イベント
 ## コミュニティ
 
 - Discord: <https://discord.gg/tzaV2efD4e>
-- ウェブサイト: <https://koma-studio.site/>
-- メール: <klaus@koma-studio.site>
+- メール: the project issue tracker (https://github.com/meishaven/manhwa-studio/issues)
 
 ## ライセンス
 
