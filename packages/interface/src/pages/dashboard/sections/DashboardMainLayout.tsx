@@ -427,7 +427,6 @@ export interface DashboardMainLayoutProps {
   handleTypographerToggleMultiBubble: TypographerControlsApi['handleTypographerToggleMultiBubble'];
   handleTypographerImportQueueText: TypographerControlsApi['handleTypographerImportQueueText'];
   handleUpdateTypographyPreset: AioRegionEditingApi['handleUpdateTypographyPreset'];
-
   /* ── Utility / enhance panels ── */
   stitchBatchPlans: StitchWorkspaceApi['stitchBatchPlans'];
   stitchAutoBatchIndexes: StitchWorkspaceApi['stitchAutoBatchIndexes'];
@@ -438,7 +437,6 @@ export interface DashboardMainLayoutProps {
   importSelectedEnhanceModel: EnhanceActionsApi['importSelectedEnhanceModel'];
   installSelectedEnhanceModel: ReturnType<typeof useEnhanceInstallAction>;
   processEnhance: EnhanceActionsApi['processEnhance'];
-
   /* ── Model managers modal ── */
   activeModelManagerStage: ModelManagerPanelApi['activeModelManagerStage'];
   ocrStageOptionsForSelect: AioStageOption[];
@@ -461,7 +459,6 @@ export interface DashboardMainLayoutProps {
   enhanceModelManagerOpen: ModelManagerPanelApi['enhanceModelManagerOpen'];
   refreshModelState: ModelManagerApi['refreshModelState'];
 }
-
 export default memo(function DashboardMainLayout({
   resolvedActiveId,
   translationNotesEnabled,
@@ -639,7 +636,6 @@ export default memo(function DashboardMainLayout({
   modelModalLanguageFilter,
   selectedTranslationModelState,
   selectedCustomTranslationProfile,
-
   selectedLegacyTranslationOption,
   aioStageLabels,
   STAGE_TABS,
@@ -716,7 +712,6 @@ export default memo(function DashboardMainLayout({
 }: DashboardMainLayoutProps) {
   const { t } = useI18n();
   const apiConfig = getApiConfig();
-
   // ── Store-backed values (granular selectors) ──
   const mode = useUiShellStore((s) => s.mode);
   const subMode = useUiShellStore((s) => s.subMode);
@@ -733,7 +728,6 @@ export default memo(function DashboardMainLayout({
   const images = useImageCollectionStore((s) => s.images);
   const setActiveId = useImageCollectionStore((s) => s.setActiveId);
   const rotateImage = useImageCollectionStore((s) => s.rotateImage);
-
   const handleUndoWorkspace = useCallback(() => {
     void handleWorkspaceUndo();
   }, [handleWorkspaceUndo]);
@@ -782,7 +776,6 @@ export default memo(function DashboardMainLayout({
   const handleSidebarToggle = useCallback(() => {
     toggleDesktopSidebar(false);
   }, [toggleDesktopSidebar]);
-
   const batchThreads = useAioPipelineStore((s) => s.batchThreads);
   const setBatchThreads = useAioPipelineStore((s) => s.setBatchThreads);
   const batchThreadsEnabled = useAioPipelineStore((s) => s.batchThreadsEnabled);
@@ -884,12 +877,10 @@ export default memo(function DashboardMainLayout({
   const user = useAuthAccountStore((s) => s.user);
   const enhanceModelId = useEnhanceStore((s) => s.enhanceModelId);
   const setEnhanceModelId = useEnhanceStore((s) => s.setEnhanceModelId);
-
   return (
     <div className={images.length === 0 ? "koma-dash aian-library-empty" : "koma-dash"}>
       <div className="koma-dash__bg" aria-hidden="true" />
       <div className="koma-dash__halftone" aria-hidden="true" />
-
       {/* Mobile overlay backdrop */}
       <DashboardMobileBackdrop
         visible={mobileNavOpen || mobileSidebarOpen || mobileToolsOpen}
@@ -899,7 +890,6 @@ export default memo(function DashboardMainLayout({
           setMobileToolsOpen(false);
         }}
       />
-
       {/* ═══════════ LEFT SIDEBAR ═══════════ */}
       <ImageCollectionSidebar
         mobileSidebarOpen={mobileSidebarOpen}
@@ -922,7 +912,6 @@ export default memo(function DashboardMainLayout({
         forwardAioPipelineForImage={forwardAioPipelineForImage}
         removeImage={removeImage}
       />
-
       {/* ═══════════ CENTER STAGE ═══════════ */}
       <main className="koma-dash__main">
         <AianProductionTopbar
@@ -964,7 +953,6 @@ export default memo(function DashboardMainLayout({
           viewMode={viewMode}
           onViewModeChange={setViewMode}
         />>
-
         {images.length === 0 ? (
           <AianLibraryHome getRootProps={getRootProps} getInputProps={getInputProps} isDragActive={isDragActive} onDrop={onDrop} onImportWorkspace={handleImportWorkspaceFile} onOpenSettings={onOpenSettings} />
         ) : (
