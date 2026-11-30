@@ -732,4 +732,3 @@ pub async fn cancel_task(state: State<'_, AppState>) -> Result<(), String> {
     }
     Ok(())
 }
-
