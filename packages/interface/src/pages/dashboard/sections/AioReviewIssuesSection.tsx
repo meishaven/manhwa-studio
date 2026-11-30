@@ -9,7 +9,7 @@ import { AlertTriangle } from 'lucide-react';
 import RegionIssuesPanel, {
   type RegionIssueNavRow,
 } from '../../../components/dashboard/RegionIssuesPanel';
-import { AioSection } from '../../AioSection';
+import { AioSection, type AioSectionDragHandleProps } from '../../AioSection';
 import { aioPanelClasses } from './AioRightPanel.skin';
 import { useI18n } from '../../../i18n';
 import type { TranslationKey } from '../../../i18n/messages';
@@ -136,8 +136,10 @@ export const deriveNavRowsForImage = (
 
 export default function AioReviewIssuesSection(props: {
   readonly noir: boolean;
+  readonly sectionStyle?: React.CSSProperties;
+  readonly dragHandle?: AioSectionDragHandleProps;
 }): ReactElement {
-  const { noir } = props;
+  const { noir, sectionStyle, dragHandle } = props;
   const { t } = useI18n();
   const skin = aioPanelClasses(noir);
 
@@ -293,6 +295,8 @@ export default function AioReviewIssuesSection(props: {
         ) : undefined
       }
       defaultOpen={false}
+      style={sectionStyle}
+      dragHandle={dragHandle}
     >
       <div className="koma-aio-pipeline-controls">
         {AIO_REVIEW_FILTER_KINDS.map((kind) => (
