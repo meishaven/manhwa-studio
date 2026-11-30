@@ -29,6 +29,8 @@
 @import './themes/noir/noir-app.css';
 /* Manhwa Studio neutral Fluent-inspired workspace baseline */
 @import './themes/manhwa-studio.css';
+/* AiAN Studio workspace system — replaces inherited visual treatment. */
+@import './themes/aian/aian.css';
 
 @custom-variant dark (&:is(.dark *));
 
