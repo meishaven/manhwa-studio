@@ -21,6 +21,7 @@ interface AioCostEstimateSectionProps {
   readonly neighborContextEnabled: boolean;
   readonly rates: AioCostRateSettings;
   readonly onRatesChange: (next: AioCostRateSettings) => void;
+  readonly monthlyEstimatedSpend: number;
 }
 
 const formatNumber = (value: number): string =>
@@ -34,6 +35,7 @@ export function AioCostEstimateSection({
   neighborContextEnabled,
   rates,
   onRatesChange,
+  monthlyEstimatedSpend,
 }: AioCostEstimateSectionProps): JSX.Element {
   const { t } = useI18n();
 
@@ -62,6 +64,12 @@ export function AioCostEstimateSection({
       rates,
     ],
   );
+
+  const projectedMonthlySpend = monthlyEstimatedSpend + (estimate.totalCost ?? 0);
+  const monthlyBudgetExceeded =
+    rates.monthlyBudgetUsd > 0 &&
+    estimate.totalCost !== null &&
+    projectedMonthlySpend > rates.monthlyBudgetUsd;
 
   return (
     <section className="koma-aio-cloud-preview__estimate">
@@ -117,6 +125,20 @@ export function AioCostEstimateSection({
             {t('dashboard.aio.costEstimate.thresholdWarning')}
           </p>
         )}
+      <div className="koma-aio-cloud-preview__costRow koma-aio-cloud-preview__costRow--total">
+        <span>Estimated spend this month</span>
+        <span className="koma-aio-cloud-preview__costValue">
+          ${formatNumber(monthlyEstimatedSpend)} / {rates.monthlyBudgetUsd > 0 ? `${formatNumber(rates.monthlyBudgetUsd)}` : 'No limit'}
+        </span>
+      </div>
+      {monthlyBudgetExceeded && (
+        <p role="alert" className="koma-aio-cloud-preview__alert">
+          This run would exceed your monthly estimated-spend limit. Increase the limit or reduce the batch size.
+        </p>
+      )}
+      <p className="koma-aio-cloud-preview__estNote">
+        Monthly totals are estimates recorded when you confirm a run, not live provider billing data. Set rates to match your provider.
+      </p>
       <div className="koma-aio-cloud-preview__rates">
         <label className="koma-aio-cloud-preview__rateField">
           <span>{t('dashboard.aio.costEstimate.rateOcr')}</span>
@@ -159,6 +181,21 @@ export function AioCostEstimateSection({
               onRatesChange({
                 ...rates,
                 threshold: Number(event.target.value) || 0,
+              })
+            }
+          />
+        </label>
+        <label className="koma-aio-cloud-preview__rateField">
+          <span>Monthly spending limit (USD, 0 = off)</span>
+          <input
+            type="number"
+            min={0}
+            step="any"
+            value={rates.monthlyBudgetUsd}
+            onChange={(event) =>
+              onRatesChange({
+                ...rates,
+                monthlyBudgetUsd: Number(event.target.value) || 0,
               })
             }
           />
