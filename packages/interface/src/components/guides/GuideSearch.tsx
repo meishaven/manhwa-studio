@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Guide Search (Command Palette)
+   AiAN Studio — Guide Search (Command Palette)
    ============================================================ */
 
    import { Search, X } from 'lucide-react';
