@@ -81,31 +81,32 @@ fn is_safe_remote_host(value: &str) -> bool {
         && !value.contains("..")
 }
 
-fn is_safe_remote_path(value: &str) -> bool {
-    value.starts_with('/')
-        && value.len() > 1
-        && value.chars().all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '/' | '-' | '_' | '.'))
-        && !value.split('/').any(|segment| segment == "." || segment == "..")
-        && !value.contains("//")
-}
-
 fn is_safe_remote_user(value: &str) -> bool {
     !value.is_empty()
         && value.len() <= 32
-        && value.chars().next().is_some_and(|ch| ch.is_ascii_alphabetic() || ch == '_')
-        && value.chars().all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '-' | '.'))
+        && value
+            .chars()
+            .next()
+            .is_some_and(|ch| ch.is_ascii_alphabetic() || ch == '_')
+        && value
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '-' | '.'))
 }
 
 fn is_safe_release_channel(value: &str) -> bool {
     !value.is_empty()
         && value.len() <= 32
-        && value.chars().all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '-'))
+        && value
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '-'))
 }
 
 fn is_safe_remote_path(value: &str) -> bool {
     if !value.starts_with('/')
         || value.len() <= 1
-        || !value.chars().all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '/' | '-' | '_' | '.'))
+        || !value
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '/' | '-' | '_' | '.'))
         || value.contains("//")
     {
         return false;
