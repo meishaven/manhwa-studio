@@ -8,6 +8,46 @@ import {
 
 export const FREE_AI_PROVIDER_CATALOG_EXTENDED: FreeAiProviderCatalogEntry[] = [
   {
+    id: "remote_gpu_endpoint",
+    name: "Remote GPU (OpenAI-compatible)",
+    status: "integrated",
+    lastVerifiedAt: "2026-11-30",
+    docsUrl: "https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html",
+    setupUrl: "https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html",
+    limitsUrl: "https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html",
+    rateLimitsUrl: "https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html",
+    setupSummary: "Connect an OpenAI-compatible server running on a remote GPU you control or rent. Enter its HTTPS /v1 endpoint and model ID; add an API key when the host requires one.",
+    limitsSummary: "AiAN does not provide GPU capacity or free usage. The GPU host controls billing, capacity, and availability.",
+    rateLimitSummary: "Concurrency and rate limits are enforced by your remote GPU host.",
+    stages: {
+      translation: createTranslationStage(
+        "https://your-gpu-host.example/v1",
+        "your-text-model",
+        [{
+          id: "remote-gpu-text-model",
+          label: "Remote text model (enter your server model ID)",
+          apiModel: "your-text-model",
+          notes: "Replace the model ID and API Base with the values from your remote inference server.",
+        }],
+        false,
+        { modelInputPlaceholder: "your-text-model" },
+      ),
+      ocr: createOcrStage(
+        "https://your-gpu-host.example/v1",
+        "your-vision-model",
+        [{
+          id: "remote-gpu-vision-model",
+          label: "Remote vision model (enter your server model ID)",
+          apiModel: "your-vision-model",
+          notes: "Requires an OpenAI-compatible vision/chat endpoint that accepts image input.",
+        }],
+        false,
+        { modelInputPlaceholder: "your-vision-model" },
+      ),
+    },
+  },
+
+  {
       id: "cloudflare_workers_ai",
       name: "Cloudflare Workers AI",
       status: "integrated",
