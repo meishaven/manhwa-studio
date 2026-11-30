@@ -554,6 +554,26 @@ async def run_cached_translation(
             custom_llm=request.custom_llm,
             llm_settings=settings_dict,
         )
+        if chain:
+            # Custom profiles are request-scoped, so they are not in the
+            # global translation-model registry. Keep the selected profile
+            # as the first candidate and validate only the configured
+            # registered backups.
+            backup_keys = validate_translation_chain_keys(
+                tuple(key for key in chain if key != requested_key)
+            )
+            chain_keys = (requested_key, *backup_keys)
+            primary_custom_engine = engine
+            registry_resolver = resolve
+
+            def resolve_request_chain(model_key: str) -> BaseTranslator:
+                if model_key == requested_key:
+                    return primary_custom_engine
+                return registry_resolver(model_key=model_key)
+
+            resolve = resolve_request_chain
+            # Route through translate_with_fallback even for a custom primary.
+            engine = None
     elif chain:
         chain_keys = validate_translation_chain_keys(
             fallback_candidates(requested_key, chain)

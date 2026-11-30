@@ -1,4 +1,5 @@
 import type { GpuStagePreferences } from '@/hooks/useAioSingleImageProcessor';
+import type { AioStageSelection } from '@/types/aioModelPresets';
 import { reportAioEvent } from '@/pages/dashboard/lib/aio-observability';
 import {
   aioModelPresetStateV2Schema,
@@ -7,6 +8,15 @@ import {
 import { loadPresetState } from '@/utils/aioModelPresets';
 
 export const GPU_STAGES_STORAGE_KEY = 'koma-aio-gpu-stages';
+export const AIO_STAGE_SELECTION_STORAGE_KEY = 'aian-aio-stage-selection-v1';
+
+const AIO_STAGE_SELECTION_KEYS = [
+  'detectText',
+  'recognizeText',
+  'getTranslations',
+  'segmentText',
+  'cleanImage',
+] as const;
 
 const GPU_STAGE_KEYS = [
   'detectText',
@@ -56,6 +66,52 @@ export function writeAioStorage(key: string, value: string): void {
     window.localStorage.setItem(key, value);
   } catch {
     reportAioEvent('storage-write-failed');
+  }
+}
+
+function parseStoredAioStageSelection(value: unknown): Partial<AioStageSelection> | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return null;
+  }
+
+  const record = value as Record<string, unknown>;
+  const selection: Partial<AioStageSelection> = {};
+
+  for (const key of AIO_STAGE_SELECTION_KEYS) {
+    const modelKey = record[key];
+    if (typeof modelKey !== 'string' || modelKey.trim().length === 0) {
+      return null;
+    }
+    selection[key] = modelKey.trim();
+  }
+
+  return selection;
+}
+
+export function hasSavedAioStageSelection(): boolean {
+  const saved = readAioStorage(AIO_STAGE_SELECTION_STORAGE_KEY);
+  if (saved === null) return false;
+
+  try {
+    return parseStoredAioStageSelection(JSON.parse(saved)) !== null;
+  } catch {
+    reportAioEvent('storage-validation-failed');
+    return false;
+  }
+}
+
+export function loadAioStageSelection(
+  fallback: AioStageSelection,
+): AioStageSelection {
+  const saved = readAioStorage(AIO_STAGE_SELECTION_STORAGE_KEY);
+  if (saved === null) return { ...fallback };
+
+  try {
+    const selection = parseStoredAioStageSelection(JSON.parse(saved));
+    return selection === null ? { ...fallback } : { ...fallback, ...selection };
+  } catch {
+    reportAioEvent('storage-validation-failed');
+    return { ...fallback };
   }
 }
 

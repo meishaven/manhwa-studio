@@ -13,21 +13,8 @@ import type {
 } from '@/models/aioStageCatalog';
 import { useAioPipelineStore } from '@/pages/dashboard/stores/aio-pipeline-store';
 import type { AioStageKey } from '@/types/aioModelPresets';
-import type { StageModelRefusalDetail } from '@/aio-stages/transport';
 
 type LocalStageKey = Exclude<AioStageKey, 'getTranslations'>;
-
-function withoutStageRefusal(
-  refusals: Readonly<Partial<Record<AioStageKey, StageModelRefusalDetail>>>,
-  stage: AioStageKey,
-): Readonly<Partial<Record<AioStageKey, StageModelRefusalDetail>>> {
-  if (refusals[stage] === undefined) {
-    return refusals;
-  }
-  const next = { ...refusals };
-  delete next[stage];
-  return next;
-}
 
 interface UseAioModelSelectionArgs {
   readonly ocrStageOptionsForSelect: readonly AioStageOption[];
@@ -115,21 +102,16 @@ export function useAioModelSelection({
 
   const commitSelection = useCallback(
     (stage: AioStageKey, modelKey: string): void => {
-      useAioPipelineStore.setState((state) =>
-        state.aioStageSelection[stage] === modelKey
-          ? state
-          : {
-            aioStageSelection: {
-              ...state.aioStageSelection,
-              [stage]: modelKey,
-            },
-            // A new selection invalidates any pending refusal warning.
-            aioStageModelRefusals: withoutStageRefusal(
-              state.aioStageModelRefusals,
-              stage,
-            ),
-          },
-      );
+      const store = useAioPipelineStore.getState();
+      if (store.aioStageSelection[stage] === modelKey) return;
+
+      // Persist the selection so the same model is restored on the next launch.
+      store.setAioStageSelection({
+        ...store.aioStageSelection,
+        [stage]: modelKey,
+      });
+      // A new selection invalidates any pending refusal warning.
+      store.setAioStageModelRefusal(stage, null);
     },
     [],
   );

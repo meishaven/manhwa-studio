@@ -19,11 +19,13 @@ Object.defineProperty(window, 'localStorage', {
     key: (): string | null => null,
     length: 0,
   },
+
+
 });
 
 const { useAioPipelineStore } = await import('@/pages/dashboard/stores/aio-pipeline-store');
 const { useTranslatorStore } = await import('@/pages/dashboard/stores/translator-store');
-const { GPU_STAGES_STORAGE_KEY } = await import(
+const { AIO_STAGE_SELECTION_STORAGE_KEY, GPU_STAGES_STORAGE_KEY } = await import(
   '@/pages/dashboard/stores/aio-pipeline-storage'
 );
 
@@ -42,6 +44,13 @@ describe('useAioPipelineStore', () => {
   beforeEach(() => {
     storageMap.clear();
     useAioPipelineStore.setState({
+      aioStageSelection: {
+        detectText: 'font_rtdetr_v2',
+        recognizeText: 'manga_ocr',
+        getTranslations: 'google_translate',
+        segmentText: 'baka_content_cc',
+        cleanImage: 'aot',
+      },
       aioGpuStages: {
         detectText: true,
         recognizeText: true,
@@ -208,5 +217,36 @@ describe('useAioPipelineStore', () => {
     expect(freshStore.getState().aioCleanViaAi).toBe(true);
     expect(freshStore.getState().aioCleanAiModelKey).toBe('custom_clean:restored');
     expect(freshStore.getState().aioCleanAiInstructions).toBe('From storage');
+  });
+  it('persists stage model selections when the user changes a model', () => {
+    const nextSelection = {
+      ...useAioPipelineStore.getState().aioStageSelection,
+      recognizeText: 'paddleocr_ko_v5',
+    };
+
+    useAioPipelineStore.getState().setAioStageSelection(nextSelection);
+
+    expect(useAioPipelineStore.getState().aioStageSelection).toEqual(nextSelection);
+    expect(storageMap.get(AIO_STAGE_SELECTION_STORAGE_KEY)).toBe(
+      JSON.stringify(nextSelection),
+    );
+  });
+
+  it('restores remembered stage model selections in a fresh store instance', async () => {
+    const savedSelection = {
+      detectText: 'font_rtdetr_v2',
+      recognizeText: 'paddleocr_ko_v5',
+      getTranslations: 'google_translate',
+      segmentText: 'baka_content_cc',
+      cleanImage: 'aot',
+    };
+    storageMap.set(AIO_STAGE_SELECTION_STORAGE_KEY, JSON.stringify(savedSelection));
+
+    vi.resetModules();
+    const { useAioPipelineStore: freshStore } = await import(
+      '@/pages/dashboard/stores/aio-pipeline-store'
+    );
+
+    expect(freshStore.getState().aioStageSelection).toEqual(savedSelection);
   });
 });

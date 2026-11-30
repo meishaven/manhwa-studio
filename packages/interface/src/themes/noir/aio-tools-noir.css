@@ -429,3 +429,132 @@
   background: var(--color-ink);
   animation: noir-pulse-ring 1.6s var(--ease-noir) infinite;
 }
+:root[data-theme-family='noir'] .koma-aio-section__drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 1.5rem;
+  color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+  cursor: grab;
+  opacity: 0.7;
+  touch-action: none;
+}
+
+:root[data-theme-family='noir'] .koma-aio-section__drag-handle:hover,
+:root[data-theme-family='noir'] .koma-aio-section__drag-handle:focus-visible {
+  color: var(--color-paper);
+  opacity: 1;
+  background: color-mix(in srgb, var(--color-paper) 8%, transparent);
+}
+:root[data-theme-family='noir'] .koma-aio-pc-specs {
+  border: 1px solid color-mix(in srgb, var(--color-paper) 12%, transparent);
+  background: color-mix(in srgb, var(--color-ink-2) 80%, transparent);
+  padding: 0.5rem 0.625rem;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+
+:root[data-theme-family='noir'] .koma-aio-pc-specs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:root[data-theme-family='noir'] .koma-aio-pc-specs__head button {
+  border: 1px solid color-mix(in srgb, var(--color-paper) 20%, transparent);
+  padding: 0.2rem 0.4rem;
+  color: color-mix(in srgb, var(--color-paper) 70%, transparent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+:root[data-theme-family='noir'] .koma-aio-pc-specs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.65rem;
+  margin: 0.55rem 0 0;
+}
+
+:root[data-theme-family='noir'] .koma-aio-pc-specs__grid dt {
+  color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:root[data-theme-family='noir'] .koma-aio-pc-specs__grid dd {
+  margin: 0.125rem 0 0;
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+:root[data-theme-family='noir'] .koma-aio-llm-fallbacks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 12%, transparent);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-actions {
+  display: flex;
+  gap: 0.2rem;
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-actions button {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 20%, transparent);
+  color: var(--color-paper);
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-actions button:disabled {
+  opacity: 0.3;
+}
+.koma-aio-section__header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.koma-aio-section__header-row > button {
+  min-width: 0;
+}
+
+.koma-aio-section__header-row > .koma-aio-section__drag-handle {
+  flex: 0 0 1.5rem;
+  align-self: center;
+  margin-right: 0.4rem;
+}

@@ -346,8 +346,9 @@ export const FreeProviderCardClassic = ({
                 value={draft.apiBase}
                 className={styles.input}
                 placeholder={definition.defaultApiBase}
-                readOnly
-                title={t("freeProviderCard.field.apiBaseTitle")}
+                readOnly={!definition.allowCustomApiBase}
+                onChange={(event) => onChange({ apiBase: event.target.value })}
+                title={definition.allowCustomApiBase ? undefined : t("freeProviderCard.field.apiBaseTitle")}
               />
             </div>
 

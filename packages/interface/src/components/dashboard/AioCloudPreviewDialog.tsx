@@ -10,10 +10,13 @@ import { useI18n } from '../../i18n';
 import {
   DEFAULT_AIO_COST_RATES,
   loadAioCostRates,
+  loadMonthlyAioEstimatedSpend,
+  recordMonthlyAioEstimatedSpend,
   saveAioCostRates,
   type AioCostRateSettings,
 } from '@/pages/dashboard/lib/aio-cost-rates';
 import { AioCostEstimateSection } from './AioCostEstimateSection';
+import { estimateAioBatchCost, LLM_MAX_OUTPUT_TOKENS } from '@/pages/dashboard/lib/aio-cost-estimate';
 import {
   skipCloudPreviewForProvider,
   type CloudPreviewGate,
@@ -187,9 +190,11 @@ export function AioCloudPreviewDialog({
   const [rates, setRates] = useState<AioCostRateSettings>(
     DEFAULT_AIO_COST_RATES,
   );
+  const [monthlyEstimatedSpend, setMonthlyEstimatedSpend] = useState(0);
 
   useEffect(() => {
     setRates(loadAioCostRates());
+    setMonthlyEstimatedSpend(loadMonthlyAioEstimatedSpend());
   }, []);
 
   useEffect(() => {
@@ -261,7 +266,45 @@ export function AioCloudPreviewDialog({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onCancel]);
 
+  const estimatedBatchCost = useMemo(
+    () =>
+      estimateAioBatchCost({
+        imageCount,
+        imagesWithKnownText,
+        knownTextChars,
+        rates: {
+          ocrPerImage: rates.ocrPerImage,
+          translationPer1kTokens: rates.translationPer1kTokens,
+        },
+        neighborContextEnabled,
+        maxOutputTokens: Math.min(rates.maxOutputTokens, LLM_MAX_OUTPUT_TOKENS),
+        cloudOcrSelected: gate.ocr !== null,
+        cloudTranslationSelected: gate.translation !== null,
+      }),
+    [
+      gate.ocr,
+      gate.translation,
+      imageCount,
+      imagesWithKnownText,
+      knownTextChars,
+      neighborContextEnabled,
+      rates,
+    ],
+  );
+  const projectedMonthlySpend =
+    monthlyEstimatedSpend + (estimatedBatchCost.totalCost ?? 0);
+  const monthlyBudgetExceeded =
+    rates.monthlyBudgetUsd > 0 &&
+    estimatedBatchCost.totalCost !== null &&
+    projectedMonthlySpend > rates.monthlyBudgetUsd;
+
   const handleConfirm = (): void => {
+    if (monthlyBudgetExceeded) return;
+    if ((estimatedBatchCost.totalCost ?? 0) > 0) {
+      setMonthlyEstimatedSpend(
+        recordMonthlyAioEstimatedSpend(estimatedBatchCost.totalCost ?? 0),
+      );
+    }
     if (dontAskAgain) {
       for (const provider of providers) {
         skipCloudPreviewForProvider(provider);
@@ -362,6 +405,7 @@ export function AioCloudPreviewDialog({
         neighborContextEnabled={neighborContextEnabled}
         rates={rates}
         onRatesChange={updateRates}
+        monthlyEstimatedSpend={monthlyEstimatedSpend}
       />
 
       <label className="koma-aio-cloud-preview__dontask">
@@ -378,6 +422,8 @@ export function AioCloudPreviewDialog({
           type="button"
           className="koma-aio-cloud-preview__start"
           onClick={handleConfirm}
+          disabled={monthlyBudgetExceeded}
+          title={monthlyBudgetExceeded ? 'Monthly estimated-spend limit exceeded' : undefined}
         >
           {t('dashboard.aio.cloudPreview.confirm')}
         </button>

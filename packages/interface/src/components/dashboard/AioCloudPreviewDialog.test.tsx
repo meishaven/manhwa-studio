@@ -254,6 +254,81 @@ describe('AioCloudPreviewDialog', () => {
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  it('blocks a cloud run that would exceed the estimated monthly budget', async () => {
+    localStorage.setItem(
+      'koma.aio.costRates',
+      JSON.stringify({
+        ocrPerImage: 10,
+        translationPer1kTokens: 0,
+        threshold: 0,
+        maxOutputTokens: 4096,
+        monthlyBudgetUsd: 5,
+      }),
+    );
+
+    render(
+      <AioCloudPreviewDialog
+        gate={gate({ translation: null })}
+        imageCount={1}
+        imageBytes={0}
+        textRegionCount={1}
+        knownTextChars={0}
+        imagesWithKnownText={1}
+        neighborContextEnabled={false}
+        onConfirm={confirmed}
+        onCancel={cancelled}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText(/Estimated spend this month/)).toBeTruthy();
+    });
+    const confirm = screen.getByRole('button', {
+      name: 'dashboard.aio.cloudPreview.confirm',
+    });
+    expect(confirm).toBeDisabled();
+    fireEvent.click(confirm);
+    expect(confirmed).not.toHaveBeenCalled();
+    expect(
+      Object.keys(localStorage).some((key) => key.startsWith('aian.aio.estimated-cloud-spend.')),
+    ).toBe(false);
+  });
+
+  it('records the estimate after a cloud run is confirmed', async () => {
+    localStorage.setItem(
+      'koma.aio.costRates',
+      JSON.stringify({
+        ocrPerImage: 2,
+        translationPer1kTokens: 0,
+        threshold: 0,
+        maxOutputTokens: 4096,
+        monthlyBudgetUsd: 0,
+      }),
+    );
+
+    render(
+      <AioCloudPreviewDialog
+        gate={gate({ translation: null })}
+        imageCount={1}
+        imageBytes={0}
+        textRegionCount={1}
+        knownTextChars={0}
+        imagesWithKnownText={1}
+        neighborContextEnabled={false}
+        onConfirm={confirmed}
+        onCancel={cancelled}
+      />,
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'dashboard.aio.cloudPreview.confirm' }),
+    );
+    expect(confirmed).toHaveBeenCalledTimes(1);
+    expect(
+      Object.keys(localStorage).some((key) => key.startsWith('aian.aio.estimated-cloud-spend.')),
+    ).toBe(true);
+  });
+
   it('cancel runs on Escape keydown', () => {
     render(
       <AioCloudPreviewDialog
@@ -291,7 +366,7 @@ describe('AioCloudPreviewDialog', () => {
       expect(screen.getByText(/vision\.googleapis\.com/)).toBeTruthy();
     });
     const inputs = screen.getAllByRole('spinbutton');
-    expect(inputs.length).toBe(3);
+    expect(inputs.length).toBe(4);
     const ocrInput = inputs[0];
     if (!(ocrInput instanceof HTMLInputElement)) {
       throw new Error('OCR rate input missing');

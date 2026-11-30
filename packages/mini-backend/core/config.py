@@ -217,6 +217,7 @@ class LLMRequestSettings:
     translation_notes_enabled: bool = True
     neighbor_image_context_enabled: bool = False
     translation_fallback_chain: tuple[str, ...] = ()
+    ocr_fallback_chain: tuple[str, ...] = ()
     glossary: tuple[GlossaryTerm, ...] = ()
     # Opt-in TM reads (D2): writes to the local store are always on.
     translation_memory_enabled: bool = False
@@ -248,6 +249,9 @@ def clamp_llm_request_settings(
     translation_fallback_chain = _as_str_tuple(
         raw.get("translation_fallback_chain"), _TRANSLATION_FALLBACK_CHAIN_MAX
     )
+    ocr_fallback_chain = _as_str_tuple(
+        raw.get("ocr_fallback_chain"), _TRANSLATION_FALLBACK_CHAIN_MAX
+    )
     glossary = _as_glossary(raw.get("glossary"))
     translation_memory_enabled = _as_bool(
         raw.get("translation_memory_enabled"), False
@@ -262,6 +266,7 @@ def clamp_llm_request_settings(
         translation_notes_enabled=translation_notes_enabled,
         neighbor_image_context_enabled=neighbor_image_context_enabled,
         translation_fallback_chain=translation_fallback_chain,
+        ocr_fallback_chain=ocr_fallback_chain,
         glossary=glossary,
         translation_memory_enabled=translation_memory_enabled,
     )

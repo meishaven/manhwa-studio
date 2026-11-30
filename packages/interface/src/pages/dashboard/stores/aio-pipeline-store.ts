@@ -7,7 +7,9 @@ import {
 } from '@/models/aioStageCatalog';
 import { createAioExecutionActions } from '@/pages/dashboard/stores/aio-pipeline-execution';
 import {
+  AIO_STAGE_SELECTION_STORAGE_KEY,
   GPU_STAGES_STORAGE_KEY,
+  loadAioStageSelection,
   loadGpuStagePreferences,
   loadValidatedPresetState,
   readAioStorage,
@@ -122,7 +124,7 @@ export const useAioPipelineStore = create<AioPipelineStore>()((set, get) => {
       cleanImage: [...DEFAULT_AIO_STAGE_OPTIONS.cleanImage],
     },
 
-    aioStageSelection: { ...INITIAL_AIO_STAGE_SELECTION },
+    aioStageSelection: loadAioStageSelection(INITIAL_AIO_STAGE_SELECTION),
 
     aioStageModelRefusals: {},
     setAioStageModelRefusal: (stage, refusal) => {
@@ -205,7 +207,17 @@ export const useAioPipelineStore = create<AioPipelineStore>()((set, get) => {
 
     setAioSteps: setter('aioSteps'),
     setAioStageOptions: setter('aioStageOptions'),
-    setAioStageSelection: setter('aioStageSelection'),
+    setAioStageSelection: (update) => {
+      const previous = get().aioStageSelection;
+      const next = isStateUpdater(update) ? update(previous) : update;
+
+      if (next === previous) {
+        return;
+      }
+
+      set({ aioStageSelection: next });
+      writeAioStorage(AIO_STAGE_SELECTION_STORAGE_KEY, JSON.stringify(next));
+    },
     setAioLanguageOptions: setter('aioLanguageOptions'),
     setAioSrcLang: setter('aioSrcLang'),
     setAioTgtLang: setter('aioTgtLang'),

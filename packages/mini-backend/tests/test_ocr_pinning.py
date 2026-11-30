@@ -36,3 +36,10 @@ class OcrRemoteCodePinningTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_legacy_nvidia_profile_requires_transformers_five_x() -> None:
+    requirements = (
+        Path(__file__).resolve().parents[1] / "requirements-base-no-ort.txt"
+    ).read_text(encoding="utf-8")
+    assert "transformers>=5.0.0" in requirements
+    assert "transformers>=4.50.0" not in requirements

@@ -3,6 +3,7 @@ import "../types";
 import { desktopBridge } from "@/lib/desktop-bridge";
 import { clampGlossary, type GlossaryTerm } from "./glossary";
 import { isRecord } from "./guards";
+import { clampFallbackModelChain } from "./modelFallbackChains";
 
 export type CustomLlmStage = "translation" | "ocr" | "clean";
 export type LlmProfilesPersistenceMode =
@@ -19,6 +20,10 @@ export interface LlmRequestSettings {
   translation_notes_enabled: boolean;
   neighbor_image_context_enabled: boolean;
   translation_memory_enabled: boolean;
+  /** Ordered backup translation model keys; tried only after retryable provider failures. */
+  translation_fallback_chain: string[];
+  /** Ordered OCR provider backup keys for cloud OCR. */
+  ocr_fallback_chain: string[];
   glossary: GlossaryTerm[];
 }
 
@@ -75,8 +80,6 @@ const LLM_SETTINGS_STORAGE_KEY = "koma-studio.llm-settings.v1";
 const GUEST_CUSTOM_LLM_PROFILE_SCOPE = "__guest__";
 const SHARED_CUSTOM_LLM_PROFILE_SCOPE = "__shared__";
 
-
-
 import {
   CLOUD_OCR_MODEL_SLUGS,
   CLOUD_TRANSLATION_MODEL_SLUGS,
@@ -111,6 +114,8 @@ export const DEFAULT_LLM_REQUEST_SETTINGS: LlmRequestSettings = {
   translation_notes_enabled: true,
   neighbor_image_context_enabled: false,
   translation_memory_enabled: false,
+  translation_fallback_chain: [],
+  ocr_fallback_chain: [],
   glossary: [],
 };
 
@@ -269,8 +274,6 @@ const getKnownCustomLlmProvider = (apiBase: string): KnownCustomLlmProvider => {
 
   return "generic";
 };
-
-
 
 export const inferCustomLlmTransport = (
   apiBase: string,
@@ -811,6 +814,8 @@ export const clampLlmRequestSettings = (
     neighbor_image_context_enabled:
       source.neighbor_image_context_enabled === true,
     translation_memory_enabled: source.translation_memory_enabled === true,
+    translation_fallback_chain: clampFallbackModelChain(source.translation_fallback_chain),
+    ocr_fallback_chain: clampFallbackModelChain(source.ocr_fallback_chain),
     glossary: clampGlossary(source.glossary),
   };
 };

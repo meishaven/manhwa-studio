@@ -98,6 +98,21 @@ describe("free AI provider catalog", () => {
     ).toContain("black-forest-labs/flux-kontext-pro");
   });
 
+  test("remote_gpu_endpoint exposes bring-your-own OpenAI-compatible text and vision stages", () => {
+    const provider = FREE_AI_PROVIDERS_BY_ID.get("remote_gpu_endpoint");
+    expect(provider?.status).toBe("integrated");
+    expect(provider?.stages.translation?.transport).toBe("openai_compatible");
+    expect(provider?.stages.ocr?.transport).toBe("openai_compatible");
+    expect(provider?.stages.translation?.defaultApiBase).toBe(
+      "https://your-gpu-host.example/v1",
+    );
+    expect(provider?.stages.translation?.requiresUserApiKey).toBe(false);
+    expect(provider?.stages.ocr?.requiresUserApiKey).toBe(false);
+    expect(provider?.stages.translation?.allowCustomApiBase).toBe(true);
+    expect(provider?.stages.ocr?.allowCustomApiBase).toBe(true);
+    expect(provider?.limitsSummary).toMatch(/does not provide GPU capacity/i);
+  });
+
   test("cloudflare_workers_ai clean uses the native run base", () => {
     const cloudflareClean = getFreeProviderStageDefinition(
       "cloudflare_workers_ai",

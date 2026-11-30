@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { AioSection } from '../../AioSection';
 import { aioPanelClasses } from './AioRightPanel.skin';
+import { useAioPanelSectionLayout } from '../hooks/useAioPanelSectionLayout';
 import AioPresetEditorForm from './AioPresetEditorForm';
 import { AioRightPanelGpuSection } from './AioRightPanelGpuSection';
 import { AioPipelineChip } from '../../AioPipelineChip';
@@ -215,6 +216,8 @@ export default memo(function AioRightPanel({
   const executeBarRef = useRef<HTMLDivElement | null>(null);
   const noir = useThemeStore((s) => s.family === 'noir');
   const skin = aioPanelClasses(noir);
+  const { getSectionStyle, getSectionDragHandle, pcSpecsHidden, togglePcSpecs } =
+    useAioPanelSectionLayout();
 
   /* ── Image collection ── */
   const images = useImageCollectionStore((s) => s.images);
@@ -339,6 +342,8 @@ export default memo(function AioRightPanel({
     <div className="koma-aio-tools">
       {/* ═══════════════════ PIPELINE ═══════════════════ */}
       <AioSection
+        style={getSectionStyle('pipeline')}
+        dragHandle={getSectionDragHandle('pipeline')}
         icon={Zap}
         title={t('dashboard.sections.pipeline')}
         badge={
@@ -571,7 +576,12 @@ export default memo(function AioRightPanel({
 
       {/* ═══════════════════ LANGUAGES ═══════════════════ */}
       {(mode as string) === 'cleaner' ? (
-        <AioSection icon={Languages} title={t('dashboard.sections.languages')}>
+        <AioSection
+          style={getSectionStyle('languages')}
+          dragHandle={getSectionDragHandle('languages')}
+          icon={Languages}
+          title={t('dashboard.sections.languages')}
+        >
           <div className="koma-field">
             <span className="koma-field__label">{t('dashboard.cleaner.ocr.language')}</span>
             <select
@@ -589,7 +599,12 @@ export default memo(function AioRightPanel({
           </div>
         </AioSection>
       ) : (
-        <AioSection icon={Languages} title={t('dashboard.sections.languages')}>
+        <AioSection
+          style={getSectionStyle('languages')}
+          dragHandle={getSectionDragHandle('languages')}
+          icon={Languages}
+          title={t('dashboard.sections.languages')}
+        >
           {/* Language pair */}
           <div className="koma-aio-lang-row">
             <select
@@ -728,10 +743,53 @@ export default memo(function AioRightPanel({
 
       {/* ═══════════════════ MODELS & CONFIG ═══════════════════ */}
       <AioSection
+        style={getSectionStyle('models')}
+        dragHandle={getSectionDragHandle('models')}
         icon={Settings}
         title={t('dashboard.sections.modelsConfig')}
         data-tour="dashboard-aio-stage-config"
       >
+        <section className="koma-aio-pc-specs" aria-label="PC specifications" data-collapsed={pcSpecsHidden}>
+          <div className="koma-aio-pc-specs__head">
+            <strong>PC Specs</strong>
+            <button type="button" onClick={togglePcSpecs}>
+              {pcSpecsHidden ? 'Show Specs' : 'Hide Specs'}
+            </button>
+          </div>
+          {!pcSpecsHidden && (
+            <dl className="koma-aio-pc-specs__grid">
+              <div>
+                <dt>CPU</dt>
+                <dd>{aioDeviceInfo?.cpu_name || 'Not detected'}</dd>
+              </div>
+              <div>
+                <dt>CPU cores / threads</dt>
+                <dd>
+                  {aioDeviceInfo?.cpu_cores ?? '—'} / {aioDeviceInfo?.cpu_threads ?? '—'}
+                </dd>
+              </div>
+              <div>
+                <dt>GPU</dt>
+                <dd>
+                  {aioMiniBackendRuntimeState?.gpuName ||
+                    (aioDeviceInfo?.has_gpu ? aioDeviceInfo.name : 'No dedicated GPU detected')}
+                </dd>
+              </div>
+              <div>
+                <dt>VRAM</dt>
+                <dd>{aioMiniBackendRuntimeState?.vramGb ?? aioDeviceInfo?.vram_gb ?? '—'} GB</dd>
+              </div>
+              <div>
+                <dt>RAM</dt>
+                <dd>{aioDeviceInfo?.ram_total_gb ?? '—'} GB total</dd>
+              </div>
+              <div>
+                <dt>RAM available</dt>
+                <dd>{aioDeviceInfo?.ram_available_gb ?? '—'} GB</dd>
+              </div>
+            </dl>
+          )}
+        </section>
         {aioOptionsLoading && (
           <p className="koma-aio-hint">
             {t('dashboard.aio.config.loadingCatalogs')}
@@ -799,7 +857,11 @@ export default memo(function AioRightPanel({
       </AioSection>
 
       {/* ═══════════════════ PENDING ISSUES ═══════════════════ */}
-      <AioReviewIssuesSection noir={noir} />
+      <AioReviewIssuesSection
+        noir={noir}
+        sectionStyle={getSectionStyle('issues')}
+        dragHandle={getSectionDragHandle('issues')}
+      />
 
       {/* ═══════════════════ MANUAL HINT ═══════════════════ */}
       {subMode === 'manual' && (

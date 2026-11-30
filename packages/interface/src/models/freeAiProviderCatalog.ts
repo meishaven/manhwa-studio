@@ -52,6 +52,7 @@ export interface FreeProviderStageDefinition {
   transport: FreeProviderTransport;
   apiBaseTemplate: string;
   defaultApiBase: string;
+  allowCustomApiBase?: boolean;
   defaultModel: string;
   configFields: FreeProviderConfigField[];
   models: FreeProviderModelDefinition[];

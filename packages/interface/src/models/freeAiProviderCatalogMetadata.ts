@@ -2,6 +2,10 @@ import type { FreeProviderMetadata, FreeProviderStageModelMetadata } from "./fre
 import { ACCESS_BADGE_LABELS, FREE_RESOURCES_SOURCE_URL } from "./freeAiProviderCatalogBuilders";
 
 export const PROVIDER_METADATA: Record<string, FreeProviderMetadata> = {
+  remote_gpu_endpoint: {
+    accessType: "unknown",
+    accessSummary: "Bring your own remote GPU server. There is no bundled free compute or fixed provider quota.",
+  },
   openrouter: {
     accessType: "mixed",
     accessSummary: "Provider with both free and paid models. On the free tier the quota is shared across the free models.",

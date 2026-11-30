@@ -1235,3 +1235,166 @@
   font-size: 11px;
   cursor: pointer;
 }
+/* ── AIO section reorder handle ───────────────────────────────── */
+.koma-aio-section__drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  margin-left: 2px;
+  border-radius: 6px;
+  color: var(--auth-text-muted);
+  cursor: grab;
+  opacity: 0.62;
+  touch-action: none;
+}
+
+.koma-aio-section__drag-handle:hover,
+.koma-aio-section__drag-handle:focus-visible {
+  color: var(--auth-text);
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.koma-aio-section__drag-handle:active {
+  cursor: grabbing;
+}
+/* ── Compact PC specifications panel ───────────────────────────── */
+.koma-aio-pc-specs {
+  border: 1px solid var(--auth-card-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.018);
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.koma-aio-pc-specs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  color: var(--auth-text);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.koma-aio-pc-specs__head button {
+  flex: 0 0 auto;
+  border: 1px solid var(--auth-card-border);
+  border-radius: 6px;
+  padding: 3px 7px;
+  color: var(--auth-text-muted);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.koma-aio-pc-specs__head button:hover {
+  color: var(--auth-text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.koma-aio-pc-specs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 10px;
+  margin: 8px 0 0;
+}
+
+.koma-aio-pc-specs__grid > div {
+  min-width: 0;
+}
+
+.koma-aio-pc-specs__grid dt {
+  color: var(--auth-text-muted);
+  font-size: 8.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.koma-aio-pc-specs__grid dd {
+  margin: 2px 0 0;
+  color: var(--auth-text);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.koma-aio-pc-specs[data-collapsed="true"] {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+/* ── Ordered cloud translation fallbacks ──────────────────────── */
+.koma-aio-llm-fallbacks {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.koma-aio-llm-fallback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.koma-aio-llm-fallback-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--auth-card-border);
+  border-radius: 7px;
+  color: var(--auth-text);
+  font-size: 10px;
+}
+
+.koma-aio-llm-fallback-actions {
+  display: flex;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.koma-aio-llm-fallback-actions button {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--auth-card-border);
+  border-radius: 5px;
+  color: var(--auth-text-muted);
+}
+
+.koma-aio-llm-fallback-actions button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+/* The drag grip is a sibling of the collapse button to avoid nested controls. */
+.koma-aio-section__header-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+}
+
+.koma-aio-section__header-row > .koma-aio-section__header {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.koma-aio-section--open > .koma-aio-section__header-row .koma-aio-section__chevron {
+  transform: rotate(180deg);
+}
+
+.koma-aio-section__drag-handle {
+  align-self: center;
+  margin-right: 8px;
+}
