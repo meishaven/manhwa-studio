@@ -564,11 +564,12 @@ async def run_cached_translation(
             )
             chain_keys = (requested_key, *backup_keys)
             primary_custom_engine = engine
+            registry_resolver = resolve
 
             def resolve_request_chain(model_key: str) -> BaseTranslator:
                 if model_key == requested_key:
                     return primary_custom_engine
-                return resolve(model_key=model_key)
+                return registry_resolver(model_key=model_key)
 
             resolve = resolve_request_chain
             # Route through translate_with_fallback even for a custom primary.
