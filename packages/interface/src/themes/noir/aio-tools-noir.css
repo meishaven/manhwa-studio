@@ -429,3 +429,22 @@
   background: var(--color-ink);
   animation: noir-pulse-ring 1.6s var(--ease-noir) infinite;
 }
+:root[data-theme-family='noir'] .koma-aio-section__drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 1.5rem;
+  color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+  cursor: grab;
+  opacity: 0.7;
+  touch-action: none;
+}
+
+:root[data-theme-family='noir'] .koma-aio-section__drag-handle:hover,
+:root[data-theme-family='noir'] .koma-aio-section__drag-handle:focus-visible {
+  color: var(--color-paper);
+  opacity: 1;
+  background: color-mix(in srgb, var(--color-paper) 8%, transparent);
+}
