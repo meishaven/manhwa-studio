@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo, useRef } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useThemeStore } from '@koma/ui/stores/theme-store';
 import { useShallowStableObject } from '../../../utils/shallowStable';
 import { AioCloudPreviewMount } from './AioCloudPreviewMount';
@@ -25,7 +25,16 @@ import {
   Trash2,
   Zap,
 } from 'lucide-react';
-import { AioSection } from '../../AioSection';
+import { AioSection, type AioSectionDragHandleProps } from '../../AioSection';
+import {
+  AIO_PANEL_SECTION_ORDER_STORAGE_KEY,
+  AIO_PC_SPECS_HIDDEN_STORAGE_KEY,
+  moveAioPanelSection,
+  normalizeAioPanelSectionOrder,
+  parseAioPcSpecsHidden,
+  reorderAioPanelSections,
+  type AioPanelSection,
+} from '../lib/aio-panel-layout';
 import { aioPanelClasses } from './AioRightPanel.skin';
 import AioPresetEditorForm from './AioPresetEditorForm';
 import { AioRightPanelGpuSection } from './AioRightPanelGpuSection';
@@ -215,6 +224,78 @@ export default memo(function AioRightPanel({
   const executeBarRef = useRef<HTMLDivElement | null>(null);
   const noir = useThemeStore((s) => s.family === 'noir');
   const skin = aioPanelClasses(noir);
+  const [aioPanelSectionOrder, setAioPanelSectionOrder] = useState<AioPanelSection[]>(() => {
+    if (typeof window === 'undefined') return normalizeAioPanelSectionOrder(null);
+    try {
+      const saved = window.localStorage.getItem(AIO_PANEL_SECTION_ORDER_STORAGE_KEY);
+      return normalizeAioPanelSectionOrder(saved === null ? null : JSON.parse(saved));
+    } catch {
+      return normalizeAioPanelSectionOrder(null);
+    }
+  });
+  const [pcSpecsHidden, setPcSpecsHidden] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return parseAioPcSpecsHidden(window.localStorage.getItem(AIO_PC_SPECS_HIDDEN_STORAGE_KEY));
+    } catch {
+      return false;
+    }
+  });
+  const [draggedPanelSection, setDraggedPanelSection] = useState<AioPanelSection | null>(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        AIO_PANEL_SECTION_ORDER_STORAGE_KEY,
+        JSON.stringify(aioPanelSectionOrder),
+      );
+    } catch {
+      // Layout preferences are best-effort and must never block the dashboard.
+    }
+  }, [aioPanelSectionOrder]);
+
+  const getSectionStyle = (section: AioPanelSection): React.CSSProperties => ({
+    order: aioPanelSectionOrder.indexOf(section),
+  });
+
+  const getSectionDragHandle = (section: AioPanelSection): AioSectionDragHandleProps => ({
+    label: `Reorder ${section} section`,
+    onDragStart: (event) => {
+      setDraggedPanelSection(section);
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', section);
+    },
+    onDragEnd: () => setDraggedPanelSection(null),
+    onSectionDragOver: (event) => {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+    },
+    onSectionDrop: (event) => {
+      event.preventDefault();
+      const sourceValue = draggedPanelSection ?? event.dataTransfer.getData('text/plain');
+      const validSections: readonly AioPanelSection[] = ['pipeline', 'languages', 'models', 'issues'];
+      if (validSections.includes(sourceValue as AioPanelSection)) {
+        setAioPanelSectionOrder((current) =>
+          reorderAioPanelSections(current, sourceValue as AioPanelSection, section),
+        );
+      }
+      setDraggedPanelSection(null);
+    },
+    onMoveBy: (delta) => {
+      setAioPanelSectionOrder((current) => moveAioPanelSection(current, section, delta));
+    },
+  });
+
+  const togglePcSpecs = (): void => {
+    const nextHidden = !pcSpecsHidden;
+    setPcSpecsHidden(nextHidden);
+    try {
+      window.localStorage.setItem(AIO_PC_SPECS_HIDDEN_STORAGE_KEY, String(nextHidden));
+    } catch {
+      // Keep the current in-memory preference even when storage is unavailable.
+    }
+  };
+
 
   /* ── Image collection ── */
   const images = useImageCollectionStore((s) => s.images);
@@ -339,6 +420,8 @@ export default memo(function AioRightPanel({
     <div className="koma-aio-tools">
       {/* ═══════════════════ PIPELINE ═══════════════════ */}
       <AioSection
+        style={getSectionStyle('pipeline')}
+        dragHandle={getSectionDragHandle('pipeline')}
         icon={Zap}
         title={t('dashboard.sections.pipeline')}
         badge={
@@ -571,7 +654,12 @@ export default memo(function AioRightPanel({
 
       {/* ═══════════════════ LANGUAGES ═══════════════════ */}
       {(mode as string) === 'cleaner' ? (
-        <AioSection icon={Languages} title={t('dashboard.sections.languages')}>
+        <AioSection
+          style={getSectionStyle('languages')}
+          dragHandle={getSectionDragHandle('languages')}
+          icon={Languages}
+          title={t('dashboard.sections.languages')}
+        >
           <div className="koma-field">
             <span className="koma-field__label">{t('dashboard.cleaner.ocr.language')}</span>
             <select
@@ -728,10 +816,53 @@ export default memo(function AioRightPanel({
 
       {/* ═══════════════════ MODELS & CONFIG ═══════════════════ */}
       <AioSection
+        style={getSectionStyle('models')}
+        dragHandle={getSectionDragHandle('models')}
         icon={Settings}
         title={t('dashboard.sections.modelsConfig')}
         data-tour="dashboard-aio-stage-config"
       >
+        <section className="koma-aio-pc-specs" aria-label="PC specifications" data-collapsed={pcSpecsHidden}>
+          <div className="koma-aio-pc-specs__head">
+            <strong>PC Specs</strong>
+            <button type="button" onClick={togglePcSpecs}>
+              {pcSpecsHidden ? 'Show Specs' : 'Hide Specs'}
+            </button>
+          </div>
+          {!pcSpecsHidden && (
+            <dl className="koma-aio-pc-specs__grid">
+              <div>
+                <dt>CPU</dt>
+                <dd>{aioDeviceInfo?.cpu_name || 'Not detected'}</dd>
+              </div>
+              <div>
+                <dt>CPU cores / threads</dt>
+                <dd>
+                  {aioDeviceInfo?.cpu_cores ?? '—'} / {aioDeviceInfo?.cpu_threads ?? '—'}
+                </dd>
+              </div>
+              <div>
+                <dt>GPU</dt>
+                <dd>
+                  {aioMiniBackendRuntimeState?.gpuName ||
+                    (aioDeviceInfo?.has_gpu ? aioDeviceInfo.name : 'No dedicated GPU detected')}
+                </dd>
+              </div>
+              <div>
+                <dt>VRAM</dt>
+                <dd>{aioMiniBackendRuntimeState?.vramGb ?? aioDeviceInfo?.vram_gb ?? '—'} GB</dd>
+              </div>
+              <div>
+                <dt>RAM</dt>
+                <dd>{aioDeviceInfo?.ram_total_gb ?? '—'} GB total</dd>
+              </div>
+              <div>
+                <dt>RAM available</dt>
+                <dd>{aioDeviceInfo?.ram_available_gb ?? '—'} GB</dd>
+              </div>
+            </dl>
+          )}
+        </section>
         {aioOptionsLoading && (
           <p className="koma-aio-hint">
             {t('dashboard.aio.config.loadingCatalogs')}
@@ -799,7 +930,11 @@ export default memo(function AioRightPanel({
       </AioSection>
 
       {/* ═══════════════════ PENDING ISSUES ═══════════════════ */}
-      <AioReviewIssuesSection noir={noir} />
+      <AioReviewIssuesSection
+        noir={noir}
+        sectionStyle={getSectionStyle('issues')}
+        dragHandle={getSectionDragHandle('issues')}
+      />
 
       {/* ═══════════════════ MANUAL HINT ═══════════════════ */}
       {subMode === 'manual' && (
