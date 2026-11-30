@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - fix/1.0.4-discord-ocr-model-memory
+      - work/1.0.5-feature-set
   workflow_dispatch:
 
 permissions:
