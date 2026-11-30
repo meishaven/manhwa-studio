@@ -1261,3 +1261,70 @@
 .koma-aio-section__drag-handle:active {
   cursor: grabbing;
 }
+/* ── Compact PC specifications panel ───────────────────────────── */
+.koma-aio-pc-specs {
+  border: 1px solid var(--auth-card-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.018);
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.koma-aio-pc-specs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  color: var(--auth-text);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.koma-aio-pc-specs__head button {
+  flex: 0 0 auto;
+  border: 1px solid var(--auth-card-border);
+  border-radius: 6px;
+  padding: 3px 7px;
+  color: var(--auth-text-muted);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.koma-aio-pc-specs__head button:hover {
+  color: var(--auth-text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.koma-aio-pc-specs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 10px;
+  margin: 8px 0 0;
+}
+
+.koma-aio-pc-specs__grid > div {
+  min-width: 0;
+}
+
+.koma-aio-pc-specs__grid dt {
+  color: var(--auth-text-muted);
+  font-size: 8.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.koma-aio-pc-specs__grid dd {
+  margin: 2px 0 0;
+  color: var(--auth-text);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.koma-aio-pc-specs[data-collapsed="true"] {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
