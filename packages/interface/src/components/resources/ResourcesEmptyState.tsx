@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Resources Empty State
+   AiAN Studio — Resources Empty State
    Shown when search/filter returns no results
    ============================================================ */
 
