@@ -1,8 +1,8 @@
 [package]
-name = "koma-build-tool"
+name = "aian-release-tool"
 version = "1.0.0"
-description = "KOMA Build Tool — orchestrate builds and deploys"
-authors = ["KOMA Studio"]
+description = "AiAN Release Tool — build and publish controlled desktop artifacts"
+authors = ["AiAN Studio"]
 edition = "2024"
 rust-version = "1.85"
 
