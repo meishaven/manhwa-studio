@@ -6,10 +6,10 @@ use super::url_validation::parse_https_url;
 use super::RUNTIME_ARTIFACTS_ENV_KEYS;
 
 pub(super) const DEFAULT_RUNTIME_ARTIFACTS_URL: &str = if cfg!(dev) {
-    "https://github.com/klaus-2/koma-studio/releases/latest/download/"
+    "https://github.com/meishaven/manhwa-studio/releases/download/runtime-v"
 } else {
     concat!(
-        "https://github.com/klaus-2/koma-studio/releases/download/v",
+        "https://github.com/meishaven/manhwa-studio/releases/download/runtime-v",
         env!("CARGO_PKG_VERSION"),
         "/"
     )
