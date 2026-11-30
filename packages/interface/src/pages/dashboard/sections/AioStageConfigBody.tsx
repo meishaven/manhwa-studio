@@ -392,7 +392,11 @@ export default memo(function AioStageConfigBody({
           />
 
           {showLlmSettingsPanel && (
-            <AioLlmSettingsPanel supportSummary={llmSettingsSupportSummary} />
+            <AioLlmSettingsPanel
+              supportSummary={llmSettingsSupportSummary}
+              fallbackOptions={availableTranslationStageOptions}
+              selectedModelKey={aioStageSelection.getTranslations}
+            />
           )}
         </>
       )}
