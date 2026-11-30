@@ -360,14 +360,10 @@ pub fn list_profiles() -> Vec<ProfileInfo> {
 }
 
 #[tauri::command]
-pub async fn build_msi(
-    app: AppHandle,
-    state: State<'_, AppState>,
-) -> Result<BuildResult, String> {
+pub async fn build_msi(app: AppHandle, state: State<'_, AppState>) -> Result<BuildResult, String> {
     let v2 = &state.config.v2_root;
     let log_dir = format!("{}/logs", tool_root());
-    let (mut log, log_path) =
-        open_log_file(&log_dir, "build-msi").map_err(|e| e.to_string())?;
+    let (mut log, log_path) = open_log_file(&log_dir, "build-msi").map_err(|e| e.to_string())?;
 
     let start = std::time::Instant::now();
     write_log(&mut log, "Starting MSI thin build...");
@@ -597,8 +593,7 @@ pub async fn deploy_landing(
     let config = &state.config;
     require_site_target(config)?;
     let log_dir = format!("{}/logs", tool_root());
-    let (mut log, log_path) =
-        open_log_file(&log_dir, "deploy-site").map_err(|e| e.to_string())?;
+    let (mut log, log_path) = open_log_file(&log_dir, "deploy-site").map_err(|e| e.to_string())?;
     let start = std::time::Instant::now();
     write_log(&mut log, "Starting AiAN site build and publishing...");
 
