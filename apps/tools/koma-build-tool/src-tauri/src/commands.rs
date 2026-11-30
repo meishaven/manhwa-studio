@@ -13,6 +13,8 @@ pub struct BuildConfig {
     pub v2_root: String,
     pub v1_root: String,
     pub landing_dir: String,
+    pub site_host: String,
+    pub site_path: String,
     pub vps_host: String,
     pub vps_user: String,
     pub vps_path: String,
@@ -70,9 +72,43 @@ fn tool_root() -> String {
         .unwrap_or_else(|| ".".to_string())
 }
 
+fn is_safe_remote_host(value: &str) -> bool {
+    !value.is_empty()
+        && value.len() <= 253
+        && value.chars().all(|ch| ch.is_ascii_alphanumeric() || ch == '.' || ch == '-')
+        && !value.starts_with('.')
+        && !value.ends_with('.')
+        && !value.contains("..")
+}
+
+fn is_safe_remote_path(value: &str) -> bool {
+    value.starts_with('/')
+        && value.len() > 1
+        && value.chars().all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '/' | '-' | '_' | '.'))
+        && !value.split('/').any(|segment| segment == "." || segment == "..")
+        && !value.contains("//")
+}
+
+fn require_artifact_target(config: &BuildConfig) -> Result<(), String> {
+    if !is_safe_remote_host(&config.vps_host) || !is_safe_remote_path(&config.vps_path) {
+        return Err("Configure AIAN_DEPLOY_HOST and a safe absolute AIAN_DEPLOY_ROOT before publishing artifacts.".into());
+    }
+    Ok(())
+}
+
+fn require_site_target(config: &BuildConfig) -> Result<(), String> {
+    if !is_safe_remote_host(&config.vps_host)
+        || !is_safe_remote_path(&config.site_path)
+        || !is_safe_remote_host(&config.site_host)
+    {
+        return Err("Configure AIAN_DEPLOY_HOST, AIAN_SITE_HOST and a safe absolute AIAN_SITE_DEPLOY_PATH before deploying the site.".into());
+    }
+    Ok(())
+}
+
 impl BuildConfig {
     pub fn default_from_env() -> Self {
-        // Monorepo: this tool lives at <repo>/apps/tools/koma-build-tool.
+        // Monorepo: this tool lives at <repo>/apps/tools/aian-release-tool.
         let tool_dir = tool_root();
         let repo_root = Path::new(&tool_dir)
             .ancestors()
@@ -83,17 +119,19 @@ impl BuildConfig {
         let v2_root = format!("{}/apps/tauri", repo_root);
         let v1_root = format!("{}/apps/electron", repo_root);
 
-        let landing_dir = std::env::var("KOMA_LANDING_DIR")
+        let landing_dir = std::env::var("AIAN_SITE_SOURCE_DIR")
             .unwrap_or_else(|_| format!("{}/apps/landing", repo_root));
 
         Self {
             v2_root,
             v1_root,
             landing_dir,
-            vps_host: std::env::var("KOMA_VPS_HOST").unwrap_or_default(),
-            vps_user: std::env::var("KOMA_VPS_USER").unwrap_or_else(|_| "ubuntu".into()),
-            vps_path: std::env::var("KOMA_VPS_PATH").unwrap_or_else(|_| "/var/www/koma-updates".into()),
-            ssh_key: std::env::var("KOMA_VPS_SSH_KEY").unwrap_or_else(|_| format!("{}/.ssh/id_ed25519", std::env::var("HOME").or(std::env::var("USERPROFILE")).unwrap_or_else(|_| ".".into()))),
+            site_host: std::env::var("AIAN_SITE_HOST").unwrap_or_default(),
+            site_path: std::env::var("AIAN_SITE_DEPLOY_PATH").unwrap_or_default(),
+            vps_host: std::env::var("AIAN_DEPLOY_HOST").unwrap_or_default(),
+            vps_user: std::env::var("AIAN_DEPLOY_USER").unwrap_or_else(|_| "ubuntu".into()),
+            vps_path: std::env::var("AIAN_DEPLOY_ROOT").unwrap_or_default(),
+            ssh_key: std::env::var("AIAN_DEPLOY_SSH_KEY").unwrap_or_else(|_| format!("{}/.ssh/id_ed25519", std::env::var("HOME").or(std::env::var("USERPROFILE")).unwrap_or_else(|_| ".".into()))),
             version: std::env::var("BUILD_VERSION").unwrap_or_else(|_| "2.0.0-alpha.3".into()),
             channel: std::env::var("UPDATE_CHANNEL").unwrap_or_else(|_| "beta".into()),
         }
@@ -271,64 +309,24 @@ pub async fn build_msi(app: AppHandle, state: State<'_, AppState>) -> Result<Bui
 #[tauri::command]
 pub async fn build_update(app: AppHandle, state: State<'_, AppState>) -> Result<BuildResult, String> {
     let v2 = &state.config.v2_root;
-    let config = &state.config;
     let log_dir = format!("{}/logs", tool_root());
-    let (mut log, log_path) = open_log_file(&log_dir, "build-update").map_err(|e| e.to_string())?;
-
+    let (mut log, log_path) = open_log_file(&log_dir, "build-release").map_err(|e| e.to_string())?;
     let start = std::time::Instant::now();
-    write_log(&mut log, "Starting release build...");
-
-    let _ = app.emit("build-progress", ProgressEvent {
-        phase: "Release Build".into(),
-        message: "Building release...".into(),
-        pct: 5.0, is_warn: false, is_error: false,
-    });
+    write_log(&mut log, "Starting local desktop release build...");
 
     run_command(
         &app, &mut log, "bun", &["run", "release:win"],
-        v2, "Release Build", 0.60, 5.0,
+        v2, "Desktop Release Build", 1.0, 0.0,
     )?;
 
-    // Upload to VPS
-    let _ = app.emit("build-progress", ProgressEvent {
-        phase: "Upload".into(),
-        message: "Uploading to VPS...".into(),
-        pct: 85.0, is_warn: false, is_error: false,
-    });
-
-    let channel = &config.channel;
-    let version = &config.version;
-    let result = run_command(
-        &app, &mut log, "node", &[
-            "scripts/test-v2-roundtrip-vps.mjs",
-            "--version", version,
-            "--channel", channel,
-        ],
-        v2, "VPS Upload", 0.15, 85.0,
-    );
-
-    match result {
-        Ok(_) => {
-            write_log(&mut log, "Update build + deploy SUCCESS");
-            let dur = start.elapsed().as_secs();
-            Ok(BuildResult {
-                success: true,
-                summary: format!("Update built and deployed in {}s", dur),
-                log_path: log_path.to_string_lossy().to_string(),
-                duration_secs: dur,
-            })
-        }
-        Err(e) => {
-            write_log(&mut log, &format!("Update build OK but deploy FAILED: {}", e));
-            let dur = start.elapsed().as_secs();
-            Ok(BuildResult {
-                success: true,
-                summary: format!("Update built ({}s) but deploy skipped/failed", dur),
-                log_path: log_path.to_string_lossy().to_string(),
-                duration_secs: dur,
-            })
-        }
-    }
+    let dur = start.elapsed().as_secs();
+    write_log(&mut log, "Release build completed locally. No remote endpoint was contacted.");
+    Ok(BuildResult {
+        success: true,
+        summary: format!("Desktop release built locally in {}s; publishing is configured separately.", dur),
+        log_path: log_path.to_string_lossy().to_string(),
+        duration_secs: dur,
+    })
 }
 
 #[tauri::command]
@@ -386,48 +384,35 @@ pub async fn build_artifacts(
 pub async fn deploy_artifacts(app: AppHandle, state: State<'_, AppState>) -> Result<BuildResult, String> {
     let v2 = &state.config.v2_root;
     let config = &state.config;
+    require_artifact_target(config)?;
     let log_dir = format!("{}/logs", tool_root());
     let (mut log, log_path) = open_log_file(&log_dir, "deploy-artifacts").map_err(|e| e.to_string())?;
-
     let start = std::time::Instant::now();
-    write_log(&mut log, "Starting artifacts deploy to VPS...");
+    write_log(&mut log, "Starting AiAN runtime artifact publishing...");
 
-    // scp latest.json
     let artifacts_dir = format!("{}/release-desktop/mini-backend-artifacts", v2);
     let ssh_target = format!("{}@{}", config.vps_user, config.vps_host);
-    let remote_dir = format!("/var/www/koma-updates/{}/mini-backend-artifacts", config.channel);
+    let remote_root = config.vps_path.trim_end_matches('/');
+    let remote_dir = format!("{}/{}/mini-backend-artifacts", remote_root, config.channel);
 
-    // Create remote dir
-    let _ = run_command(
-        &app, &mut log, "ssh", &[
-            &ssh_target,
-            &format!("mkdir -p {}", remote_dir),
-        ],
-        v2, "Create remote dir", 0.05, 0.0,
-    );
+    run_command(
+        &app, &mut log, "ssh", &[&ssh_target, &format!("mkdir -p {}", remote_dir)],
+        v2, "Create remote directory", 0.1, 0.0,
+    )?;
+    run_command(
+        &app, &mut log, "scp", &[&format!("{}/latest.json", artifacts_dir), &format!("{}:{}", ssh_target, remote_dir)],
+        v2, "Upload runtime manifest", 0.1, 10.0,
+    )?;
+    run_command(
+        &app, &mut log, "scp", &[&format!("{}/mini-backend-runtime-*.zip", artifacts_dir), &format!("{}:{}", ssh_target, remote_dir)],
+        v2, "Upload runtime profiles", 0.8, 20.0,
+    )?;
 
-    // Send zips
-    let _ = run_command(
-        &app, &mut log, "scp", &[
-            &format!("{}/latest.json", artifacts_dir),
-            &format!("{}:{}", ssh_target, remote_dir),
-        ],
-        v2, "Upload latest.json", 0.05, 5.0,
-    );
-
-    let _ = run_command(
-        &app, &mut log, "scp", &[
-            &format!("{}/mini-backend-runtime-*.zip", artifacts_dir),
-            &format!("{}:{}", ssh_target, remote_dir),
-        ],
-        v2, "Upload profiles", 0.80, 10.0,
-    );
-
-    write_log(&mut log, "Artifacts deploy SUCCESS");
+    write_log(&mut log, "AiAN runtime artifact publishing completed.");
     let dur = start.elapsed().as_secs();
     Ok(BuildResult {
         success: true,
-        summary: format!("Artifacts deployed in {}s", dur),
+        summary: format!("Runtime artifacts published in {}s.", dur),
         log_path: log_path.to_string_lossy().to_string(),
         duration_secs: dur,
     })
@@ -436,77 +421,59 @@ pub async fn deploy_artifacts(app: AppHandle, state: State<'_, AppState>) -> Res
 #[tauri::command]
 pub async fn deploy_landing(app: AppHandle, state: State<'_, AppState>) -> Result<BuildResult, String> {
     let config = &state.config;
-    let log_dir = format!("{}/koma-build-tool/logs", config.v2_root);
-    let (mut log, log_path) = open_log_file(&log_dir, "deploy-landing").map_err(|e| e.to_string())?;
-
+    require_site_target(config)?;
+    let log_dir = format!("{}/logs", tool_root());
+    let (mut log, log_path) = open_log_file(&log_dir, "deploy-site").map_err(|e| e.to_string())?;
     let start = std::time::Instant::now();
-    write_log(&mut log, "Starting koma-landing build + deploy...");
-
-    // Step 1: build landing
-    let _ = app.emit("build-progress", ProgressEvent {
-        phase: "Landing Build".into(),
-        message: "Building koma-landing (bun run build)...".into(),
-        pct: 5.0, is_warn: false, is_error: false,
-    });
-
-    // bun is a single binary available on PATH; it handles both
-    // development and production builds without shell wrappers.
-    let build_result = run_command(
-        &app, &mut log, "bun", &["run", "build"],
-        &config.landing_dir, "Landing Build", 0.40, 5.0,
-    );
-    build_result?;
-
-    // Step 2: tar the out/ directory
-    let _ = app.emit("build-progress", ProgressEvent {
-        phase: "Landing Deploy".into(),
-        message: "Packing and uploading...".into(),
-        pct: 50.0, is_warn: false, is_error: false,
-    });
-
-    let out_dir = format!("{}/out", config.landing_dir);
-    let tmp_tar = format!("/tmp/koma-landing-deploy-{}.tar", uuid::Uuid::new_v4().to_string().split('-').next().unwrap_or("x"));
+    write_log(&mut log, "Starting AiAN site build and publishing...");
 
     run_command(
-        &app, &mut log, "tar", &["-cf", &tmp_tar, "-C", &out_dir, "."],
-        &config.landing_dir, "Pack", 0.10, 50.0,
+        &app, &mut log, "bun", &["run", "build"],
+        &config.landing_dir, "Site Build", 0.4, 5.0,
     )?;
 
-    // Step 3: scp to VPS
+    let out_dir = format!("{}/out", config.landing_dir);
+    let tmp_tar = format!("/tmp/aian-site-deploy-{}.tar", uuid::Uuid::new_v4().to_string().split('-').next().unwrap_or("x"));
+    run_command(
+        &app, &mut log, "tar", &["-cf", &tmp_tar, "-C", &out_dir, "."],
+        &config.landing_dir, "Pack Site", 0.1, 45.0,
+    )?;
+
     let ssh_target = format!("{}@{}", config.vps_user, config.vps_host);
     run_command(
         &app, &mut log, "scp", &[&tmp_tar, &format!("{}:{}", ssh_target, tmp_tar)],
-        &config.landing_dir, "SCP Upload", 0.20, 60.0,
+        &config.landing_dir, "Upload Site Archive", 0.2, 60.0,
     )?;
 
-    // Step 4: ssh extract + replace
+    let remote_path = config.site_path.trim_end_matches('/');
     let remote_cmd = format!(
-        "sudo rm -rf /var/www/koma-studio.site && \
-         sudo mkdir -p /var/www/koma-studio.site && \
-         sudo tar -xf {} -C /var/www/koma-studio.site && \
-         sudo chown -R www-data:www-data /var/www/koma-studio.site && \
-         sudo rm -f {}",
-        tmp_tar, tmp_tar
+        "sudo mkdir -p {path} && \
+         sudo find {path} -mindepth 1 -maxdepth 1 -exec rm -rf -- {{}} + && \
+         sudo tar -xf {archive} -C {path} && \
+         sudo chown -R www-data:www-data {path} && \
+         sudo rm -f {archive}",
+        path = remote_path,
+        archive = tmp_tar
     );
     run_command(
         &app, &mut log, "ssh", &[&ssh_target, &remote_cmd],
-        &config.landing_dir, "SSH Extract", 0.15, 80.0,
+        &config.landing_dir, "Publish Site", 0.2, 80.0,
     )?;
 
-    // Step 5: verify
+    let verify_cmd = format!(
+        "curl -sI http://127.0.0.1/ -H 'Host: {}' | head -5",
+        config.site_host
+    );
     let _ = run_command(
-        &app, &mut log, "ssh", &[
-            &ssh_target,
-            "curl -sI http://127.0.0.1/ -H 'Host: koma-studio.site' | head -5",
-        ],
-        &config.landing_dir, "Verify", 0.05, 95.0,
+        &app, &mut log, "ssh", &[&ssh_target, &verify_cmd],
+        &config.landing_dir, "Verify Site", 0.1, 95.0,
     );
 
-    write_log(&mut log, "Landing deploy SUCCESS");
+    write_log(&mut log, "AiAN site publishing completed.");
     let dur = start.elapsed().as_secs();
     Ok(BuildResult {
         success: true,
-        summary: format!("Landing built and deployed in {}s", dur),
+        summary: format!("AiAN site built and published in {}s.", dur),
         log_path: log_path.to_string_lossy().to_string(),
         duration_secs: dur,
     })
@@ -515,12 +482,11 @@ pub async fn deploy_landing(app: AppHandle, state: State<'_, AppState>) -> Resul
 #[tauri::command]
 pub async fn get_vps_status(state: State<'_, AppState>) -> Result<VpsStatus, String> {
     let config = &state.config;
+    require_artifact_target(config)?;
     let ssh_target = format!("{}@{}", config.vps_user, config.vps_host);
+    let df_command = format!("df -h {} | tail -1 | awk '{{print $2,$3,$4,$5}}'", config.vps_path);
     let output = Command::new("ssh")
-        .args([
-            &ssh_target,
-            r#"df -h /mnt/teste50gb | tail -1 | awk '{print $2,$3,$4,$5}'"#,
-        ])
+        .args([&ssh_target, &df_command])
         .output()
         .map_err(|e| format!("SSH error: {}", e))?;
 
