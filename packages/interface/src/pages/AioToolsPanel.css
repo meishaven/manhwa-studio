@@ -1375,3 +1375,26 @@
   opacity: 0.3;
   cursor: not-allowed;
 }
+/* The drag grip is a sibling of the collapse button to avoid nested controls. */
+.koma-aio-section__header-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+}
+
+.koma-aio-section__header-row > .koma-aio-section__header {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.koma-aio-section--open > .koma-aio-section__header-row .koma-aio-section__chevron {
+  transform: rotate(180deg);
+}
+
+.koma-aio-section__drag-handle {
+  align-self: center;
+  margin-right: 8px;
+}
