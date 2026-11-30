@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Theme Store
+   AiAN Studio — Theme Store
    Theme family (classic | noir) × dark/light mode,
    localStorage persistence
    ============================================================ */
@@ -12,6 +12,7 @@ import { DEFAULT_THEME_FAMILY } from '../themes/registry';
 export type KomaTheme = 'dark' | 'light';
 export type KomaThemeFamily = 'classic' | 'noir';
 
+// Keep the legacy key so existing installations retain their saved theme mode.
 const THEME_STORAGE_KEY = 'koma_theme';
 const THEME_STORAGE_VERSION = 3;
 
