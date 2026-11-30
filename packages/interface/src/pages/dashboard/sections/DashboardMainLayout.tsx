@@ -4,6 +4,7 @@ import { memoLoad } from '../../../utils/lazyModule';
 import { AlertTriangle } from 'lucide-react';
 
 import KomaTopbar from '../../KomaTopbar.tsx';
+import AianLibraryHome from './AianLibraryHome';
 import DashboardMobileBackdrop from '../../../components/dashboard/DashboardMobileBackdrop';
 import DashboardRightSidebar from '../../../components/dashboard/DashboardRightSidebar';
 import DashboardLazyFallback from '../../../components/dashboard/DashboardLazyFallback';
@@ -885,7 +886,7 @@ export default memo(function DashboardMainLayout({
   const setEnhanceModelId = useEnhanceStore((s) => s.setEnhanceModelId);
 
   return (
-    <div className="koma-dash">
+    <div className={images.length === 0 ? "koma-dash aian-library-empty" : "koma-dash"}>
       <div className="koma-dash__bg" aria-hidden="true" />
       <div className="koma-dash__halftone" aria-hidden="true" />
 
@@ -900,6 +901,7 @@ export default memo(function DashboardMainLayout({
       />
 
       {/* ═══════════ LEFT SIDEBAR ═══════════ */}
+      {images.length > 0 && (
       <ImageCollectionSidebar
         mobileSidebarOpen={mobileSidebarOpen}
         isCompactViewport={isCompactViewport}
@@ -921,9 +923,11 @@ export default memo(function DashboardMainLayout({
         forwardAioPipelineForImage={forwardAioPipelineForImage}
         removeImage={removeImage}
       />
+      )}
 
       {/* ═══════════ CENTER STAGE ═══════════ */}
       <main className="koma-dash__main">
+        {images.length > 0 && (
         <KomaTopbar
           mode={mode}
           onModeChange={handleModeChange}
@@ -1018,7 +1022,19 @@ export default memo(function DashboardMainLayout({
           onOpenShortcuts={openShortcutCenter}
           shortcutModalOpen={shortcutCenterOpen}
         />
+        )}
 
+        {images.length === 0 ? (
+          <AianLibraryHome
+            getRootProps={getRootProps}
+            getInputProps={getInputProps}
+            isDragActive={isDragActive}
+            onDrop={onDrop}
+            onImportWorkspace={handleImportWorkspaceFile}
+            onOpenSettings={onOpenSettings}
+          />
+        ) : (
+          <>
         {/* Email verify banner */}
         {emailVerificationRequired && (
           <div className="koma-alert koma-alert--amber">
@@ -1115,8 +1131,11 @@ export default memo(function DashboardMainLayout({
           projectWebsiteUrl={projectWebsiteUrl}
           runtimeExecutionNotice={runtimeExecutionNotice} openSettingsOnRuntimeTab={openSettingsOnRuntimeTab}
         />
+          </>
+        )}
       </main>
 
+      {images.length > 0 && (
       <ManualToolsDockSection
         manualDockVisible={manualDockVisible}
         manualDockRightOffset={manualDockRightOffset}
@@ -1150,8 +1169,10 @@ export default memo(function DashboardMainLayout({
         activeHasManualPaintLayer={activeHasManualPaintLayer}
         activeHasManualEdits={activeHasManualEdits}
       />
+      )}
 
       {/* ═══════════ RIGHT TOOLS ═══════════ */}
+      {images.length > 0 && (
       <DashboardRightSidebar
         mobileToolsOpen={mobileToolsOpen}
         isCompactViewport={isCompactViewport}
@@ -1357,6 +1378,62 @@ export default memo(function DashboardMainLayout({
           setStatusMessage={setStatusMessage}
         />
       </DashboardRightSidebar>
+
+      <DashboardOverlays
+        shortcutCenterOpen={shortcutCenterOpen}
+        keyboardShortcutConfig={keyboardShortcutConfig}
+        handleKeyboardShortcutConfigChange={handleKeyboardShortcutConfigChange}
+        closeShortcutCenter={closeShortcutCenter}
+        bugReportModalOpen={bugReportModalOpen}
+        setBugReportModalOpen={setBugReportModalOpen}
+        mode={mode}
+        statusMessage={statusMessage}
+        userEmail={authUser?.email ?? user.email}
+      />
+      <DashboardModelManagers
+        activeModelManagerStage={activeModelManagerStage}
+        aioSrcLang={aioSrcLang}
+        aioStageSelection={aioStageSelection}
+        aioStageOptions={aioStageOptions}
+        aioOcrStageOptions={ocrStageOptionsForSelect}
+        translationFreeProviderManagerSection={
+          translationFreeProviderManagerSection
+        }
+        ocrFreeProviderManagerSection={ocrFreeProviderManagerSection}
+        translationCustomProfilesManagerSection={
+          translationCustomProfilesManagerSection
+        }
+        ocrCustomProfilesManagerSection={ocrCustomProfilesManagerSection}
+        closeModelManagerForStage={closeModelManagerForStage}
+        setModelModalLanguageFilter={setModelModalLanguageFilter}
+        installTranslationModel={installTranslationModel}
+        updateTranslationModel={updateTranslationModel}
+        uninstallTranslationModel={uninstallTranslationModel}
+        retryTranslationModel={retryTranslationModel}
+        cancelTranslationModel={cancelTranslationModel}
+        installAllTranslationModels={installAllTranslationModels}
+        cancelAllTranslationModels={cancelAllTranslationModels}
+        checkModelUpdatesNow={checkModelUpdatesNow}
+        setAioStageSelection={setAioStageSelection}
+        selectAioRecognizeTextModel={selectAioRecognizeTextModel}
+        setStatusMessage={setStatusMessage}
+        enhanceModelManagerOpen={enhanceModelManagerOpen}
+        setEnhanceModelManagerOpen={setEnhanceModelManagerOpen}
+        enhanceModelId={enhanceModelId}
+        setEnhanceModelId={setEnhanceModelId}
+        importOnnxModelFromStorage={importOnnxModelFromStorage}
+        refreshModelState={refreshModelState}
+      />
+      <CleanerAiRecognizeTextModelManagerModal
+        freeProviderSection={cleanerAiFreeProviderManagerSection}
+        customProfilesSection={cleanerAiCustomProfilesManagerSection}
+        defaultLanguageFilter={modelModalLanguageFilter || aioSrcLang}
+        selectCleanerAiModel={selectCleanerAiModel}
+      />
+    </div>
+  );
+});
+      )}debar>
 
       <DashboardOverlays
         shortcutCenterOpen={shortcutCenterOpen}
