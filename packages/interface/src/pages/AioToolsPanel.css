@@ -1328,3 +1328,50 @@
   padding-top: 5px;
   padding-bottom: 5px;
 }
+/* ── Ordered cloud translation fallbacks ──────────────────────── */
+.koma-aio-llm-fallbacks {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.koma-aio-llm-fallback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.koma-aio-llm-fallback-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--auth-card-border);
+  border-radius: 7px;
+  color: var(--auth-text);
+  font-size: 10px;
+}
+
+.koma-aio-llm-fallback-actions {
+  display: flex;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.koma-aio-llm-fallback-actions button {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--auth-card-border);
+  border-radius: 5px;
+  color: var(--auth-text-muted);
+}
+
+.koma-aio-llm-fallback-actions button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
