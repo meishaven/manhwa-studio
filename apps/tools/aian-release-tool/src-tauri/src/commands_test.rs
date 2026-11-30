@@ -124,8 +124,8 @@ fn test_default_config_has_defaults() {
 
 #[test]
 fn test_default_config_fallback() {
-    // Previous test sets env vars; they persist for same-process test execution.
-    // This test verifies BuildConfig::default_from_env picks up whatever is set.
+    // Environment overrides may be present or absent depending on the runner.
+    // The configuration loader must accept only safe optional destinations.
     let config = BuildConfig::default_from_env();
 
     // Env was set in test_default_config_has_defaults, so values reflect that.
