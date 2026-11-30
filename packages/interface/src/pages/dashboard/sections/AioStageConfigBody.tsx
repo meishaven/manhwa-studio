@@ -396,6 +396,8 @@ export default memo(function AioStageConfigBody({
               supportSummary={llmSettingsSupportSummary}
               fallbackOptions={availableTranslationStageOptions}
               selectedModelKey={aioStageSelection.getTranslations}
+              ocrFallbackOptions={availableOcrStageOptions}
+              selectedOcrModelKey={aioStageSelection.recognizeText}
             />
           )}
         </>
