@@ -1,9 +1,9 @@
-# KŌMA Studio — Landing Page
+# AiAN Studio — Landing Page
 
-Marketing website for [**KŌMA Studio**](https://github.com/klaus-2/koma-studio), deployed at
+Marketing website for [**AiAN Studio**](https://github.com/klaus-2/koma-studio), deployed at
 [koma-studio.site](https://koma-studio.site/).
 
-KŌMA Studio is a **free and open-source (MIT)** scanlation studio for manga, manhwa, and comics.
+AiAN Studio is a **free and open-source (MIT)** scanlation studio for manga, manhwa, and comics.
 This site is the project's public front page: what the app does, how the workflow fits together,
 how it compares with the alternatives, and how to contribute.
 
@@ -50,4 +50,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
-[MIT](./LICENSE) © KŌMA Studio
+[MIT](./LICENSE) © AiAN Studio
