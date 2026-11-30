@@ -1,5 +1,5 @@
 {
-  "name": "@koma/build-tool",
+  "name": "@aian/release-tool",
   "private": true,
   "version": "1.0.0",
   "type": "module",
