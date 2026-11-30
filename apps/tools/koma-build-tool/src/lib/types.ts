@@ -20,6 +20,8 @@ interface BuildConfig {
   v2_root: string;
   v1_root: string;
   landing_dir: string;
+  site_host: string;
+  site_path: string;
   vps_host: string;
   vps_user: string;
   vps_path: string;
