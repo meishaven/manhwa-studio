@@ -19,6 +19,8 @@ export interface LlmRequestSettings {
   translation_notes_enabled: boolean;
   neighbor_image_context_enabled: boolean;
   translation_memory_enabled: boolean;
+  /** Ordered backup translation model keys; tried only after retryable provider failures. */
+  translation_fallback_chain: string[];
   glossary: GlossaryTerm[];
 }
 
@@ -111,6 +113,7 @@ export const DEFAULT_LLM_REQUEST_SETTINGS: LlmRequestSettings = {
   translation_notes_enabled: true,
   neighbor_image_context_enabled: false,
   translation_memory_enabled: false,
+  translation_fallback_chain: [],
   glossary: [],
 };
 
@@ -811,6 +814,13 @@ export const clampLlmRequestSettings = (
     neighbor_image_context_enabled:
       source.neighbor_image_context_enabled === true,
     translation_memory_enabled: source.translation_memory_enabled === true,
+    translation_fallback_chain: Array.isArray(source.translation_fallback_chain)
+      ? source.translation_fallback_chain
+          .filter((value): value is string => typeof value === 'string')
+          .map((value) => value.trim())
+          .filter((value, index, values) => value.length > 0 && values.indexOf(value) === index)
+          .slice(0, 4)
+      : [],
     glossary: clampGlossary(source.glossary),
   };
 };
