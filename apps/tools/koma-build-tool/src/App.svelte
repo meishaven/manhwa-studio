@@ -32,13 +32,13 @@
   <!-- HEADER -->
   <header class="glass flex items-center justify-between border-b border-white/5 px-6 py-3">
     <div class="flex items-center gap-4">
-      <div class="stamp">KBT</div>
+      <div class="stamp">AIA</div>
       <div>
         <h1 class="font-display text-sm font-black uppercase tracking-tight text-paper">
-          KOMA Build Tool
+          AiAN Release Tool
         </h1>
         <p class="font-mono text-[10px] uppercase tracking-widest text-paper-dim">
-          v1.0.0 // editorial manga noir
+          v1.0.0 // desktop release utility
         </p>
       </div>
     </div>
@@ -76,7 +76,7 @@
       {/each}
       <div class="mt-auto border-t border-white/5 pt-3">
         <p class="px-3 font-mono text-[9px] uppercase tracking-widest text-paper-dim/40">
-          // KOMA Studio
+          // AiAN Studio
         </p>
       </div>
     </nav>
