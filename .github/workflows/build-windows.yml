@@ -6,6 +6,7 @@ on:
       - main
       - fix/1.0.4-discord-ocr-model-memory
       - work/1.0.5-feature-set
+      - work/1.0.6-aian-independent-redesign
   workflow_dispatch:
 
 permissions:
