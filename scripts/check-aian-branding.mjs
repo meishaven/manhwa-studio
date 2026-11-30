@@ -69,7 +69,7 @@ for (const file of files) {
 
 if (violations.length) {
   for (const item of violations) {
-    console.error(`::error file=${item.file},line=${item.line}::${item.label}: ${item.match}`);
+    console.error(`${item.file}:${item.line}: ${item.label}: ${item.match}`);
   }
   console.error(`AiAN identity check failed with ${violations.length} inherited public reference(s).`);
   process.exit(1);
