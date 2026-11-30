@@ -108,12 +108,14 @@ export const createTranslationStage = (
     defaultParams?: Record<string, string>;
     allowCustomModelInput?: boolean;
     modelInputPlaceholder?: string;
+    allowCustomApiBase?: boolean;
   },
 ): FreeProviderStageDefinition => ({
   stage: "translation",
   requiresUserApiKey,
   transport: options?.transport ?? "openai_compatible",
   apiBaseTemplate,
+  allowCustomApiBase: options?.allowCustomApiBase ?? false,
   defaultApiBase: resolveProviderApiBase(
     apiBaseTemplate,
     options?.defaultParams ?? {},
