@@ -14,8 +14,6 @@ import { LegalInlineLinks } from "./components/legal/LegalInlineLinks";
 import { getLegalDocumentIdForRoute, isLegalRoutePath } from "./legal/navigation";
 import { UpdateToast } from "./components/updater/UpdateToast";
 import { RuntimeStartupToast } from "./components/runtime/RuntimeStartupToast";
-import { CustomCursor } from "./components/CustomCursor";
-import { useCustomCursor } from "./hooks/useCustomCursor";
 import { SessionTimeout } from "@koma/auth/SessionTimeout";
 import { PageTransition } from "./components/PageTransition";
 import { usePageTransition } from "./hooks/usePageTransition";
@@ -530,7 +528,6 @@ const AppShell = () => {
 };
 
 const App = () => {
-  const { enabled: customCursorEnabled } = useCustomCursor();
   const economicHidden = useEconomicUiStore((state) => state.hidden);
   const aioRunning = useAioPipelineStore((s) => s.aioExecutionStatus !== null);
 
@@ -541,7 +538,6 @@ const App = () => {
       <MotionConfig reducedMotion={economicHidden || aioRunning ? "always" : "never"}>
         <UpdaterProvider>
           <AuthProvider>
-            {customCursorEnabled ? <CustomCursor /> : null}
             <AppShell />
           </AuthProvider>
         </UpdaterProvider>
