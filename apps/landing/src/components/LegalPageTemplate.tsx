@@ -1,149 +1,100 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PRIVACY, TERMS, type LegalDocument } from "@/content/legal";
+
+const REPOSITORY = "https://github.com/meishaven/manhwa-studio";
 
 const siblingDocument = (doc: LegalDocument): LegalDocument =>
   doc.slug === "terms-of-service" ? PRIVACY : TERMS;
+
+function BrandMark() {
+  return (
+    <span className="grid h-9 w-9 place-items-center rounded-xl border border-jade/35 bg-jade/10 text-jade font-bold">
+      A
+    </span>
+  );
+}
 
 export default function LegalPageTemplate({ doc }: { doc: LegalDocument }) {
   const sibling = siblingDocument(doc);
 
   return (
-    <>
-      <a
-        href="#legal-document"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-crimson focus:px-4 focus:py-2 focus:font-[family-name:var(--font-mono)] focus:text-[11px] focus:uppercase focus:tracking-widest focus:text-ink"
-      >
-        Skip to document
-      </a>
-      <Navbar />
-      <main id="legal-document" className="min-h-screen bg-ink">
-        <section className="border-b border-paper/10 pt-32 pb-16">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="kicker mb-5">Legal</div>
-            <h1 className="max-w-4xl text-4xl font-black uppercase leading-[0.95] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-              {doc.title}
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-paper">
-              {doc.lead}
-            </p>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-paper/60">
-              {doc.scopeNote}
-            </p>
-            <p className="mt-6 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.15em] text-paper/60 sm:text-xs sm:tracking-[0.25em]">
-              {`${doc.version} · Effective ${doc.effectiveDate}`}
-            </p>
+    <main className="min-h-screen bg-ink text-paper">
+      <header className="border-b border-line">
+        <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-5 sm:px-8">
+          <Link href="/" className="flex items-center gap-3 font-semibold" aria-label="AiAN Studio home">
+            <BrandMark />
+            <span>AiAN <strong className="text-jade">Studio</strong></span>
+          </Link>
+          <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-paper">
+            <ArrowLeft size={15}/> Home
+          </Link>
+        </div>
+      </header>
+
+      <section className="border-b border-line bg-[#151c1f]">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[.18em] text-jade">Project information</p>
+          <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-[-.04em] sm:text-5xl">{doc.title}</h1>
+          <p className="mt-5 max-w-3xl text-base leading-7 text-muted">{doc.lead}</p>
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">{doc.scopeNote}</p>
+          <p className="mt-6 text-xs text-copper">{doc.version} · Effective {doc.effectiveDate}</p>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="space-y-5">
+          {doc.sections.map((section) => (
+            <article key={section.id} id={section.id} className="scroll-mt-24 rounded-xl border border-line bg-[#151c1f] p-6 sm:p-8">
+              <h2 className="text-xl font-semibold tracking-tight">{section.title}</h2>
+              {section.paragraphs.map((paragraph, index) => (
+                <p key={index} className="mt-4 text-sm leading-7 text-muted">{paragraph}</p>
+              ))}
+              {section.bullets && (
+                <ul className="mt-4 space-y-3">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-3 text-sm leading-6 text-muted">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-jade"/>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <aside className="self-start space-y-4 lg:sticky lg:top-8">
+          <nav aria-label="Document contents" className="rounded-xl border border-line bg-[#151c1f] p-5">
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-jade">On this page</p>
+            <ol className="mt-4 space-y-2">
+              {doc.sections.map((section, index) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`} className="block rounded-md px-2 py-2 text-xs leading-5 text-muted transition hover:bg-white/[.04] hover:text-paper">
+                    <span className="mr-2 text-copper">{String(index + 1).padStart(2, "0")}</span>{section.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <nav aria-label="Other project information" className="rounded-xl border border-line bg-[#151c1f] p-5">
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-copper">Related</p>
+            <Link href={`/${sibling.slug}/`} className="mt-3 block text-sm text-muted transition hover:text-paper">{sibling.title}</Link>
+            <a href={`${REPOSITORY}/blob/main/LICENSE`} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-muted transition hover:text-paper">License <ArrowUpRight size={13}/></a>
+          </nav>
+        </aside>
+      </section>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-7 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <Link href="/" className="flex items-center gap-2 text-paper"><BrandMark/> AiAN Studio</Link>
+          <div className="flex gap-5">
+            <a href={REPOSITORY} target="_blank" rel="noreferrer">Source</a>
+            <a href={`${REPOSITORY}/issues`} target="_blank" rel="noreferrer">Support</a>
+            <Link href="/">Home</Link>
           </div>
-        </section>
-
-        <section className="pt-16 pb-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-              <div className="space-y-6">
-                {doc.sections.map((section) => (
-                  <article
-                    key={section.id}
-                    id={section.id}
-                    className="glass panel-cut scroll-mt-28 p-7"
-                  >
-                    <h2 className="text-2xl font-black uppercase leading-tight tracking-tight text-paper">
-                      {section.title}
-                      <a
-                        href={`#${section.id}`}
-                        aria-label="Link to this section"
-                        className="ml-3 align-middle font-[family-name:var(--font-mono)] text-base font-normal text-paper/60 transition-colors hover:text-crimson"
-                      >
-                        #
-                      </a>
-                    </h2>
-                    {section.paragraphs.map((paragraph) => (
-                      <p
-                        key={paragraph}
-                        className="mt-4 text-base leading-relaxed text-paper"
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
-                    {section.bullets ? (
-                      <ul className="mt-5 space-y-2">
-                        {section.bullets.map((bullet) => (
-                          <li
-                            key={bullet}
-                            className="flex items-start gap-2 text-sm leading-relaxed text-paper"
-                          >
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-crimson" />
-                            <span>{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </article>
-                ))}
-              </div>
-
-              <aside className="relative self-start space-y-6 lg:sticky lg:top-24">
-                <nav
-                  aria-label="Document contents"
-                  className="glass panel-cut-sm p-6"
-                >
-                  <div className="kicker">Contents</div>
-                  <ol className="mt-4 space-y-2">
-                    {doc.sections.map((section, index) => (
-                      <li key={section.id}>
-                        <a
-                          href={`#${section.id}`}
-                          className="block border border-paper/10 bg-paper/[0.02] px-4 py-3 font-[family-name:var(--font-mono)] text-xs uppercase tracking-widest text-paper/60 transition-colors hover:border-crimson/40 hover:text-paper"
-                        >
-                          <span className="mr-2 text-crimson">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          {section.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-
-                <nav
-                  aria-label="Related legal documents"
-                  className="glass panel-cut-sm p-6"
-                >
-                  <div className="kicker">Also published</div>
-                  <div className="mt-4 space-y-3">
-                    <Link
-                      href={`/${sibling.slug}/`}
-                      className="block border border-paper/10 bg-paper/[0.02] px-4 py-3 text-sm text-paper/70 transition-colors hover:border-crimson/40 hover:text-paper"
-                    >
-                      {sibling.title}
-                    </Link>
-                    <p className="font-[family-name:var(--font-mono)] text-[11px] leading-relaxed text-paper/60">
-                      {`${sibling.version} · Effective ${sibling.effectiveDate}`}
-                    </p>
-                  </div>
-                </nav>
-
-                <div className="glass panel-cut-sm p-6">
-                  <div className="kicker">Source of this text</div>
-                  <p className="mt-4 text-sm leading-relaxed text-paper/70">
-                    Every statement in this document describes code in the
-                    repository. Read the implementation, not just the promise:{" "}
-                    <a
-                      href="https://github.com/klaus-2/koma-studio"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="border-b border-crimson/40 text-paper transition-colors hover:text-crimson"
-                    >
-                      klaus-2/koma-studio
-                    </a>
-                  </p>
-                </div>
-              </aside>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+        </div>
+      </footer>
+    </main>
   );
 }
