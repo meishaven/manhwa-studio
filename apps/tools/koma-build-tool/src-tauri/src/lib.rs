@@ -31,5 +31,5 @@ pub fn run() {
             commands::cancel_task,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running koma-build-tool");
+        .expect("error while running aian-release-tool");
 }
