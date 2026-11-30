@@ -62,7 +62,7 @@
 }
 
 :root[data-theme-family='noir'] .koma-stg-theme__preview--noir {
-  background: linear-gradient(135deg, #07070c, #ff2e63 160%);
+  background: linear-gradient(135deg, #07070c, #d77b82 160%);
   border: 1px solid rgba(242, 237, 227, 0.18);
   color: #f2ede3;
   font-family: 'JetBrains Mono', monospace;
