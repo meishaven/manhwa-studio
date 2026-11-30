@@ -3,7 +3,7 @@ import { Suspense, lazy, memo, useCallback } from 'react';
 import { memoLoad } from '../../../utils/lazyModule';
 import { AlertTriangle } from 'lucide-react';
 
-import KomaTopbar from '../../KomaTopbar.tsx';
+import AianProductionTopbar from '../../AianProductionTopbar.tsx';
 import AianLibraryHome from './AianLibraryHome';
 import DashboardMobileBackdrop from '../../../components/dashboard/DashboardMobileBackdrop';
 import DashboardRightSidebar from '../../../components/dashboard/DashboardRightSidebar';
@@ -928,7 +928,7 @@ export default memo(function DashboardMainLayout({
       {/* ═══════════ CENTER STAGE ═══════════ */}
       <main className="koma-dash__main">
         {images.length > 0 && (
-        <KomaTopbar
+        <AianProductionTopbar
           mode={mode}
           onModeChange={handleModeChange}
           forcedDropdown={forcedTourDropdown}

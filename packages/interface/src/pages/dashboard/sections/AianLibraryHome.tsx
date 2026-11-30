@@ -51,7 +51,7 @@ export default function AianLibraryHome({
           </div>
         </header>
 
-        <main className="aian-library-content">
+        <section className="aian-library-content">
           <section className="aian-library-intro">
             <div className="aian-library-eyebrow"><span /> YOUR WORKSPACE</div>
             <h1>Every chapter starts <em>here.</em></h1>
@@ -108,7 +108,7 @@ export default function AianLibraryHome({
               <div><strong>Manhwa-native workflow</strong><span>Pages, regions and lettering stay together.</span></div>
             </div>
           </section>
-        </main>
+        </section>
 
         <footer className="aian-library-footer">
           <span>AiAN Studio</span>
