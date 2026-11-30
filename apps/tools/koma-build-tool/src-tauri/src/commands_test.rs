@@ -30,6 +30,8 @@ fn test_build_config_serialization() {
         v2_root: "/test/v2".into(),
         v1_root: "/test/v1".into(),
         landing_dir: "/test/landing".into(),
+        site_host: String::new(),
+        site_path: String::new(),
         vps_host: "host.test".into(),
         vps_user: "user".into(),
         vps_path: "/path".into(),
@@ -99,7 +101,7 @@ fn test_default_config_has_defaults() {
     // 2024; the parallel-test env race is pre-existing. Upgrade path:
     // override parameters on BuildConfig::default_from_env.
     unsafe {
-        std::env::set_var("KOMA_VPS_HOST", "custom.host");
+        std::env::set_var("AIAN_DEPLOY_HOST", "custom.host");
         std::env::set_var("BUILD_VERSION", "2.0.0-rc.1");
         std::env::set_var("UPDATE_CHANNEL", "stable");
     }
@@ -110,11 +112,11 @@ fn test_default_config_has_defaults() {
     assert_eq!(config.version, "2.0.0-rc.1");
     assert_eq!(config.channel, "stable");
     assert_eq!(config.vps_user, "ubuntu");
-    assert_eq!(config.vps_path, "/var/www/koma-updates");
+    assert_eq!(config.vps_path, "");
 
     // Clean up
     unsafe {
-        std::env::remove_var("KOMA_VPS_HOST");
+        std::env::remove_var("AIAN_DEPLOY_HOST");
         std::env::remove_var("BUILD_VERSION");
         std::env::remove_var("UPDATE_CHANNEL");
     }
@@ -129,15 +131,17 @@ fn test_default_config_fallback() {
     // Env was set in test_default_config_has_defaults, so values reflect that.
     // Just verify it doesn't crash and returns a valid config.
     assert!(!config.v2_root.is_empty());
-    assert!(!config.vps_host.is_empty());
+    assert_eq!(config.vps_host, "");
     assert!(!config.vps_user.is_empty());
+    assert!(config.site_host.is_empty());
+    assert!(config.site_path.is_empty());
 }
 
 // ─── Tests for logging helpers ───────────────────────────────────────
 
 #[test]
 fn test_ensure_log_dir_creates() {
-    let tmp = std::env::temp_dir().join(format!("koma-test-logs-{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("aian-test-logs-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&tmp);
 
     assert!(ensure_log_dir(tmp.to_str().unwrap()).is_ok());
@@ -148,7 +152,7 @@ fn test_ensure_log_dir_creates() {
 
 #[test]
 fn test_open_log_file_creates_writable_file() {
-    let tmp = std::env::temp_dir().join(format!("koma-test-file-{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("aian-test-file-{}", std::process::id()));
     let _ = std::fs::create_dir_all(&tmp);
 
     let mut file = open_log_file(tmp.to_str().unwrap(), "test-task").unwrap();
@@ -175,7 +179,7 @@ fn test_open_log_file_creates_writable_file() {
 
 #[test]
 fn test_open_log_file_timestamped_name() {
-    let tmp = std::env::temp_dir().join(format!("koma-test-logs-ts-{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("aian-test-logs-ts-{}", std::process::id()));
     let _ = std::fs::create_dir_all(&tmp);
 
     let file = open_log_file(tmp.to_str().unwrap(), "mybuild").unwrap();
@@ -337,4 +341,13 @@ fn test_progress_event_edge_cases() {
             name
         );
     }
+}
+
+#[test]
+fn test_deployment_target_validation() {
+    assert!(is_safe_remote_host("release.example.net"));
+    assert!(!is_safe_remote_host("https://release.example.net"));
+    assert!(is_safe_remote_path("/srv/aian/releases"));
+    assert!(!is_safe_remote_path("/srv/aian/../legacy"));
+    assert!(!is_safe_remote_path("/srv/aian;rm -rf /"));
 }
