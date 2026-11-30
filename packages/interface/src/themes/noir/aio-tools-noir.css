@@ -499,3 +499,45 @@
   font-size: 9px;
   overflow-wrap: anywhere;
 }
+:root[data-theme-family='noir'] .koma-aio-llm-fallbacks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 12%, transparent);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-actions {
+  display: flex;
+  gap: 0.2rem;
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-actions button {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 20%, transparent);
+  color: var(--color-paper);
+}
+
+:root[data-theme-family='noir'] .koma-aio-llm-fallback-actions button:disabled {
+  opacity: 0.3;
+}
