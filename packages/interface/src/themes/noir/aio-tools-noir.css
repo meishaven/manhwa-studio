@@ -541,3 +541,20 @@
 :root[data-theme-family='noir'] .koma-aio-llm-fallback-actions button:disabled {
   opacity: 0.3;
 }
+.koma-aio-section__header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.koma-aio-section__header-row > button {
+  min-width: 0;
+}
+
+.koma-aio-section__header-row > .koma-aio-section__drag-handle {
+  flex: 0 0 1.5rem;
+  align-self: center;
+  margin-right: 0.4rem;
+}
