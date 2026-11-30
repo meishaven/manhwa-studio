@@ -28,7 +28,7 @@
       <span class="font-accent italic text-crimson">runtime</span>
     </h2>
     <p class="mt-1 font-mono text-xs text-paper-dim">
-      Gera o instalador sem o mini-backend embutido — download sob demanda.
+      Build the installer without bundling the mini-backend; runtime assets are downloaded on demand.
     </p>
   </div>
 
@@ -42,7 +42,7 @@
         </div>
       </div>
       <button class="btn-primary" disabled={busy} onclick={run}>
-        {busy ? "Building…" : "Gerar MSI"}
+        {busy ? "Building…" : "Build Installer"}
         <span class="font-mono text-xs">{busy ? "⏳" : "→"}</span>
       </button>
     </div>
