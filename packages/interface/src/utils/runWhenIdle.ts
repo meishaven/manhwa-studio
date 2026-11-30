@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — runWhenIdle
+   AiAN Studio — runWhenIdle
    Post-boot idle trigger: mirrors the former main.tsx local helper
    exactly (requestIdleCallback with a 2s timeout, setTimeout
    fallback). Idempotent per call.
