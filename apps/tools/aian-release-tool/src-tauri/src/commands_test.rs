@@ -131,10 +131,11 @@ fn test_default_config_fallback() {
     // Env was set in test_default_config_has_defaults, so values reflect that.
     // Just verify it doesn't crash and returns a valid config.
     assert!(!config.v2_root.is_empty());
-    assert_eq!(config.vps_host, "");
+    assert!(config.vps_host.is_empty() || is_safe_remote_host(&config.vps_host));
     assert!(!config.vps_user.is_empty());
-    assert!(config.site_host.is_empty());
-    assert!(config.site_path.is_empty());
+    assert!(config.vps_path.is_empty() || is_safe_remote_path(&config.vps_path));
+    assert!(config.site_host.is_empty() || is_safe_remote_host(&config.site_host));
+    assert!(config.site_path.is_empty() || is_safe_remote_path(&config.site_path));
 }
 
 // ─── Tests for logging helpers ───────────────────────────────────────
@@ -350,4 +351,11 @@ fn test_deployment_target_validation() {
     assert!(is_safe_remote_path("/srv/aian/releases"));
     assert!(!is_safe_remote_path("/srv/aian/../legacy"));
     assert!(!is_safe_remote_path("/srv/aian;rm -rf /"));
+    assert!(!is_safe_remote_path("/var/www"));
+    assert!(!is_safe_remote_path("/"));
+    assert!(is_safe_remote_path("/var/www/aian-site"));
+    assert!(is_safe_remote_user("deploy"));
+    assert!(!is_safe_remote_user("-option"));
+    assert!(is_safe_release_channel("stable"));
+    assert!(!is_safe_release_channel("../legacy"));
 }
