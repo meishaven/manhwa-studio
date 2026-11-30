@@ -3,10 +3,10 @@
   --aio-ink-2: var(--color-ink-2, #0d0d16);
   --aio-ink-3: var(--color-ink-3, #151522);
   --aio-paper: var(--color-paper, #f2ede3);
-  --aio-crimson: var(--color-crimson, #ff2e63);
-  --aio-gold: var(--color-gold, #ffc857);
-  --aio-azure: var(--color-azure, #4dc9ff);
-  --aio-mint: var(--color-mint, #3ef2b0);
+  --aio-crimson: var(--color-crimson, #d77b82);
+  --aio-gold: var(--color-gold, #d99a67);
+  --aio-azure: var(--color-azure, #66c6a7);
+  --aio-mint: var(--color-mint, #9edfc7);
   --aio-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --aio-cut-sm: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
