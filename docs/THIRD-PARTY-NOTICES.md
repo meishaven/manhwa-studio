@@ -162,4 +162,4 @@ published work — several popular comic lettering fonts are **not** free for co
 ## Reporting a problem
 
 If you believe a component is misattributed here, or that AiAN Studio is violating a license, please
-email <klaus@koma-studio.site>. We will correct it promptly.
+open an issue in the [AiAN Studio repository](https://github.com/meishaven/manhwa-studio/issues). We will review it promptly.

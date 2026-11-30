@@ -1,7 +1,7 @@
 /* ============================================================
-   KŌMA STUDIO — Theme Families Registry
+   AiAN Studio — Theme Registry
    Single source of truth for the available design-system
-   themes ("families"). Settings and the in-app switchers
+   theme options. Settings and in-app switchers
    render from this list; new families only get added here.
    ============================================================ */
 
@@ -29,7 +29,7 @@ export const THEME_FAMILIES: readonly ThemeFamilyDef[] = [
     id: 'noir',
     nameKey: 'settings.theme.family.noir',
     descKey: 'settings.theme.family.noirDesc',
-    glyph: 'コマ',
+    glyph: 'A',
   },
 ];
 
