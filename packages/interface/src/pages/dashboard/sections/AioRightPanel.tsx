@@ -677,7 +677,12 @@ export default memo(function AioRightPanel({
           </div>
         </AioSection>
       ) : (
-        <AioSection icon={Languages} title={t('dashboard.sections.languages')}>
+        <AioSection
+          style={getSectionStyle('languages')}
+          dragHandle={getSectionDragHandle('languages')}
+          icon={Languages}
+          title={t('dashboard.sections.languages')}
+        >
           {/* Language pair */}
           <div className="koma-aio-lang-row">
             <select
