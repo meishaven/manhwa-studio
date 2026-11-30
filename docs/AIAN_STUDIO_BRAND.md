@@ -1,7 +1,7 @@
 # AiAN Studio — Brand and Product Identity
 
 ## Product identity
-**AiAN Studio** is an independent, manhwa-first desktop production workspace. It helps creators take a chapter from source pages to a reviewed, cleaned, translated and typeset release without losing control of the artwork or text.
+**AiAN Studio** is an distinctive, manhwa-first desktop production workspace. It helps creators take a chapter from source pages to a reviewed, cleaned, translated and typeset release without losing control of the artwork or text.
 
 - Primary content: **manhwa and vertical webtoons**.
 - Initial translation direction: Korean → English.
@@ -9,7 +9,7 @@
 - AiAN Studio must have its own visual language, product voice, documentation, release process, website and community links.
 
 ## Independence rule
-KOMA Studio must not appear as the current product identity, destination, support channel, website, community or design reference in any user-facing AiAN surface. Remove inherited KOMA logos, mascots, product names, URLs, screenshots, promotional media, badges, descriptions, labels and copy.
+the former upstream product must not appear as the current product identity, destination, support channel, website, community or design reference in any user-facing AiAN surface. Remove inherited KOMA logos, mascots, product names, URLs, screenshots, promotional media, badges, descriptions, labels and copy.
 
 This is a product and interface replacement, not a cosmetic global search-and-replace. Where inherited code implements useful capabilities, replace or refactor the surface into an AiAN-owned design and keep the capability working. Do not retain distinctive KOMA visual motifs or mascots.
 

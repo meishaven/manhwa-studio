@@ -2,10 +2,10 @@
 
 **Status:** Approved direction / implementation specification  
 **Target:** AiAN Studio 1.0.6  
-**Scope:** Full desktop UI/UX redesign plus removal/replacement of inherited KOMA Studio product identity and surfaces.
+**Scope:** Full desktop UI/UX redesign plus removal/replacement of inherited the former upstream product product identity and surfaces.
 
 ## Product reset
-Version 1.0.5 is the feature foundation. Version 1.0.6 is not another round of small polish changes. It is a deliberate redesign of the product experience and a separation of AiAN Studio's identity from the KOMA Studio fork it grew out of.
+Version 1.0.5 is the feature foundation. Version 1.0.6 is not another round of small polish changes. It is a deliberate redesign of the product experience and a separation of AiAN Studio's identity from the the former upstream product fork it grew out of.
 
 The user has explicitly asked for a completely unique product. A future custom domain will be configured by the user; no domain should be invented or published in advance.
 
