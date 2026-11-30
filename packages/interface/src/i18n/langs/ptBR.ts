@@ -295,7 +295,7 @@ export const ptBrMessages: TranslationCatalog = {
   'login.travel.eyebrow': 'Checkpoint de segurança',
   'login.travel.title': 'Este computador precisa de autorização temporária',
   'login.travel.copy':
-    'Abra o KŌMA Studio no seu PC principal e vá em Configurações > Acesso em viagem para enviar o código e concluir este login.',
+    'Abra o AiAN Studio no seu PC principal e vá em Configurações > Acesso em viagem para enviar o código e concluir este login.',
   'login.travel.accountInUse': 'Conta em uso: {email}',
   'login.travel.sameAccount': 'Use a mesma conta já aberta no PC principal.',
   'login.travel.emailDisabled':
@@ -1541,7 +1541,7 @@ export const ptBrMessages: TranslationCatalog = {
   'resources.action.visit': 'Visitar',
   'resources.externalTools.title': 'Ferramentas Externas',
   'resources.externalTools.desc':
-    'Software e apps recomendados que complementam o KŌMA Studio no seu fluxo de trabalho de scanlation.',
+    'Software e apps recomendados que complementam o AiAN Studio no seu fluxo de trabalho de scanlation.',
   'resources.category.editing': 'Edição',
   'resources.category.ocr': 'OCR',
   'resources.category.translation': 'Tradução',
@@ -1977,7 +1977,7 @@ export const ptBrMessages: TranslationCatalog = {
   'dashboard.topbar.scanlationFeed': 'Scanlation Feed',
   'dashboard.topbar.rankings': 'Rankings',
   'dashboard.topbar.logout': 'Sair',
-  'dashboard.topbar.brand': 'KŌMA Studio',
+  'dashboard.topbar.brand': 'AiAN Studio',
   'dashboard.topbar.autoManualBadge': 'A/M',
   'dashboard.topbar.zoomOut': 'Diminuir zoom',
   'dashboard.topbar.zoomIn': 'Aumentar zoom',
@@ -2540,7 +2540,7 @@ export const ptBrMessages: TranslationCatalog = {
   'guides.common.advanced': 'Avançado',
   'guides.home.title': 'Guias & Tutoriais',
   'guides.home.description':
-    'Aprenda a dominar cada ferramenta do KŌMA Studio com guias passo a passo, dicas de produtividade e exemplos reais.',
+    'Aprenda a dominar cada ferramenta do AiAN Studio com guias passo a passo, dicas de produtividade e exemplos reais.',
   'guides.home.searchPlaceholder': 'Buscar guias, atalhos, dicas...',
   'guides.home.searchAria': 'Buscar guias',
   'guides.home.continueReading': 'Continue onde parou',
@@ -3500,7 +3500,7 @@ export const ptBrMessages: TranslationCatalog = {
   'dashboard.cleaner.ai.defaultProvider': 'Cloud / API / IA',
   'bugReport.screenshot.alt': 'Captura de tela',
   'pageTransition.loading.ariaLabel': 'Carregando',
-  'watermark.text.placeholder': 'KŌMA Studio',
+  'watermark.text.placeholder': 'AiAN Studio',
   'watermark.logo.alt': 'Logo',
   'dashboard.textDetection.regionActions.aria': 'Ações da região',
   'dashboard.textDetection.manualModeRequired': 'Modo manual necessário',
@@ -4440,7 +4440,7 @@ export const ptBrMessages: TranslationCatalog = {
   'dashboard.tour.preview.upload.formats':
     'JPG · PNG · WEBP · ZIP · PDF · CBZ · CB7 · PSD',
   'dashboard.tour.preview.stageEmpty': 'Carregue imagens para começar',
-  'dashboard.tour.welcome.title': 'Bem-vindo ao Dashboard do KŌMA Studio',
+  'dashboard.tour.welcome.title': 'Bem-vindo ao Dashboard do AiAN Studio',
   'dashboard.tour.welcome.body':
     'Este tour apresenta o fluxo principal do app: organizar páginas, escolher modos, configurar o pipeline AIO e exportar resultados sem precisar adivinhar onde cada recurso fica.',
   'dashboard.tour.sidebar.title': 'Sidebar: quota, arquivos e contexto do lote',
@@ -5063,7 +5063,7 @@ export const ptBrMessages: TranslationCatalog = {
   'common.editorialDescription': "Descrição editorial",
   'common.removeValue': "Remover {value}",
   'settings.integrations.discordWebhook': "Webhook do Discord",
-  'discord.presence.appName': "KŌMA Studio",
+  'discord.presence.appName': "AiAN Studio",
   'discord.presence.button.website': "Site",
   'discord.presence.button.download': "Download",
   'discord.presence.idle.details': "Explorando ferramentas de scanlation",
