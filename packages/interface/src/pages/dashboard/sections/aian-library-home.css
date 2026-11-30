@@ -109,3 +109,6 @@
   .aian-library-footer { padding:16px; }
   .aian-library-local-pill { display:none; }
 }
+
+.koma-dash.aian-library-empty > aside { display: none !important; }
+.koma-dash.aian-library-empty .aian-production-topbar { display: none; }

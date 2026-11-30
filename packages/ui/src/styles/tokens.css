@@ -1,5 +1,4 @@
-/* AiAN Studio — shared semantic design tokens.
-   Existing --auth-* aliases remain for staged component migration. */
+/* AiAN Studio — semantic design tokens shared by the desktop surfaces. */
 
 :root {
   --aian-bg: #111518;
@@ -31,28 +30,6 @@
   --auth-font-body: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
   --auth-font-heading: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
   --auth-font-display: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
-
-:root {
-  --auth-bg: #060810;
-  --auth-purple: #a855f7;
-  --auth-purple-dim: rgba(168, 85, 247, 0.15);
-  --auth-cyan: #06b6d4;
-  --auth-cyan-dim: rgba(6, 182, 212, 0.12);
-  --auth-rose: #f43f5e;
-  --auth-rose-dim: rgba(244, 63, 94, 0.12);
-  --auth-amber: #f59e0b;
-  --auth-emerald: #10b981;
-  --auth-text: #f1f5f9;
-  --auth-text-muted: rgba(186, 199, 247, 0.55);
-  --auth-card-bg: rgba(10, 12, 24, 0.82);
-  --auth-card-border: rgba(168, 85, 247, 0.1);
-  --auth-input-bg: rgba(6, 8, 18, 0.75);
-  --auth-input-border: rgba(255, 255, 255, 0.08);
-  --auth-radius: 16px;
-  --auth-radius-lg: 24px;
-  --auth-font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
-  --auth-font-heading: 'Cabin', 'Segoe UI', system-ui, sans-serif;
-  --auth-font-display: 'Instrument Serif', 'Times New Roman', serif;
   font-family: var(--auth-font-body);
   line-height: 1.5;
   font-weight: 400;

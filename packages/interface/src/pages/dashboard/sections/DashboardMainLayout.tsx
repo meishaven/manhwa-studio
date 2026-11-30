@@ -901,7 +901,6 @@ export default memo(function DashboardMainLayout({
       />
 
       {/* ═══════════ LEFT SIDEBAR ═══════════ */}
-      {images.length > 0 && (
       <ImageCollectionSidebar
         mobileSidebarOpen={mobileSidebarOpen}
         isCompactViewport={isCompactViewport}
@@ -923,24 +922,12 @@ export default memo(function DashboardMainLayout({
         forwardAioPipelineForImage={forwardAioPipelineForImage}
         removeImage={removeImage}
       />
-      )}
 
       {/* ═══════════ CENTER STAGE ═══════════ */}
       <main className="koma-dash__main">
-        {images.length > 0 && (
         <AianProductionTopbar
           mode={mode}
           onModeChange={handleModeChange}
-          forcedDropdown={forcedTourDropdown}
-          translatorWorkspaceMode={
-            mode === 'translator' ? translatorWorkspaceMode : null
-          }
-          batchThreads={batchThreads}
-          onBatchThreadsChange={setBatchThreads}
-          batchThreadsEnabled={batchThreadsEnabled}
-          onBatchThreadsToggle={setBatchThreadsEnabled}
-          viewMode={viewMode}
-          onViewModeChange={setViewMode}
           processing={processing}
           activeId={activeImage?.id ?? null}
           onRotateImage={rotateImage}
@@ -953,86 +940,33 @@ export default memo(function DashboardMainLayout({
           onCloseWorkspace={handleCloseWorkspace}
           hasDownloadActions={hasDownloadActions}
           hasDownloads={hasDownloads}
-          activeDownloadScope={activeDownloadScope}
-          outFormat={outFormat}
-          onOutFormatChange={setOutFormat}
-          outQuality={outQuality}
-          onOutQualityChange={setOutQuality}
-          downloadBundleFormat={downloadBundleFormat}
-          onDownloadBundleFormatChange={setDownloadBundleFormat}
-          canExportAioMetadata={canExportAioMetadata}
-          downloadIncludeRawText={downloadIncludeRawText}
-          onDownloadIncludeRawTextChange={setDownloadIncludeRawText}
-          downloadIncludeTranslatedText={downloadIncludeTranslatedText}
-          onDownloadIncludeTranslatedTextChange={
-            setDownloadIncludeTranslatedText
-          }
-          downloadIncludeInpaintedImage={downloadIncludeInpaintedImage}
-          onDownloadIncludeInpaintedImageChange={
-            setDownloadIncludeInpaintedImage
-          }
-          hasInpaintedOutputs={hasInpaintedOutputs}
           onDownload={handleTopbarDownload}
           canExportPsd={canExportPsd}
           downloadPsdLoading={downloadPsdLoading}
-          downloadPsdCompression={downloadPsdCompression}
-          onDownloadPsdCompressionChange={setDownloadPsdCompression}
-          downloadPsdDpi={downloadPsdDpi}
-          onDownloadPsdDpiChange={setDownloadPsdDpi}
-          downloadPsdIncludeOcrOverlay={downloadPsdIncludeOcrOverlay}
-          onDownloadPsdIncludeOcrOverlayChange={setDownloadPsdIncludeOcrOverlay}
-          downloadPsdIncludeIndividualCrops={downloadPsdIncludeIndividualCrops}
-          onDownloadPsdIncludeIndividualCropsChange={
-            setDownloadPsdIncludeIndividualCrops
-          }
-          downloadPsdIncludeRawTextLayer={downloadPsdIncludeRawTextLayer}
-          onDownloadPsdIncludeRawTextLayerChange={
-            setDownloadPsdIncludeRawTextLayer
-          }
-          downloadPsdIncludeTranslatedTextLayer={
-            downloadPsdIncludeTranslatedTextLayer
-          }
-          onDownloadPsdIncludeTranslatedTextLayerChange={
-            setDownloadPsdIncludeTranslatedTextLayer
-          }
-          downloadPsdUsePhotoshopTextLayers={downloadPsdUsePhotoshopTextLayers}
-          onDownloadPsdUsePhotoshopTextLayersChange={
-            setDownloadPsdUsePhotoshopTextLayers
-          }
-          downloadPsdIncludeMetadataJson={downloadPsdIncludeMetadataJson}
-          onDownloadPsdIncludeMetadataJsonChange={
-            setDownloadPsdIncludeMetadataJson
-          }
-          hasAioRenderRegionsForPsd={hasAioRenderRegionsForPsd}
           onDownloadPsd={handleDownloadPsd}
           toolsPanelVisible={toolsPanelVisible}
           onToolsPanelToggle={handleToolsToggle}
           isCompactViewport={isCompactViewport}
-          toolsRevealButtonRef={setToolsRevealNode}
+          onOpenShortcuts={openShortcutCenter}
           sidebarCollapsed={desktopSidebarCollapsed}
           onSidebarToggle={handleSidebarToggle}
-          sidebarRevealButtonRef={setSidebarRevealNode}
           userDisplayName={userDisplayName ?? ''}
           userDisplayEmail={userDisplayEmail}
-          onLogout={logout}
           onOpenSettings={onOpenSettings}
           onOpenModelRankings={onOpenModelRankings}
           onOpenScanlationFeed={onOpenScanlationFeed}
           onReplayTour={replayTour}
-          onOpenShortcuts={openShortcutCenter}
-          shortcutModalOpen={shortcutCenterOpen}
-        />
-        )}
+          onLogout={logout}
+          batchThreads={batchThreads}
+          onBatchThreadsChange={setBatchThreads}
+          batchThreadsEnabled={batchThreadsEnabled}
+          onBatchThreadsToggle={setBatchThreadsEnabled}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+        />>
 
         {images.length === 0 ? (
-          <AianLibraryHome
-            getRootProps={getRootProps}
-            getInputProps={getInputProps}
-            isDragActive={isDragActive}
-            onDrop={onDrop}
-            onImportWorkspace={handleImportWorkspaceFile}
-            onOpenSettings={onOpenSettings}
-          />
+          <AianLibraryHome getRootProps={getRootProps} getInputProps={getInputProps} isDragActive={isDragActive} onDrop={onDrop} onImportWorkspace={handleImportWorkspaceFile} onOpenSettings={onOpenSettings} />
         ) : (
           <>
         {/* Email verify banner */}
@@ -1135,7 +1069,6 @@ export default memo(function DashboardMainLayout({
         )}
       </main>
 
-      {images.length > 0 && (
       <ManualToolsDockSection
         manualDockVisible={manualDockVisible}
         manualDockRightOffset={manualDockRightOffset}
@@ -1169,7 +1102,6 @@ export default memo(function DashboardMainLayout({
         activeHasManualPaintLayer={activeHasManualPaintLayer}
         activeHasManualEdits={activeHasManualEdits}
       />
-      )}
 
       {/* ═══════════ RIGHT TOOLS ═══════════ */}
       {images.length > 0 && (
