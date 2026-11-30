@@ -1,7 +1,5 @@
-import { useState, type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import {
-  ArrowDownToLine,
-  ArrowLeft,
   ArrowRight,
   BookOpen,
   ChevronDown,
@@ -24,7 +22,7 @@ import {
   WandSparkles,
   Zap,
 } from "lucide-react";
-import KomaTopbar from "./KomaTopbar";
+import type KomaTopbar from "./KomaTopbar";
 import type { ToolMode } from "./koma-topbar/KomaTopbar.shared";
 import "./aian-production-topbar.css";
 
@@ -91,12 +89,8 @@ export default function AianProductionTopbar(props: Props) {
     viewMode,
     onViewModeChange,
   } = props;
-  const [accountOpen, setAccountOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-
   const handleExtraMode = (value: string) => {
     onModeChange(value as ToolMode);
-    setMoreOpen(false);
   };
 
   return (
@@ -123,7 +117,7 @@ export default function AianProductionTopbar(props: Props) {
         ))}
         <label className="aian-production-more">
           <span className="sr-only">More tools</span>
-          <select value={EXTRA_MODES.some((item) => item.id === mode) ? mode : ""} onChange={(event) => handleExtraMode(event.target.value)} aria-label="More tools">
+          <select value={EXTRA_MODES.some((item) => item.id === mode) ? mode : ""} onChange={(event) => { if (event.target.value) handleExtraMode(event.target.value); }} aria-label="More tools">
             <option value="">More</option>
             {EXTRA_MODES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
@@ -164,7 +158,7 @@ export default function AianProductionTopbar(props: Props) {
         <details className="aian-production-more-menu">
           <summary className="aian-production-icon" aria-label="More workspace actions" title="More workspace actions"><WandSparkles size={16}/></summary>
           <div className="aian-production-popover">
-            <button type="button" onClick={() => onViewModeChange(viewMode === "grid" ? "single" : "grid")}><Sparkles size={14}/> Toggle page view</button>
+            <button type="button" onClick={() => onViewModeChange(viewMode === "long_strip" ? "paginated" : "long_strip")}><Sparkles size={14}/> Toggle page view</button>
             <button type="button" onClick={() => onBatchThreadsToggle(!batchThreadsEnabled)}><Zap size={14}/>{batchThreadsEnabled ? "Disable batch threads" : "Enable batch threads"}</button>
             <label>Batch threads <input type="number" min={1} max={16} value={batchThreads} onChange={(event) => onBatchThreadsChange(Math.max(1, Math.min(16, Number(event.target.value) || 1)))}/></label>
             {onOpenModelRankings && <button type="button" onClick={onOpenModelRankings}><Sparkles size={14}/> Model rankings</button>}
@@ -175,7 +169,7 @@ export default function AianProductionTopbar(props: Props) {
         </details>
 
         <details className="aian-production-account">
-          <summary className="aian-production-account-trigger" aria-label="Account menu" onClick={() => setAccountOpen((value) => !value)}>
+          <summary className="aian-production-account-trigger" aria-label="Account menu">
             <UserRound size={15}/>
             {!isCompactViewport && <span>{userDisplayName || "Account"}</span>}
             <ChevronDown size={12}/>
