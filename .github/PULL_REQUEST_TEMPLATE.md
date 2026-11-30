@@ -1,5 +1,5 @@
 <!--
-Thanks for contributing to KŌMA Studio!
+Thanks for contributing to AiAN Studio!
 Please read CONTRIBUTING.md if you have not already.
 Keep the diff focused: every changed line should trace back to the stated goal.
 -->

@@ -1,12 +1,12 @@
 # Third-party notices
 
-KŌMA Studio's own source code is licensed under the [MIT License](../LICENSE). It depends on, bundles
+AiAN Studio's own source code is licensed under the [MIT License](../LICENSE). It depends on, bundles
 adapters for, and downloads at runtime a number of third-party components that carry **their own
 licenses**. This document lists what we know, and — importantly — flags the parts that are **not**
 permissive.
 
 > **This is not legal advice.** It is an engineering inventory produced by reading package metadata
-> and upstream repositories. If you plan to redistribute a build of KŌMA Studio, review each item
+> and upstream repositories. If you plan to redistribute a build of AiAN Studio, review each item
 > yourself.
 
 ---
@@ -63,7 +63,7 @@ commercial use or on the datasets it was trained on.
 | Offline translation models | CTranslate2 / GGUF conversions, per-model | Varies — **check each model card** |
 
 Translation models the user installs (CTranslate2 or llama.cpp/GGUF) may be under non-commercial or
-research-only terms depending on the checkpoint. KŌMA Studio does not vet them.
+research-only terms depending on the checkpoint. AiAN Studio does not vet them.
 
 ---
 
@@ -154,5 +154,5 @@ published work — several popular comic lettering fonts are **not** free for co
 
 ## Reporting a problem
 
-If you believe a component is misattributed here, or that KŌMA Studio is violating a license, please
-email <klaus@koma-studio.site>. We will correct it promptly.
+If you believe a component is misattributed here, or that AiAN Studio is violating a license, please
+open an issue at https://github.com/meishaven/manhwa-studio/issues. We will correct it promptly.

@@ -1,6 +1,6 @@
-# Contributing to KŌMA Studio
+# Contributing to AiAN Studio
 
-Thanks for wanting to help. KŌMA Studio is a free, community-driven scanlation
+Thanks for wanting to help. AiAN Studio is a free, community-driven scanlation
 toolkit, and every kind of contribution counts — code, translations, bug
 reports, documentation, or just testing the alpha and telling us what broke.
 
@@ -24,8 +24,8 @@ By participating you agree to the [Code of Conduct](./CODE_OF_CONDUCT.md).
 See the [README](./README.md) for the monorepo map. Short version:
 
 ```bash
-git clone https://github.com/klaus-2/koma-studio.git
-cd koma-studio
+git clone https://github.com/meishaven/manhwa-studio.git
+cd manhwa-studio
 
 bun install                          # Bun is the ONLY supported package manager
 cd apps/tauri && bun run mini:install-deps && cd ../..   # Python sidecar (several GB)
@@ -71,7 +71,7 @@ The essentials — the bar for the codebase:
    fight you, fix the types.
 5. **Never leave the build or tests broken**, and never delete a failing test
    to make CI green.
-6. **No telemetry, ever.** KŌMA Studio collects nothing. PRs adding analytics,
+6. **No telemetry, ever.** AiAN Studio collects nothing. PRs adding analytics,
    usage tracking or automatic beaconing will be closed. See the privacy
    section in the app READMEs.
 7. **No paywalls, ever.** The product is 100% free. Do not add plans, tiers,
@@ -143,5 +143,4 @@ project:
 
 ## Questions
 
-Ask on [Discord](https://discord.gg/tzaV2efD4e) or email
-<klaus@koma-studio.site>.
+Open a question at https://github.com/meishaven/manhwa-studio/issues.

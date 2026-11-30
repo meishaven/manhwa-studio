@@ -1,12 +1,12 @@
-# KŌMA Studio — Auth Server
+# AiAN Studio — Auth Server
 
-Self-hosted authentication for KŌMA Studio. Handles account registration, login
+Self-hosted authentication for AiAN Studio. Handles account registration, login
 sessions, email verification, bans, and desktop-client session bootstrap.
 
 **Stack**: TypeScript, Express 4, [Better Auth](https://better-auth.com),
 [Drizzle ORM](https://orm.drizzle.team), PostgreSQL.
 
-> KŌMA Studio is a free, open-source product: there are **no plans, no billing,
+> AiAN Studio is a free, open-source product: there are **no plans, no billing,
 > and no quotas**. Every account has full access. This server exists purely for
 > identity and session management.
 

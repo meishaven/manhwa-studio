@@ -1,15 +1,14 @@
-# KŌMA Studio
+# AiAN Studio
 
 > **Un toolkit de escritorio libre y de código abierto para scanlation**: detección, OCR, traducción, limpieza, tipografía y exportación, ejecutándose localmente en tu máquina.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord)](https://discord.gg/tzaV2efD4e)
-[![Website](https://img.shields.io/badge/website-koma--studio.site-111827)](https://koma-studio.site/)
 
 [English](./README.md) · [Português (BR)](./README.pt-BR.md) · **Español** · [日本語](./README.ja.md)
 
 > ### ⚠️ Este shell es la v1: modo de mantenimiento
-> KŌMA Studio v1 es el shell **Electron + React 18**. Las funciones nuevas aterrizan en el shell v2
+> AiAN Studio v1 es el shell **Electron + React 18**. Las funciones nuevas aterrizan en el shell v2
 > (**Tauri 2 + Rust**, `apps/tauri/`), que comparte la misma UI de React y el mismo backend Python de IA.
 > La v1 sigue disponible y recibe correcciones, pero la v2 es la línea principal.
 
@@ -17,7 +16,7 @@
 
 ## Qué es
 
-KŌMA Studio es una aplicación de escritorio para traducir cómics, manga, manhwa y manhua. Reúne todo
+AiAN Studio es una aplicación de escritorio para traducir cómics, manga, manhwa y manhua. Reúne todo
 el pipeline de scanlation en un solo espacio de trabajo: sueltas las páginas y detecta el texto, lo
 lee, lo traduce, borra el rotulado original y te ayuda a componer el resultado.
 
@@ -55,12 +54,12 @@ teclado, Discord Rich Presence y un actualizador incremental.
 ## Descargas
 
 ¿Prefieres no compilar desde cero? Descarga un instalador desde la página de
-[Releases de GitHub](https://github.com/klaus-2/koma-studio/releases) o visita
-[koma-studio.site](https://koma-studio.site/).
+[Releases de GitHub](https://github.com/meishaven/manhwa-studio/releases) o visita
+the Releases page.
 
 ## Arquitectura
 
-Este shell es una de las dos apps de escritorio del monorepo KŌMA Studio. La otra
+Este shell es una de las dos apps de escritorio del monorepo AiAN Studio. La otra
 (Tauri, v2) comparte la misma UI de React y el mismo backend Python de IA.
 
 ```
@@ -100,8 +99,8 @@ con el shell Tauri; el sidecar de Python en [`packages/mini-backend/`](../../pac
 ## Primeros pasos
 
 ```bash
-git clone https://github.com/klaus-2/koma-studio.git
-cd koma-studio
+git clone https://github.com/meishaven/manhwa-studio.git
+cd manhwa-studio
 
 # 1. Dependencias (ejecuta desde la raíz del monorepo para el wiring de los workspaces)
 bun install
@@ -238,7 +237,7 @@ local. Destacados:
 ### Opcional: el auth server
 
 Las cuentas, el inicio de sesión y el feed comunitario los sirve **el auth server que viene en `apps/auth-server/`**.
-KŌMA Studio funciona completamente en modo local sin él, y así viene por defecto: sin la variable, el
+AiAN Studio funciona completamente en modo local sin él, y así viene por defecto: sin la variable, el
 servidor de dev abre directo al panel, saltándose el login y ocultando las funciones que dependen de
 auth (feed, ranking de modelos, ajustes de cuenta). Define `VITE_AUTH_DISABLED=false` para exigir el
 auth server. Emite JWTs con audience `"koma-studio-backend"`;
@@ -247,7 +246,7 @@ de variables y [`apps/auth-server/README.md`](../../apps/auth-server/README.md) 
 
 ## Privacidad y telemetría
 
-KŌMA Studio **no incluye analíticas ni telemetría**. No hay seguimiento de eventos, informes de uso
+AiAN Studio **no incluye analíticas ni telemetría**. No hay seguimiento de eventos, informes de uso
 ni beaconing en segundo plano. El conjunto completo de peticiones salientes que puede hacer:
 
 | Llamada | Cuándo | Cómo desactivarla |
@@ -293,8 +292,7 @@ vulnerabilidad.
 ## Comunidad
 
 - Discord: <https://discord.gg/tzaV2efD4e>
-- Web: <https://koma-studio.site/>
-- Correo: <klaus@koma-studio.site>
+- Correo: the project issue tracker (https://github.com/meishaven/manhwa-studio/issues)
 
 ## Licencia
 

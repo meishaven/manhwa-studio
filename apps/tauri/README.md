@@ -1,16 +1,14 @@
-# KŌMA Studio
+# AiAN Studio
 
 > **A free, open-source desktop toolkit for scanlation**: detection, OCR, translation, cleaning, typesetting and export, running locally on your machine.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord)](https://discord.gg/tzaV2efD4e)
-[![Website](https://img.shields.io/badge/website-koma--studio.site-111827)](https://koma-studio.site/)
-![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/klaus-2/koma-studio?utm_source=oss&utm_medium=github&utm_campaign=klaus-2%2Fkoma-studio&labelColor=171717&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
 
 **English** · [Português (BR)](./README.pt-BR.md) · [Español](./README.es.md) · [日本語](./README.ja.md)
 
 > ### ⚠️ This branch is v2: work in progress
-> KŌMA Studio v2 is a full rewrite on **Tauri 2 + React 18**, replacing the Electron-based v1.
+> AiAN Studio v2 is a full rewrite on **Tauri 2 + React 18**, replacing the Electron-based v1.
 > It is **not production ready**: expect breaking changes, incomplete features and rough edges.
 > Version: `1.1.0`.
 
@@ -18,7 +16,7 @@
 
 ## What it is
 
-KŌMA Studio is a desktop application for translating comics, manga, manhwa and manhua. It bundles the
+AiAN Studio is a desktop application for translating comics, manga, manhwa and manhua. It bundles the
 whole scanlation pipeline into one workspace: you drop in pages, and it detects text, reads it,
 translates it, erases the original lettering and helps you typeset the result.
 
@@ -86,8 +84,8 @@ Discord Rich Presence, and an incremental updater.
 ## Getting started
 
 ```bash
-git clone https://github.com/klaus-2/koma-studio.git
-cd koma-studio
+git clone https://github.com/meishaven/manhwa-studio.git
+cd manhwa-studio
 cd apps/tauri
 
 # 1. Frontend dependencies
@@ -218,7 +216,7 @@ list. Nothing is required to run locally. Highlights:
 ### Optional: the auth server
 
 Accounts, login and the community feed are served by **the auth server bundled in `apps/auth-server/`**.
-KŌMA Studio runs fully in local mode without it. You only need it
+AiAN Studio runs fully in local mode without it. You only need it
 if you want authenticated features. Set `VITE_AUTH_DISABLED=false` to require the auth server instead;
 `dev:desktop` reads the same flag and starts the server for you. It issues
 JWTs with audience `"koma-studio-backend"`; see
@@ -227,7 +225,7 @@ and [`apps/auth-server/README.md`](../../apps/auth-server/README.md) for the set
 
 ## Privacy & telemetry
 
-KŌMA Studio ships **no analytics and no telemetry**. There is no event tracking, no usage reporting
+AiAN Studio ships **no analytics and no telemetry**. There is no event tracking, no usage reporting
 and no background beaconing. The complete set of outbound requests the app can make:
 
 | Call | When | Opt-out |
@@ -272,8 +270,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](../../CONTRIBUTING.md) for the
 ## Community
 
 - Discord: <https://discord.gg/tzaV2efD4e>
-- Website: <https://koma-studio.site/>
-- Email: <klaus@koma-studio.site>
+- Issues: <https://github.com/meishaven/manhwa-studio/issues>
 
 ## License
 

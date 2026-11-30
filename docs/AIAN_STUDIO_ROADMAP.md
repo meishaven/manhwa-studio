@@ -46,4 +46,4 @@ The following improvements were accepted for the AiAN Studio direction. Existing
 - Move the active codebase into a standalone `aian-studio` repository owned by the project maintainer, preserving the MIT license and all required third-party notices.
 - Set up a dedicated GitHub Pages project site with download links, documentation, release notes, and support links.
 - After the import, make the current supported branch the default branch and update repository metadata, issue links, release publishing, and updater endpoints.
-- Remove KŌMA-branded public copy and inherited URLs in phases. Do not blindly rename internal package namespaces, storage paths, IPC channels, or data directories until compatibility/migration tests exist.
+- Remove inherited public copy and inherited URLs in phases. Do not blindly rename internal package namespaces, storage paths, IPC channels, or data directories until compatibility/migration tests exist.
