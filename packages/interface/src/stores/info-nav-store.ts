@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Info Navigation Store (Enhanced)
+   AiAN Studio — Info Navigation Store (Enhanced)
    Guides & Resources navigation, progress, bookmarks
    ============================================================ */
 
