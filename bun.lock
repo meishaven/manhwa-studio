@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "koma",
+      "name": "aian-studio",
       "devDependencies": {
         "@types/react": "^19",
         "@types/react-dom": "^19",
@@ -195,7 +195,7 @@
         "vitest": "^4.1.12",
       },
     },
-    "apps/tools/koma-build-tool": {
+    "apps/tools/aian-release-tool": {
       "name": "@aian/release-tool",
       "version": "1.0.0",
       "dependencies": {
@@ -670,7 +670,7 @@
 
     "@koma/auth-server": ["@koma/auth-server@workspace:apps/auth-server"],
 
-    "@aian/release-tool": ["@aian/release-tool@workspace:apps/tools/koma-build-tool"],
+    "@aian/release-tool": ["@aian/release-tool@workspace:apps/tools/aian-release-tool"],
 
     "@koma/config": ["@koma/config@workspace:packages/config"],
 
