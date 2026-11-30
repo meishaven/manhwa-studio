@@ -3,6 +3,7 @@ import "../types";
 import { desktopBridge } from "@/lib/desktop-bridge";
 import { clampGlossary, type GlossaryTerm } from "./glossary";
 import { isRecord } from "./guards";
+import { clampFallbackModelChain } from "./modelFallbackChains";
 
 export type CustomLlmStage = "translation" | "ocr" | "clean";
 export type LlmProfilesPersistenceMode =
@@ -78,8 +79,6 @@ const CUSTOM_LLM_PROFILES_STORAGE_KEY = "koma-studio.custom-llm-profiles.v1";
 const LLM_SETTINGS_STORAGE_KEY = "koma-studio.llm-settings.v1";
 const GUEST_CUSTOM_LLM_PROFILE_SCOPE = "__guest__";
 const SHARED_CUSTOM_LLM_PROFILE_SCOPE = "__shared__";
-
-
 
 import {
   CLOUD_OCR_MODEL_SLUGS,
@@ -275,8 +274,6 @@ const getKnownCustomLlmProvider = (apiBase: string): KnownCustomLlmProvider => {
 
   return "generic";
 };
-
-
 
 export const inferCustomLlmTransport = (
   apiBase: string,
@@ -817,20 +814,8 @@ export const clampLlmRequestSettings = (
     neighbor_image_context_enabled:
       source.neighbor_image_context_enabled === true,
     translation_memory_enabled: source.translation_memory_enabled === true,
-    translation_fallback_chain: Array.isArray(source.translation_fallback_chain)
-      ? source.translation_fallback_chain
-          .filter((value): value is string => typeof value === 'string')
-          .map((value) => value.trim())
-          .filter((value, index, values) => value.length > 0 && values.indexOf(value) === index)
-          .slice(0, 4)
-      : [],
-    ocr_fallback_chain: Array.isArray(source.ocr_fallback_chain)
-      ? source.ocr_fallback_chain
-          .filter((value): value is string => typeof value === 'string')
-          .map((value) => value.trim())
-          .filter((value, index, values) => value.length > 0 && values.indexOf(value) === index)
-          .slice(0, 4)
-      : [],
+    translation_fallback_chain: clampFallbackModelChain(source.translation_fallback_chain),
+    ocr_fallback_chain: clampFallbackModelChain(source.ocr_fallback_chain),
     glossary: clampGlossary(source.glossary),
   };
 };

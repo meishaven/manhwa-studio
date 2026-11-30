@@ -108,6 +108,8 @@ describe("free AI provider catalog", () => {
     );
     expect(provider?.stages.translation?.requiresUserApiKey).toBe(false);
     expect(provider?.stages.ocr?.requiresUserApiKey).toBe(false);
+    expect(provider?.stages.translation?.allowCustomApiBase).toBe(true);
+    expect(provider?.stages.ocr?.allowCustomApiBase).toBe(true);
     expect(provider?.limitsSummary).toMatch(/does not provide GPU capacity/i);
   });
 
