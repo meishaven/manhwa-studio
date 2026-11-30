@@ -27,6 +27,7 @@ jobs:
       tauri: ${{ steps.filter.outputs.tauri }}
       auth: ${{ steps.filter.outputs.auth }}
       landing: ${{ steps.filter.outputs.landing }}
+      release_tool: ${{ steps.filter.outputs.release_tool }}
       python: ${{ steps.filter.outputs.python }}
       interface: ${{ steps.filter.outputs.interface }}
     steps:
@@ -54,6 +55,10 @@ jobs:
               - 'apps/auth-server/**'
             landing:
               - 'apps/landing/**'
+            release_tool:
+              - 'apps/tools/aian-release-tool/**'
+              - 'package.json'
+              - 'bun.lock'
             python:
               - 'packages/mini-backend/**'
 
@@ -124,6 +129,43 @@ jobs:
         run: bun run --filter @koma/tauri build:react
       - name: Validate E2E scenario matrix
         run: bun run --filter @koma/tauri qa:e2e-plan
+
+  release-tool:
+    name: AiAN release utility (build · Rust tests)
+    needs: changes
+    if: ${{ needs.changes.outputs.release_tool == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install dependencies (workspace root)
+        run: bun install --frozen-lockfile
+      - name: Build release utility UI
+        run: bun run --filter @aian/release-tool build
+      - name: Install Tauri build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential curl file libayatana-appindicator3-dev \
+            libssl-dev libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev patchelf
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/tools/aian-release-tool/src-tauri -> target
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path apps/tools/aian-release-tool/src-tauri/Cargo.toml -- --check
+      - name: Run release utility Rust tests
+        run: cargo test --manifest-path apps/tools/aian-release-tool/src-tauri/Cargo.toml
+      - name: Check release utility Rust binary
+        run: cargo check --manifest-path apps/tools/aian-release-tool/src-tauri/Cargo.toml --all-targets
 
   auth-server:
     name: Auth server (typecheck · test)
@@ -233,6 +275,9 @@ jobs:
             esac
           done < <(git ls-files '.env*' '**/.env*')
           exit $found
+
+      - name: Guard public AiAN identity
+        run: bun run check:branding
 
       - name: Reject compiled Python artifacts
         run: |
