@@ -1,5 +1,5 @@
 /* ============================================================
-   KŌMA STUDIO — Guides Home Dashboard
+   AiAN Studio — Guides Home Dashboard
    Category cards, search bar, continue reading, bookmarks
    ============================================================ */
 
