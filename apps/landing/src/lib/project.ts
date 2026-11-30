@@ -1,20 +1,14 @@
-/**
- * Project coordinates with zero imports.
- *
- * These live in their own module so content files (which are imported by
- * `site.ts`) can reference them without creating a circular import.
- */
+/** AiAN Studio project destinations. Configure a public domain and community links when they exist. */
 
-export const SITE_URL = "https://koma-studio.site";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? "";
+export const SITE_DISCORD_URL = process.env.NEXT_PUBLIC_DISCORD_URL?.trim() ?? "";
+export const SITE_CHAT_URL = process.env.NEXT_PUBLIC_CHAT_URL?.trim() ?? "";
 
-export const SITE_DISCORD_URL = "https://discord.gg/tzaV2efD4e";
-export const SITE_CHAT_URL = "https://chat.koma-studio.site";
-
-export const SITE_NAME = "KOMA Studio";
+export const SITE_NAME = "AiAN Studio";
 export const SITE_LICENSE = "MIT";
 
-export const SITE_REPO_OWNER = "klaus-2";
-export const SITE_REPO_NAME = "koma-studio";
+export const SITE_REPO_OWNER = "meishaven";
+export const SITE_REPO_NAME = "manhwa-studio";
 
 export const SITE_GITHUB_URL = `https://github.com/${SITE_REPO_OWNER}/${SITE_REPO_NAME}`;
 export const SITE_ISSUES_URL = `${SITE_GITHUB_URL}/issues`;
