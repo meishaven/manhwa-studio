@@ -5,11 +5,11 @@ export const legalContentPt: LegalContentBundle = {
   documents: {
     terms: {
       eyebrow: "Termos de Utilização",
-      title: "Termos de Utilização do KŌMA Studio",
+      title: "Termos de Utilização do AiAN Studio",
       summary:
-        "Regras que regem o acesso ao KŌMA Studio, integrações opcionais, áreas comunitárias e utilização das funcionalidades desktop e ligadas à web.",
+        "Regras que regem o acesso ao AiAN Studio, integrações opcionais, áreas comunitárias e utilização das funcionalidades desktop e ligadas à web.",
       highlights: [
-        "O KŌMA Studio combina aplicação desktop com autenticação web, atualizações, suporte e serviços remotos opcionais.",
+        "O AiAN Studio combina aplicação desktop com autenticação web, atualizações, suporte e serviços remotos opcionais.",
         "Continua a ser responsável pelos direitos, permissões e legalidade dos ficheiros, prompts, links e materiais que enviar ou publicar.",
         "Funcionalidades, integrações e controlos de segurança podem mudar quando mudarem leis, fornecedores ou exigências de prevenção de abuso.",
       ],
@@ -17,7 +17,7 @@ export const legalContentPt: LegalContentBundle = {
         {
           title: "1. Âmbito do serviço",
           paragraphs: [
-            "O KŌMA Studio disponibiliza ferramentas de limpeza, redraw, OCR, tradução, paginação, automação de fluxo, publicação assistida e outras funcionalidades de produtividade para scanlation. Parte das funções corre integralmente no dispositivo; outras dependem de infraestrutura remota para conta, suporte, atualizações, serviços geridos ou integrações ativadas pelo utilizador.",
+            "O AiAN Studio disponibiliza ferramentas de limpeza, redraw, OCR, tradução, paginação, automação de fluxo, publicação assistida e outras funcionalidades de produtividade para scanlation. Parte das funções corre integralmente no dispositivo; outras dependem de infraestrutura remota para conta, suporte, atualizações, serviços geridos ou integrações ativadas pelo utilizador.",
             "O serviço pode evoluir ao longo do tempo. Podemos adicionar, alterar, substituir ou descontinuar funcionalidades, fornecedores, catálogos de modelos, requisitos de segurança ou regras de compatibilidade quando tal for necessário para a operação do produto, conformidade legal ou integridade da infraestrutura.",
           ],
         },
@@ -36,8 +36,8 @@ export const legalContentPt: LegalContentBundle = {
         {
           title: "3. Conteúdo do utilizador, direitos e uso aceitável",
           paragraphs: [
-            "A titularidade do seu conteúdo mantém-se consigo. No entanto, concede ao KŌMA Studio os direitos limitados necessários para alojar, transmitir, colocar em cache, transformar, exibir ou processar esse conteúdo exclusivamente para executar as funcionalidades solicitadas, manter a segurança e prestar suporte.",
-            "Declara que possui os direitos, licenças, autorizações e fundamentos legais necessários para enviar, processar, publicar ou partilhar qualquer imagem, texto, prompt, log, anexo ou ligação utilizada no serviço. O KŌMA Studio não lhe concede direitos sobre obras de terceiros nem valida a sua cadeia de titularidade.",
+            "A titularidade do seu conteúdo mantém-se consigo. No entanto, concede ao AiAN Studio os direitos limitados necessários para alojar, transmitir, colocar em cache, transformar, exibir ou processar esse conteúdo exclusivamente para executar as funcionalidades solicitadas, manter a segurança e prestar suporte.",
+            "Declara que possui os direitos, licenças, autorizações e fundamentos legais necessários para enviar, processar, publicar ou partilhar qualquer imagem, texto, prompt, log, anexo ou ligação utilizada no serviço. O AiAN Studio não lhe concede direitos sobre obras de terceiros nem valida a sua cadeia de titularidade.",
           ],
           bullets: [
             "Não utilize o serviço para violar direitos de autor, marcas, privacidade, confidencialidade, direitos de personalidade ou segurança da plataforma.",
@@ -48,14 +48,14 @@ export const legalContentPt: LegalContentBundle = {
         {
           title: "4. Serviços de terceiros e integrações",
           paragraphs: [
-            "Funcionalidades como Blogger, Imgur, Discord webhook, fornecedores de IA com chave própria e outros conectores apenas funcionam quando os ativa deliberadamente. Ao acionar esses fluxos, o KŌMA Studio pode enviar o conteúdo selecionado, credenciais, metadados e instruções de execução necessárias para concluir a ação solicitada.",
+            "Funcionalidades como Blogger, Imgur, Discord webhook, fornecedores de IA com chave própria e outros conectores apenas funcionam quando os ativa deliberadamente. Ao acionar esses fluxos, o AiAN Studio pode enviar o conteúdo selecionado, credenciais, metadados e instruções de execução necessárias para concluir a ação solicitada.",
             "Serviços de terceiros operam segundo os seus próprios termos, avisos de privacidade, regras de retenção, limites e compromissos de disponibilidade. Não somos responsáveis por indisponibilidade, alterações de política, bloqueios de conta, tratamento de dados ou prejuízos causados por fornecedores que optou por ligar ou por credenciais configuradas por si.",
           ],
         },
         {
           title: "5. Disponibilidade, responsabilidade e atualizações",
           paragraphs: [
-            "O serviço é fornecido com base na disponibilidade e atualização contínua. Na máxima extensão permitida por lei, o KŌMA Studio não responde por danos indiretos, perda de lucro, atraso editorial, falha de publicação externa, indisponibilidade de fornecedor ou prejuízo causado por utilização ilícita ou não autorizada do serviço pelo utilizador.",
+            "O serviço é fornecido com base na disponibilidade e atualização contínua. Na máxima extensão permitida por lei, o AiAN Studio não responde por danos indiretos, perda de lucro, atraso editorial, falha de publicação externa, indisponibilidade de fornecedor ou prejuízo causado por utilização ilícita ou não autorizada do serviço pelo utilizador.",
             "Nada nestes termos exclui direitos irrenunciáveis do consumidor ou de privacidade. Podemos atualizar estes termos e os avisos relacionados quando mudarem o produto, a lei, os fornecedores ou o perfil de risco. A versão em vigor é publicada no Centro Jurídico e poderá ser exigida nova aceitação para continuidade de utilização.",
           ],
         },
@@ -63,11 +63,11 @@ export const legalContentPt: LegalContentBundle = {
     },
     privacy: {
       eyebrow: "Política de Privacidade",
-      title: "Política de Privacidade do KŌMA Studio",
+      title: "Política de Privacidade do AiAN Studio",
       summary:
-        "Como o KŌMA Studio recolhe, utiliza, partilha, armazena e protege dados pessoais relacionados com contas, suporte, segurança, integrações e funcionalidades comunitárias.",
+        "Como o AiAN Studio recolhe, utiliza, partilha, armazena e protege dados pessoais relacionados com contas, suporte, segurança, integrações e funcionalidades comunitárias.",
       highlights: [
-        "O KŌMA Studio atua como responsável pelo tratamento nas operações aqui descritas, exceto quando um terceiro atua em nome próprio como responsável independente.",
+        "O AiAN Studio atua como responsável pelo tratamento nas operações aqui descritas, exceto quando um terceiro atua em nome próprio como responsável independente.",
         "Tratamos dados de conta, dispositivo, suporte, moderação e integrações para operar o serviço, proteger utilizadores e cumprir obrigações legais.",
         "Não utilizamos cookies publicitários no produto atual e não vendemos dados pessoais.",
       ],
@@ -75,7 +75,7 @@ export const legalContentPt: LegalContentBundle = {
         {
           title: "1. Âmbito e papel de responsável pelo tratamento",
           paragraphs: [
-            "Esta política aplica-se à aplicação desktop do KŌMA Studio, aos fluxos web de autenticação, às operações de suporte, aos fluxos de bug report, às áreas comunitárias e aos serviços conectados. Para os tratamentos aqui descritos, o KŌMA Studio atua como responsável pelo tratamento, exceto quando outro fornecedor define autonomamente as finalidades e os meios do tratamento.",
+            "Esta política aplica-se à aplicação desktop do AiAN Studio, aos fluxos web de autenticação, às operações de suporte, aos fluxos de bug report, às áreas comunitárias e aos serviços conectados. Para os tratamentos aqui descritos, o AiAN Studio atua como responsável pelo tratamento, exceto quando outro fornecedor define autonomamente as finalidades e os meios do tratamento.",
             "Fornecedores de email, IA ligada por si, plataformas externas de publicação e parceiros de infraestrutura podem atuar como subcontratantes ou responsáveis independentes, consoante a atividade. Os próprios documentos legais desses terceiros também se aplicam aos dados tratados em nome próprio por eles.",
           ],
         },
@@ -118,19 +118,19 @@ export const legalContentPt: LegalContentBundle = {
     },
     cookies: {
       eyebrow: "Política de Cookies",
-      title: "Política de Cookies do KŌMA Studio",
+      title: "Política de Cookies do AiAN Studio",
       summary:
-        "Como o KŌMA Studio utiliza cookies, armazenamento local e tecnologias relacionadas para autenticação, segurança e operação do produto.",
+        "Como o AiAN Studio utiliza cookies, armazenamento local e tecnologias relacionadas para autenticação, segurança e operação do produto.",
       highlights: [
         "O produto atual depende sobretudo de cookies estritamente necessários e armazenamento local indispensáveis para autenticar utilizadores e manter a segurança.",
         "A aplicação desktop também guarda parte dos dados localmente através do Electron e do armazenamento da app, e não apenas através de cookies do navegador.",
-        "Se o KŌMA Studio passar a usar analytics, publicidade ou personalização baseada em cookies não estritamente necessários, esta política e os controlos relacionados serão atualizados antes de esse uso se tornar padrão.",
+        "Se o AiAN Studio passar a usar analytics, publicidade ou personalização baseada em cookies não estritamente necessários, esta política e os controlos relacionados serão atualizados antes de esse uso se tornar padrão.",
       ],
       sections: [
         {
           title: "1. Tecnologias utilizadas",
           paragraphs: [
-            "O KŌMA Studio pode utilizar cookies HttpOnly, cookies de sessão, armazenamento do navegador, armazenamento da app desktop, preferências de email memorizado, identificadores de dispositivo e tecnologias equivalentes para manter sessão iniciada, proteger sessões, memorizar o estado do produto e suportar fluxos de autenticação, recuperação e atualização.",
+            "O AiAN Studio pode utilizar cookies HttpOnly, cookies de sessão, armazenamento do navegador, armazenamento da app desktop, preferências de email memorizado, identificadores de dispositivo e tecnologias equivalentes para manter sessão iniciada, proteger sessões, memorizar o estado do produto e suportar fluxos de autenticação, recuperação e atualização.",
           ],
         },
         {
@@ -147,7 +147,7 @@ export const legalContentPt: LegalContentBundle = {
         {
           title: "3. Armazenamento local e persistência no desktop",
           paragraphs: [
-            "O KŌMA Studio pode guardar preferências não sensíveis localmente, como estado da interface, idioma selecionado, email memorizado, presets, escolha do canal de atualização ou ajustes de conveniência no fluxo de trabalho. Definições de integração ou tokens também podem ser guardados localmente quando a funcionalidade o exigir e o produto for concebido para manter essa informação no dispositivo sempre que possível.",
+            "O AiAN Studio pode guardar preferências não sensíveis localmente, como estado da interface, idioma selecionado, email memorizado, presets, escolha do canal de atualização ou ajustes de conveniência no fluxo de trabalho. Definições de integração ou tokens também podem ser guardados localmente quando a funcionalidade o exigir e o produto for concebido para manter essa informação no dispositivo sempre que possível.",
           ],
         },
         {
@@ -160,9 +160,9 @@ export const legalContentPt: LegalContentBundle = {
     },
     content: {
       eyebrow: "Política de Uso e Conteúdo",
-      title: "Política de Uso e Conteúdo do KŌMA Studio",
+      title: "Política de Uso e Conteúdo do AiAN Studio",
       summary:
-        "Regras para ficheiros enviados, conteúdo comunitário, bug reports, publicação externa, moderação e utilização lícita das funcionalidades do KŌMA Studio.",
+        "Regras para ficheiros enviados, conteúdo comunitário, bug reports, publicação externa, moderação e utilização lícita das funcionalidades do AiAN Studio.",
       highlights: [
         "Só pode processar ou publicar conteúdo quando tiver direitos ou autorização legal para o fazer.",
         "Funcionalidades comunitárias e de publicação podem ser moderadas, restringidas ou removidas quando gerarem risco jurídico, abuso ou risco de segurança.",
@@ -189,7 +189,7 @@ export const legalContentPt: LegalContentBundle = {
         {
           title: "3. Publicação externa, fornecedores de IA e integrações",
           paragraphs: [
-            "Ao usar Blogger, Imgur, Discord webhook, fornecedores de IA, uploads ou outros conectores externos, instrui o KŌMA Studio a transmitir os ficheiros, prompts, resultados, metadados e instruções técnicas necessários para concluir a ação. É sua responsabilidade confirmar que o destino, o público e as permissões são adequados antes de acionar a transferência.",
+            "Ao usar Blogger, Imgur, Discord webhook, fornecedores de IA, uploads ou outros conectores externos, instrui o AiAN Studio a transmitir os ficheiros, prompts, resultados, metadados e instruções técnicas necessários para concluir a ação. É sua responsabilidade confirmar que o destino, o público e as permissões são adequados antes de acionar a transferência.",
           ],
         },
         {
