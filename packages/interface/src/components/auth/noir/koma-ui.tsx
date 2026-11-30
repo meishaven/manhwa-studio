@@ -7,7 +7,7 @@ export const Hanko = ({ size = 44 }: { size?: number }) => (
     style={{ width: size, height: size }}
   >
     <span className="font-display font-black leading-none text-ink" style={{ fontSize: size * 0.34 }}>
-      コマ
+      A
     </span>
   </div>
 );
