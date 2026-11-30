@@ -89,19 +89,59 @@ fn is_safe_remote_path(value: &str) -> bool {
         && !value.contains("//")
 }
 
+fn is_safe_remote_user(value: &str) -> bool {
+    !value.is_empty()
+        && value.len() <= 32
+        && value.chars().next().is_some_and(|ch| ch.is_ascii_alphabetic() || ch == '_')
+        && value.chars().all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '-' | '.'))
+}
+
+fn is_safe_release_channel(value: &str) -> bool {
+    !value.is_empty()
+        && value.len() <= 32
+        && value.chars().all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '-'))
+}
+
+fn is_safe_remote_path(value: &str) -> bool {
+    if !value.starts_with('/')
+        || value.len() <= 1
+        || !value.chars().all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '/' | '-' | '_' | '.'))
+        || value.contains("//")
+    {
+        return false;
+    }
+
+    let path = value.trim_end_matches('/');
+    let segments: Vec<&str> = path.split('/').filter(|segment| !segment.is_empty()).collect();
+    if segments.len() < 2 || segments.iter().any(|segment| *segment == "." || *segment == "..") {
+        return false;
+    }
+
+    !matches!(
+        path,
+        "/var" | "/var/www" | "/var/www/html" | "/home" | "/root" | "/etc"
+            | "/usr" | "/opt" | "/srv" | "/tmp" | "/mnt"
+    )
+}
+
 fn require_artifact_target(config: &BuildConfig) -> Result<(), String> {
-    if !is_safe_remote_host(&config.vps_host) || !is_safe_remote_path(&config.vps_path) {
-        return Err("Configure AIAN_DEPLOY_HOST and a safe absolute AIAN_DEPLOY_ROOT before publishing artifacts.".into());
+    if !is_safe_remote_host(&config.vps_host)
+        || !is_safe_remote_user(&config.vps_user)
+        || !is_safe_remote_path(&config.vps_path)
+        || !is_safe_release_channel(&config.channel)
+    {
+        return Err("Configure AIAN_DEPLOY_HOST, AIAN_DEPLOY_USER, a scoped AIAN_DEPLOY_ROOT and a safe UPDATE_CHANNEL before publishing artifacts.".into());
     }
     Ok(())
 }
 
 fn require_site_target(config: &BuildConfig) -> Result<(), String> {
     if !is_safe_remote_host(&config.vps_host)
+        || !is_safe_remote_user(&config.vps_user)
         || !is_safe_remote_path(&config.site_path)
         || !is_safe_remote_host(&config.site_host)
     {
-        return Err("Configure AIAN_DEPLOY_HOST, AIAN_SITE_HOST and a safe absolute AIAN_SITE_DEPLOY_PATH before deploying the site.".into());
+        return Err("Configure AIAN_DEPLOY_HOST, AIAN_DEPLOY_USER, AIAN_SITE_HOST and a scoped AIAN_SITE_DEPLOY_PATH before deploying the site.".into());
     }
     Ok(())
 }
@@ -132,8 +172,8 @@ impl BuildConfig {
             vps_user: std::env::var("AIAN_DEPLOY_USER").unwrap_or_else(|_| "ubuntu".into()),
             vps_path: std::env::var("AIAN_DEPLOY_ROOT").unwrap_or_default(),
             ssh_key: std::env::var("AIAN_DEPLOY_SSH_KEY").unwrap_or_else(|_| format!("{}/.ssh/id_ed25519", std::env::var("HOME").or(std::env::var("USERPROFILE")).unwrap_or_else(|_| ".".into()))),
-            version: std::env::var("BUILD_VERSION").unwrap_or_else(|_| "2.0.0-alpha.3".into()),
-            channel: std::env::var("UPDATE_CHANNEL").unwrap_or_else(|_| "beta".into()),
+            version: std::env::var("BUILD_VERSION").unwrap_or_else(|_| "1.0.6".into()),
+            channel: std::env::var("UPDATE_CHANNEL").unwrap_or_else(|_| "stable".into()),
         }
     }
 }
