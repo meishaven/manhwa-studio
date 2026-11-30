@@ -28,7 +28,7 @@
       <span class="font-accent italic text-crimson">pipeline</span>
     </h2>
     <p class="mt-1 font-mono text-xs text-paper-dim">
-      Build + manifest + upload para VPS.
+      Build the release locally. Remote publishing is a separate, optional action.
     </p>
   </div>
 
@@ -37,12 +37,12 @@
       <div>
         <span class="font-display text-sm font-black uppercase tracking-wide text-paper">Full Pipeline</span>
         <div class="mt-1 flex items-center gap-2">
-          <span class="stamp">VPS</span>
-          <span class="font-mono text-[10px] text-paper-dim">beta / $KOMA_VPS_HOST</span>
+          <span class="stamp">Remote</span>
+          <span class="font-mono text-[10px] text-paper-dim">beta / $AIAN_DEPLOY_HOST</span>
         </div>
       </div>
       <button class="btn-primary" disabled={busy} onclick={run}>
-        {busy ? "Running…" : "Build + Upload"}
+        {busy ? "Running…" : "Build Release"}
         <span class="font-mono text-xs">{busy ? "⏳" : "↑"}</span>
       </button>
     </div>
