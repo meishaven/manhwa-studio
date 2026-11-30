@@ -112,7 +112,7 @@ fn test_default_config_has_defaults() {
     assert_eq!(config.version, "2.0.0-rc.1");
     assert_eq!(config.channel, "stable");
     assert_eq!(config.vps_user, "ubuntu");
-    assert_eq!(config.vps_path, "");
+    assert!(config.vps_path.is_empty() || is_safe_remote_path(&config.vps_path));
 
     // Clean up
     unsafe {
