@@ -22,23 +22,23 @@
 
 <div>
   <div class="mb-6">
-    <span class="kicker">// deploy</span>
+    <span class="kicker">// release</span>
     <h2 class="font-display text-xl font-black uppercase tracking-tight text-paper">
-      Update
-      <span class="font-accent italic text-crimson">pipeline</span>
+      Local
+      <span class="font-accent italic text-crimson">release</span>
     </h2>
     <p class="mt-1 font-mono text-xs text-paper-dim">
-      Build the release locally. Remote publishing is a separate, optional action.
+      Build the Windows installer locally. Optional remote publishing is configured separately and stays disabled until you set an AiAN-owned target.
     </p>
   </div>
 
   <div class="card p-5">
     <div class="flex items-center justify-between">
       <div>
-        <span class="font-display text-sm font-black uppercase tracking-wide text-paper">Full Pipeline</span>
+        <span class="font-display text-sm font-black uppercase tracking-wide text-paper">Desktop installer</span>
         <div class="mt-1 flex items-center gap-2">
-          <span class="stamp">Remote</span>
-          <span class="font-mono text-[10px] text-paper-dim">beta / $AIAN_DEPLOY_HOST</span>
+          <span class="stamp">Local</span>
+          <span class="font-mono text-[10px] text-paper-dim">No remote service configured</span>
         </div>
       </div>
       <button class="btn-primary" disabled={busy} onclick={run}>
