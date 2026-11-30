@@ -1,6 +1,4 @@
-/* AiAN Studio — one coherent desktop workspace design layer.
-   Compatibility component selectors remain stable while their presentation
-   moves away from the inherited visual system. */
+/* AiAN Studio — cohesive desktop workspace system. */
 
 :root[data-theme-family='noir'] {
   --aian-bg: #111518;
@@ -59,7 +57,7 @@
   --auth-input-border: #d4ddd7;
 }
 
-/* The chapter frame: neutral surfaces keep the artwork as the focal point. */
+/* Chapter workspace surfaces */
 :root[data-theme-family='noir'] .koma-dash {
   background: var(--aian-bg);
   color: var(--aian-text);
@@ -104,7 +102,7 @@
 }
 :root[data-theme-family='noir'] .koma-stage__empty p { color: var(--aian-text); }
 
-/* Reusable surfaces — flatter, clearer borders, restrained shadow. */
+/* Reusable surfaces: flatter elevation, readable borders, no decorative glow. */
 :root[data-theme-family='noir'] .koma-card-surface,
 :root[data-theme-family='noir'] .koma-tools__config,
 :root[data-theme-family='noir'] .koma-tools__hint,
@@ -122,7 +120,6 @@
 :root[data-theme-family='noir'] .koma-stg-section__desc,
 :root[data-theme-family='noir'] .koma-tools__hint { color: var(--aian-muted); }
 :root[data-theme-family='noir'] .koma-tools__hint svg { color: var(--aian-jade); opacity: 1; }
-:root[data-theme-family='noir'] .koma-tools__configTitle { font-weight: 650; }
 
 :root[data-theme-family='noir'] .koma-field input,
 :root[data-theme-family='noir'] .koma-field select,
