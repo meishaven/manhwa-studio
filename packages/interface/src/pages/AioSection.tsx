@@ -41,17 +41,20 @@ const AioSectionClassic = memo(function AioSectionClassic({
       onDragOver={dragHandle?.onSectionDragOver}
       onDrop={dragHandle?.onSectionDrop}
     >
-      <button
-        type="button"
-        className="koma-aio-section__header"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-      >
-        <span className="koma-aio-section__header-icon" aria-hidden="true">
-          <Icon size={12} />
-        </span>
-        <span className="koma-aio-section__title">{title}</span>
-        {badge}
+      <div className="koma-aio-section__header-row">
+        <button
+          type="button"
+          className="koma-aio-section__header"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+        >
+          <span className="koma-aio-section__header-icon" aria-hidden="true">
+            <Icon size={12} />
+          </span>
+          <span className="koma-aio-section__title">{title}</span>
+          {badge}
+          <ChevronDown size={12} className="koma-aio-section__chevron" />
+        </button>
         {dragHandle && (
           <span
             className="koma-aio-section__drag-handle"
@@ -62,15 +65,12 @@ const AioSectionClassic = memo(function AioSectionClassic({
             title={dragHandle.label}
             onDragStart={dragHandle.onDragStart}
             onDragEnd={dragHandle.onDragEnd}
-            onClick={(event) => event.stopPropagation()}
             onKeyDown={(event: KeyboardEvent<HTMLSpanElement>) => {
               if (event.key === 'ArrowUp') {
                 event.preventDefault();
-                event.stopPropagation();
                 dragHandle.onMoveBy?.(-1);
               } else if (event.key === 'ArrowDown') {
                 event.preventDefault();
-                event.stopPropagation();
                 dragHandle.onMoveBy?.(1);
               }
             }}
@@ -78,8 +78,7 @@ const AioSectionClassic = memo(function AioSectionClassic({
             <GripVertical size={13} />
           </span>
         )}
-        <ChevronDown size={12} className="koma-aio-section__chevron" />
-      </button>
+      </div>
 
       {open && <div className="koma-aio-section__body">{children}</div>}
     </div>
