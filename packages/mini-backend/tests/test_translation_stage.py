@@ -288,6 +288,22 @@ class RunCachedTranslationSeamTests(unittest.TestCase):
         self.assertEqual(len(result.records), 1)
         self.assertEqual(result.records[0]["translated_text"], "ok-konnichiwa")
 
+    def test_llm_settings_parse_separate_translation_and_ocr_fallback_chains(self) -> None:
+        settings = clamp_llm_request_settings(
+            {
+                "translation_fallback_chain": ["google_translate", "groq"],
+                "ocr_fallback_chain": ["google_cloud_vision", "microsoft_vision"],
+            }
+        )
+        self.assertEqual(
+            settings.translation_fallback_chain,
+            ("google_translate", "groq"),
+        )
+        self.assertEqual(
+            settings.ocr_fallback_chain,
+            ("google_cloud_vision", "microsoft_vision"),
+        )
+
     def _run(
         self,
         resolver: _Resolver,
