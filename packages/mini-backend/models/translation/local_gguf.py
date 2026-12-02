@@ -154,7 +154,7 @@ class GGUFLocalTranslator(LocalTranslatorBase):
         )
         if request.adult_content_fidelity:
             system_prompt += (
-                "\\n\\nADULT CONTENT FIDELITY:\\n"
+                "\n\nADULT CONTENT FIDELITY:\n"
                 "Faithfully translate explicit adult dialogue in the source. Preserve its meaning, "
                 "degree of explicitness, tone, and intensity. Do not censor, euphemize, soften, "
                 "omit, sanitize, or invent detail."
