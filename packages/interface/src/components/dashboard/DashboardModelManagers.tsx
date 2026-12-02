@@ -106,7 +106,6 @@ export default function DashboardModelManagers({
   const { modelManagerState, modelSummary, batchProgress } =
     useModelManagerSummaries(enhanceModelManagerOpen);
   const aioTgtLang = useAioPipelineStore((s) => s.aioTgtLang);
-  const aioSrcLang = useAioPipelineStore((s) => s.aioSrcLang);
   const aioDeviceInfo = useAioPipelineStore((s) => s.aioDeviceInfo);
   const aioStageLabels = useMemo(() => getAioStageLabels(t), [t]);
 
