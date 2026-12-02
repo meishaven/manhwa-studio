@@ -6,6 +6,11 @@ import { CleanImageModelManagerModal } from '../ModelManagerModal/CleanImageMode
 import { EnhanceImageModelManagerModal } from '../ModelManagerModal/EnhanceImageModelManagerModal';
 import { useCallback, useMemo, useRef } from 'react';
 import { useI18n } from '../../i18n';
+import { buildUrl } from '../../config/api';
+import { fetchWithTimeoutAndRetry } from '../../utils/http';
+import { materializePageForProcessing, releasePage } from '../../utils/page-source';
+import { useImageCollectionStore } from '../../pages/dashboard/stores/image-collection-store';
+import { useLlmProvidersStore } from '../../pages/dashboard/stores/llm-providers-store';
 import { getAioStageLabels } from '../../constants/dashboard.constants';
 import {
   useModelManagerGatedState,
@@ -101,7 +106,151 @@ export default function DashboardModelManagers({
   const { modelManagerState, modelSummary, batchProgress } =
     useModelManagerSummaries(enhanceModelManagerOpen);
   const aioTgtLang = useAioPipelineStore((s) => s.aioTgtLang);
+  const aioSrcLang = useAioPipelineStore((s) => s.aioSrcLang);
   const aioStageLabels = useMemo(() => getAioStageLabels(t), [t]);
+
+  const testModel = useCallback(
+    async (modelKey: string): Promise<{ ok: boolean; message: string }> => {
+      const startedAt = Date.now();
+      const stage = activeModelManagerStage;
+      const errorMessage = async (response: Response): Promise<string> => {
+        const payload: unknown = await response.json().catch(() => null);
+        if (
+          typeof payload === 'object' &&
+          payload !== null &&
+          'detail' in payload
+        ) {
+          const detail = payload.detail;
+          if (typeof detail === 'string') return detail;
+          if (detail && typeof detail === 'object') {
+            const record = detail as Record<string, unknown>;
+            if (typeof record.error === 'string') return record.error;
+            if (typeof record.message === 'string') return record.message;
+          }
+        }
+        return `HTTP ${response.status} ${response.statusText}`.trim();
+      };
+
+      try {
+        if (stage === 'getTranslations') {
+          const samples: Record<string, string> = {
+            ko: '안녕하세요. 잘 지냈어요?',
+            ja: 'こんにちは。元気でしたか？',
+            zh: '你好，最近怎么样？',
+            'zh-cn': '你好，最近怎么样？',
+            en: 'Hello. How have you been?',
+          };
+          const sample = samples[aioSrcLang.toLowerCase()];
+          if (!sample) {
+            return {
+              ok: false,
+              message: `No built-in diagnostic sample is available for ${aioSrcLang.toUpperCase()} yet.`,
+            };
+          }
+          const form = new FormData();
+          form.append('model_key', modelKey);
+          form.append('source_language', aioSrcLang);
+          form.append('target_language', aioTgtLang);
+          form.append(
+            'regions',
+            JSON.stringify([{ id: 'aian-model-diagnostic', text: sample, source: 'manual' }]),
+          );
+          form.append('llm_settings', JSON.stringify(useLlmProvidersStore.getState().llmSettings));
+          const response = await fetchWithTimeoutAndRetry(
+            buildUrl('localUrl', '/translate'),
+            { method: 'POST', body: form },
+            { timeoutMs: 120_000, retryCount: 0 },
+          );
+          if (!response.ok) {
+            return { ok: false, message: await errorMessage(response) };
+          }
+          const payload: unknown = await response.json();
+          const regions =
+            typeof payload === 'object' &&
+            payload !== null &&
+            'regions' in payload &&
+            Array.isArray(payload.regions)
+              ? payload.regions
+              : [];
+          const translated =
+            regions.length > 0 &&
+            typeof regions[0] === 'object' &&
+            regions[0] !== null &&
+            'translated_text' in regions[0] &&
+            typeof regions[0].translated_text === 'string'
+              ? regions[0].translated_text.trim()
+              : '';
+          if (!translated) {
+            return { ok: false, message: 'The model returned no translated text.' };
+          }
+          const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1);
+          return {
+            ok: true,
+            message: `Translation test passed · ${elapsed}s · “${translated.slice(0, 100)}”`,
+          };
+        }
+
+        if (stage === 'recognizeText') {
+          const pageState = useImageCollectionStore.getState();
+          const activeImage = pageState.images.find((image) => image.id === pageState.activeId);
+          if (!activeImage) {
+            return { ok: false, message: 'Open a page first to test an OCR model.' };
+          }
+          const materialized = await materializePageForProcessing(activeImage);
+          try {
+            const form = new FormData();
+            form.append('file', materialized.file);
+            form.append('model_key', modelKey);
+            form.append('language', aioSrcLang);
+            // No regions are supplied: the backend runs its normal detector,
+            // then passes those crops through the exact OCR model under test.
+            form.append('use_gpu', 'false');
+            const response = await fetchWithTimeoutAndRetry(
+              buildUrl('localUrl', '/ocr'),
+              { method: 'POST', body: form },
+              { timeoutMs: 480_000, retryCount: 0 },
+            );
+            if (!response.ok) {
+              return { ok: false, message: await errorMessage(response) };
+            }
+            const payload: unknown = await response.json();
+            const regions =
+              typeof payload === 'object' &&
+              payload !== null &&
+              'regions' in payload &&
+              Array.isArray(payload.regions)
+                ? payload.regions
+                : [];
+            const recognized = regions
+              .filter(
+                (region): region is Record<string, unknown> =>
+                  typeof region === 'object' && region !== null,
+              )
+              .map((region) => region.text)
+              .filter((value): value is string => typeof value === 'string' && value.trim().length > 0);
+            const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1);
+            const preview = recognized.slice(0, 3).join(' / ').slice(0, 110);
+            return {
+              ok: true,
+              message: recognized.length > 0
+                ? `OCR test completed · ${recognized.length} regions · ${elapsed}s · “${preview}”`
+                : `OCR runtime responded in ${elapsed}s, but no text was recognized on the active page. Check detection and crop selection.`,
+            };
+          } finally {
+            releasePage(activeImage);
+          }
+        }
+
+        return { ok: false, message: 'Diagnostics are not available for this stage yet.' };
+      } catch (error) {
+        return {
+          ok: false,
+          message: error instanceof Error ? error.message : 'Model diagnostic failed unexpectedly.',
+        };
+      }
+    },
+    [activeModelManagerStage, aioSrcLang, aioTgtLang],
+  );
 
   const openedOnceRef = useRef({
     getTranslations: false,
@@ -253,6 +402,7 @@ export default function DashboardModelManagers({
           onUninstallModel={handleUninstallModel}
           onRetryModel={handleRetryModel}
           onCancelModel={handleCancelModel}
+          onTestModel={testModel}
           onSelectModel={handleSelectTranslationModel}
           onInstallAll={handleInstallAll}
           onCancelAll={handleCancelAll}
@@ -313,6 +463,7 @@ export default function DashboardModelManagers({
           onUninstallModel={handleUninstallModel}
           onRetryModel={handleRetryModel}
           onCancelModel={handleCancelModel}
+          onTestModel={testModel}
           onSelectModel={handleSelectRecognizeModel}
           onInstallAll={handleInstallAll}
           onCancelAll={handleCancelAll}
