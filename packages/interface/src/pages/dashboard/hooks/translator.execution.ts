@@ -419,7 +419,7 @@ interface UseTranslatorRetranslateArgs {
   localApiUrl: string;
   selectedCustomTranslationProfile: CustomProfileLike | null;
   ensureVerifiedEmailOrNotify: () => boolean;
-  resolveTranslatorTranslationExecution: () => Promise<TranslationExecutionResult>;
+  resolveTranslatorTranslationExecution: (modelKeyOverride?: string) => Promise<TranslationExecutionResult>;
   setDiscordTranslating: (targetLabel: string, sourceLanguage: string, targetLanguage: string) => Promise<void>;
   syncDiscordForTab: () => Promise<void> | void;
   recordProcessedPages: (pages: number) => void;
@@ -472,6 +472,7 @@ export function useTranslatorRetranslate({
   return useCallback(async (
     imageId: string,
     regionIds?: string[],
+    modelKeyOverride?: string,
   ) => {
     if (!ensureVerifiedEmailOrNotify()) return;
     const imgData = images.find((image) => image.id === imageId);
@@ -500,7 +501,7 @@ export function useTranslatorRetranslate({
       const {
         selectedTranslationKey,
         useLlmSettingsForTranslation,
-      } = await resolveTranslatorTranslationExecution();
+      } = await resolveTranslatorTranslationExecution(modelKeyOverride);
       await setDiscordTranslating(imgData.file.name, srcLang, tgtLang);
       setStatusMessage(
         t(regionIds?.length ? 'translatorRetranslate.retranslatingRegion' : 'translatorRetranslate.retranslatingActive'),
@@ -529,7 +530,7 @@ export function useTranslatorRetranslate({
               ? withSfxTranslationSettings(llmSettings, sfxExtraContext)
               : llmSettings)
           : null,
-        customProfile: useLlmSettingsForTranslation
+        customProfile: useLlmSettingsForTranslation && modelKeyOverride === undefined
           ? selectedCustomTranslationProfile
           : null,
       },
