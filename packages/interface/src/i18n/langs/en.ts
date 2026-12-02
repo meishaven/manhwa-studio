@@ -1832,6 +1832,10 @@ export const enMessages = {
     'Send the page image as multimodal context',
   'dashboard.aio.translation.memoryToggle':
     'Reuse translations from the local memory',
+  'dashboard.aio.translation.adultContentFidelityToggle':
+    'Preserve explicit adult dialogue (supported text models)',
+  'dashboard.aio.translation.adultContentFidelityHint':
+    'Adds instructions to prompt-capable text translators. It cannot override provider policies and does not change fixed machine-translation services such as DeepL.',
   'dashboard.aio.translation.memory':
     'Reads are opt-in (default off): past translations are reused from your local database only while this is on. Writing to the local memory store is always active and sends nothing off-device.',
   'dashboard.aio.translation.tmHitCount':
