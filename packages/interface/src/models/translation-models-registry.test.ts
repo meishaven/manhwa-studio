@@ -26,11 +26,8 @@ const NLLB_MANAGED_RUNTIME_FAMILIES = [
   { id: "nllb-200-1.3b", runtimeFamily: "transformers" },
   { id: "nllb-200-1.3b-int8-ct2", runtimeFamily: "ctranslate2" },
 ] as const;
-const VERSION_BUMPED_MODEL_IDS = [
-  ...TRANSFORMERS_MODEL_IDS,
-  ...NLLB_MANAGED_MODEL_IDS,
-  "paddleocr_vl_1_5",
-];
+const VERSION_BUMPED_MODEL_IDS = [...TRANSFORMERS_MODEL_IDS, ...NLLB_MANAGED_MODEL_IDS];
+const PADDLEOCR_UPDATE_MODEL_IDS = ["paddleocr_vl_1_5"] as const;
 const PREVIOUS_REGISTRY_VERSION = "1.1.0";
 
 describe("translation models registry", () => {
@@ -118,7 +115,9 @@ describe("translation models registry", () => {
       .map((result) => result.modelId)
       .sort();
 
-    expect(updateIds).toEqual([...VERSION_BUMPED_MODEL_IDS].sort());
+    expect(updateIds).toEqual(
+      [...VERSION_BUMPED_MODEL_IDS, ...PADDLEOCR_UPDATE_MODEL_IDS].sort(),
+    );
   });
 
   test("no longer flags any translation model as download_only", () => {
