@@ -296,6 +296,8 @@ def _consult_persistent_cache(
         [(term.source, term.target, term.never_translate) for term in settings.glossary]
     )
     mode = (request.translation_mode or "").strip().lower() or "default"
+    if settings.adult_content_fidelity:
+        mode += "+adult-fidelity"
     keys_by_id = {
         seed["id"]: persistent_cache_key(
             model_key,
@@ -446,6 +448,7 @@ async def _translate_masked(
     extra_context: str,
     translation_notes_enabled: bool,
     translation_mode: str,
+    adult_content_fidelity: bool,
 ) -> list[TranslationTextResult]:
     """Fresh dispatch through the never-translate mask (local engines only).
 
@@ -488,6 +491,7 @@ async def _translate_masked(
         extra_context=extra_context,
         translation_notes_enabled=translation_notes_enabled,
         translation_mode=translation_mode,
+        adult_content_fidelity=adult_content_fidelity,
     )
     blank_runs = [result for result in results if not result.translated_text.strip()]
     if blank_runs:
@@ -709,6 +713,7 @@ async def run_cached_translation(
                 extra_context=effective_context,
                 translation_notes_enabled=settings.translation_notes_enabled,
                 translation_mode=request.translation_mode,
+                adult_content_fidelity=settings.adult_content_fidelity,
             )
         else:
             results = await translator.translate(
@@ -718,6 +723,7 @@ async def run_cached_translation(
                 extra_context=effective_context,
                 translation_notes_enabled=settings.translation_notes_enabled,
                 translation_mode=request.translation_mode,
+                adult_content_fidelity=settings.adult_content_fidelity,
             )
         # A provider that gave up on every region answers with empty text. This
         # has to fail inside the attempt so a fallback chain can try the next
