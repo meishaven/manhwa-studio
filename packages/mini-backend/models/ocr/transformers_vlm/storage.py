@@ -45,6 +45,7 @@ VLM_MIN_VRAM_BYTES: Final[dict[str, int]] = {
 class HfModelSource:
     repo: str
     files: tuple[str, ...]
+    revision: str = "main"
 
 
 _TRANSFORMERS_VLM_MODEL_SOURCES: dict[str, HfModelSource] = {
@@ -118,6 +119,7 @@ _TRANSFORMERS_VLM_MODEL_SOURCES: dict[str, HfModelSource] = {
     ),
     "paddleocr_vl_1_5": HfModelSource(
         repo="PaddlePaddle/PaddleOCR-VL-1.5",
+        revision="1e5216083435c7851caad5d691ef55aab81b5949",
         files=(
             "added_tokens.json",
             "chat_template.jinja",
@@ -216,7 +218,7 @@ def ensure_transformers_vlm_model_installed(model_id: str) -> InstallPayload:
         repo=source.repo,
         files=list(source.files),
         target_dir=model_dir,
-        revision="main",
+        revision=source.revision,
         sha256_by_file={path: str(assets_by_path[path]["sha256"]) for path in source.files},
         size_by_file={path: int(assets_by_path[path]["size"]) for path in source.files},
     )
