@@ -91,7 +91,7 @@ describe("translation models registry", () => {
   });
 
   test("bumps PaddleOCR-VL 1.5 so existing installs receive the remote-code fix", () => {
-    const model = getTranslationModelById("paddleocr_vl_1_5");
+    const model = getLocalAioModelById("paddleocr_vl_1_5");
     expect(model).not.toBeNull();
     expect(model?.version).toBe("1.1.1");
     expect(model?.runtimeFamily).toBe("transformers_vlm");
@@ -99,7 +99,7 @@ describe("translation models registry", () => {
   });
 
   test("marks only the models with a newer registry version as update_available", () => {
-    const installedModels: InstalledModelRecord[] = TRANSLATION_MODELS_REGISTRY.map((model) => ({
+    const installedModels: InstalledModelRecord[] = LOCAL_AIO_MODELS_REGISTRY.map((model) => ({
       modelId: model.id,
       version: PREVIOUS_REGISTRY_VERSION,
       installedAt: "2026-01-01T00:00:00.000Z",
@@ -110,7 +110,7 @@ describe("translation models registry", () => {
       sizeBytes: 1,
     }));
 
-    const updateIds = checkModelVersions(installedModels, TRANSLATION_MODELS_REGISTRY)
+    const updateIds = checkModelVersions(installedModels, LOCAL_AIO_MODELS_REGISTRY)
       .filter((result) => result.updateAvailable)
       .map((result) => result.modelId)
       .sort();
