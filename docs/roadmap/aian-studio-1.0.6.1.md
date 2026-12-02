@@ -25,7 +25,7 @@ Status: draft implementation. This branch is based on `main` (the 1.0.5 UI line)
 
 ## Still requiring investigation / validation
 
-- PaddleOCR-VL 1.5 failure: `PaddleOCRVisionConfig.rope_parameters` is missing. The upstream model repository has a newer Transformers 4.x/5.x compatibility update; the managed model download manifest and installed-file update behavior need to be updated and tested before this can be marked fixed.
+- PaddleOCR-VL 1.5 update path is now implemented: the OCR source is pinned to verified Hugging Face revision `1e5216083435c7851caad5d691ef55aab81b5949`; the generated manifest uses the same revision; and only this model's registry version is raised to `1.1.1` so existing installations see an update. The remote-code file's verified SHA-256 is `4b2f0c894be95b48fa6dcf18745b8307efe1290725a258f65c6c8b503b69c060` (110,957 bytes), matching the checked-in manifest. The model weights remain SHA-identical at 1,917,255,968 bytes, so the updater should need to refresh only the remote-code file. **Still not marked runtime-fixed:** a real load/OCR test on a compatible GPU environment is outstanding.
 - Validate Korean PP-OCRv5 Mobile ONNX installation, automatic selection and recognition on actual Korean manhwa bubbles.
 - Verify low-memory behavior on the reported i5-4570 / 8 GB RAM / CPU-only machine; never recommend the 7B VLM or translation models as comfortable fits on that hardware.
 - Review free-cloud API catalog entries and quotas against current provider terms before adding or labeling more providers.
@@ -40,7 +40,7 @@ Status: draft implementation. This branch is based on `main` (the 1.0.5 UI line)
 5. Translation Rescue changes only the selected bubble and does not rerun detection/OCR.
 6. Model diagnostics surface real errors and release archive-backed page buffers even when tests fail.
 7. Low-memory concurrency respects configured caps and available RAM.
-8. PaddleOCR-VL 1.5 either passes a real model-load/OCR test or is clearly marked incompatible; Korean PP-OCRv5 Mobile passes a real recognition test.
+8. PaddleOCR-VL 1.5's version bump exposes the pinned remote-code refresh to existing installs without changing the model weights; then a real model-load/OCR test proves whether the `rope_parameters` failure is resolved. Korean PP-OCRv5 Mobile passes a real recognition test.
 9. Windows x64 installer exists, artifact upload succeeds, and silent-install/shortcut smoke test passes on this exact commit before any release is considered.
 
 No merge or release is part of this draft.
