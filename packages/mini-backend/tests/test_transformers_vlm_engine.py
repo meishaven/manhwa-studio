@@ -12,6 +12,7 @@ if str(MINI_BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(MINI_BACKEND_DIR))
 
 from models.ocr.transformers_vlm.engine import TransformersVlmOcrEngine
+from models.ocr.transformers_vlm.storage import _TRANSFORMERS_VLM_MODEL_SOURCES
 
 
 class _RecordingProcessor:
@@ -38,6 +39,12 @@ class _RecordingProcessor:
 
 
 class TransformersVlmEngineTests(unittest.TestCase):
+    def test_paddleocr_vl_1_5_uses_verified_transformers_compatibility_revision(self) -> None:
+        source = _TRANSFORMERS_VLM_MODEL_SOURCES["paddleocr_vl_1_5"]
+        self.assertEqual(source.revision, "1e5216083435c7851caad5d691ef55aab81b5949")
+        self.assertIn("modeling_paddleocr_vl.py", source.files)
+        self.assertIn("model.safetensors", source.files)
+
     def test_got_ocr2_uses_image_only_inputs_without_prompt_text(self) -> None:
         # GOT-OCR2's processor renders its own prompt: the profile routes it to
         # image-only inputs (text=None), never through the chat template.
