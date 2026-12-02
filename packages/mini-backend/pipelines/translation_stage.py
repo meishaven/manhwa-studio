@@ -107,10 +107,7 @@ async def _invoke_translator(
         parameters = inspect.signature(translator.translate).parameters
     except (TypeError, ValueError):
         parameters = {}
-    if "adult_content_fidelity" in parameters or any(
-        parameter.kind is inspect.Parameter.VAR_KEYWORD
-        for parameter in parameters.values()
-    ):
+    if "adult_content_fidelity" in parameters:
         kwargs["adult_content_fidelity"] = adult_content_fidelity
     return await translator.translate(**kwargs)  # type: ignore[arg-type]
 
