@@ -20,6 +20,7 @@ export interface LlmRequestSettings {
   translation_notes_enabled: boolean;
   neighbor_image_context_enabled: boolean;
   translation_memory_enabled: boolean;
+  adult_content_fidelity: boolean;
   /** Ordered backup translation model keys; tried only after retryable provider failures. */
   translation_fallback_chain: string[];
   /** Ordered OCR provider backup keys for cloud OCR. */
@@ -114,6 +115,7 @@ export const DEFAULT_LLM_REQUEST_SETTINGS: LlmRequestSettings = {
   translation_notes_enabled: true,
   neighbor_image_context_enabled: false,
   translation_memory_enabled: false,
+  adult_content_fidelity: false,
   translation_fallback_chain: [],
   ocr_fallback_chain: [],
   glossary: [],
@@ -814,6 +816,7 @@ export const clampLlmRequestSettings = (
     neighbor_image_context_enabled:
       source.neighbor_image_context_enabled === true,
     translation_memory_enabled: source.translation_memory_enabled === true,
+    adult_content_fidelity: source.adult_content_fidelity === true,
     translation_fallback_chain: clampFallbackModelChain(source.translation_fallback_chain),
     ocr_fallback_chain: clampFallbackModelChain(source.ocr_fallback_chain),
     glossary: clampGlossary(source.glossary),
