@@ -65,7 +65,7 @@ export const ModelCardClassic = ({
     setTestRunning(true);
     setTestResult(null);
     try {
-      setTestResult(await onTest(model.id));
+      setTestResult(await onTest(entry.model.id));
     } catch (error) {
       setTestResult({ ok: false, message: error instanceof Error ? error.message : 'Model test failed.' });
     } finally {
@@ -306,7 +306,7 @@ export const ModelCardClassic = ({
       </div>
 
       {testResult && (
-        <p className={testResult.ok ? styles.modelCardTestSuccess : styles.errorText} role={testResult.ok ? 'status' : 'alert'}>
+        <p className={testResult.ok ? styles.statusInstalled : styles.errorText} role={testResult.ok ? 'status' : 'alert'}>
           {testResult.message}
         </p>
       )}
