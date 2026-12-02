@@ -13,6 +13,7 @@ if str(MINI_BACKEND_DIR) not in sys.path:
 
 from models.ocr.transformers_vlm.engine import TransformersVlmOcrEngine
 from models.ocr.transformers_vlm.storage import _TRANSFORMERS_VLM_MODEL_SOURCES
+from models.manifests import manifest_assets_by_path
 
 
 class _RecordingProcessor:
@@ -44,6 +45,14 @@ class TransformersVlmEngineTests(unittest.TestCase):
         self.assertEqual(source.revision, "1e5216083435c7851caad5d691ef55aab81b5949")
         self.assertIn("modeling_paddleocr_vl.py", source.files)
         self.assertIn("model.safetensors", source.files)
+
+        assets = manifest_assets_by_path("paddleocr_vl_1_5")
+        code_asset = assets["modeling_paddleocr_vl.py"]
+        self.assertEqual(code_asset["size"], 110957)
+        self.assertEqual(
+            code_asset["sha256"],
+            "4b2f0c894be95b48fa6dcf18745b8307efe1290725a258f65c6c8b503b69c060",
+        )
 
     def test_got_ocr2_uses_image_only_inputs_without_prompt_text(self) -> None:
         # GOT-OCR2's processor renders its own prompt: the profile routes it to
