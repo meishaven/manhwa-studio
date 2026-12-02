@@ -493,6 +493,11 @@ export function useTranslatorRetranslate({
       imgData,
       useLlmProvidersStore.getState().llmSettings,
     );
+    // Translation Rescue must exercise the requested alternate engine instead
+    // of accepting a shared TM answer produced by a different translator.
+    const requestLlmSettings = modelKeyOverride === undefined
+      ? llmSettings
+      : { ...llmSettings, translation_memory_enabled: false };
 
     setProcessing(true);
     setTranslatorVisualRunning(true);
@@ -527,8 +532,8 @@ export function useTranslatorRetranslate({
         sfx: sfxExtraContext != null ? { extraContext: sfxExtraContext } : undefined,
         llmSettings: useLlmSettingsForTranslation
           ? (isSfxRetranslate && sfxExtraContext != null
-              ? withSfxTranslationSettings(llmSettings, sfxExtraContext)
-              : llmSettings)
+              ? withSfxTranslationSettings(requestLlmSettings, sfxExtraContext)
+              : requestLlmSettings)
           : null,
         customProfile: useLlmSettingsForTranslation && modelKeyOverride === undefined
           ? selectedCustomTranslationProfile
