@@ -108,7 +108,7 @@ export default function DeepLTranslationServiceCard() {
           ? 'border border-paper/12 bg-ink-2 p-3'
           : 'rounded-md border border-gray-200 bg-white p-3'
       }
-      aria-label={t('deepL.manager.title')}
+      aria-label="DeepL API"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
