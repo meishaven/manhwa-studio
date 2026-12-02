@@ -26,7 +26,11 @@ const NLLB_MANAGED_RUNTIME_FAMILIES = [
   { id: "nllb-200-1.3b", runtimeFamily: "transformers" },
   { id: "nllb-200-1.3b-int8-ct2", runtimeFamily: "ctranslate2" },
 ] as const;
-const VERSION_BUMPED_MODEL_IDS = [...TRANSFORMERS_MODEL_IDS, ...NLLB_MANAGED_MODEL_IDS];
+const VERSION_BUMPED_MODEL_IDS = [
+  ...TRANSFORMERS_MODEL_IDS,
+  ...NLLB_MANAGED_MODEL_IDS,
+  "paddleocr_vl_1_5",
+];
 const PREVIOUS_REGISTRY_VERSION = "1.1.0";
 
 describe("translation models registry", () => {
@@ -82,14 +86,22 @@ describe("translation models registry", () => {
     }
   });
 
-  test("bumps the version only for the three transformers entries and the three NLLB variants", () => {
+  test("bumps only the model entries with a declared remote-runtime update", () => {
     const bumped = TRANSLATION_MODELS_REGISTRY.filter((model) => model.version === "1.2.0")
       .map((model) => model.id)
       .sort();
     expect(bumped).toEqual([...VERSION_BUMPED_MODEL_IDS].sort());
   });
 
-  test("marks only the transformers entries and the NLLB variants as update_available", () => {
+  test("bumps PaddleOCR-VL 1.5 so existing installs receive the remote-code fix", () => {
+    const model = getTranslationModelById("paddleocr_vl_1_5");
+    expect(model).not.toBeNull();
+    expect(model?.version).toBe("1.1.1");
+    expect(model?.runtimeFamily).toBe("transformers_vlm");
+    expect(model?.installStrategy).toBe("backend_managed");
+  });
+
+  test("marks only the models with a newer registry version as update_available", () => {
     const installedModels: InstalledModelRecord[] = TRANSLATION_MODELS_REGISTRY.map((model) => ({
       modelId: model.id,
       version: PREVIOUS_REGISTRY_VERSION,
