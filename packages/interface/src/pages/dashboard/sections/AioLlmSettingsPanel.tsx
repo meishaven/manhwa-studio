@@ -35,6 +35,7 @@ export default memo(function AioLlmSettingsPanel({
     llmTranslationNotesEnabled,
     llmNeighborContextEnabled,
     llmTranslationMemoryEnabled,
+    llmAdultContentFidelity,
     llmImageInputEnabled,
     llmTemperature,
     llmTopP,
@@ -48,6 +49,7 @@ export default memo(function AioLlmSettingsPanel({
       llmTranslationNotesEnabled: s.llmSettings.translation_notes_enabled,
       llmNeighborContextEnabled: s.llmSettings.neighbor_image_context_enabled,
       llmTranslationMemoryEnabled: s.llmSettings.translation_memory_enabled,
+      llmAdultContentFidelity: s.llmSettings.adult_content_fidelity,
       llmImageInputEnabled: s.llmSettings.image_input_enabled,
       llmTemperature: s.llmSettings.temperature,
       llmTopP: s.llmSettings.top_p,
@@ -124,6 +126,19 @@ export default memo(function AioLlmSettingsPanel({
               )
             }
           />
+          <AioChecklistOption
+            noir={noir}
+            checked={llmAdultContentFidelity}
+            label={t('dashboard.aio.translation.adultContentFidelityToggle')}
+            onChange={(checked) =>
+              setLlmSettings((prev) =>
+                clampLlmRequestSettings({
+                  ...prev,
+                  adult_content_fidelity: checked,
+                }),
+              )
+            }
+          />
           <TmHitCountBadge noir={noir} />
           <AioChecklistOption
             noir={noir}
@@ -142,6 +157,9 @@ export default memo(function AioLlmSettingsPanel({
 
         <p className="koma-aio-hint">
           {t("dashboard.aio.translation.memory")}
+        </p>
+        <p className="koma-aio-hint">
+          {t("dashboard.aio.translation.adultContentFidelityHint")}
         </p>
 
         <div className="koma-aio-llm-fallbacks">
