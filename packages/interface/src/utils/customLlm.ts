@@ -6,10 +6,7 @@ import { isRecord } from "./guards";
 import { clampFallbackModelChain } from "./modelFallbackChains";
 
 export type CustomLlmStage = "translation" | "ocr" | "clean";
-export type LlmProfilesPersistenceMode =
-  | "desktop_secure"
-  | "desktop_local"
-  | "browser_local";
+export type LlmProfilesPersistenceMode = "desktop_secure" | "desktop_local" | "browser_local";
 
 export interface LlmRequestSettings {
   extra_context: string;
