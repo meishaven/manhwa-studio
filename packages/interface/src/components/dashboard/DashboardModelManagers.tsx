@@ -242,10 +242,10 @@ export default function DashboardModelManagers({
               typeof payload === 'object' && payload !== null && 'device' in payload &&
               typeof payload.device === 'string' ? payload.device : 'unknown device';
             return {
-              ok: true,
+              ok: recognized.length > 0,
               message: recognized.length > 0
-                ? `OCR test completed · ${recognized.length} regions · ${device} · ${elapsed}s · “${preview}”`
-                : `OCR runtime responded on ${device} in ${elapsed}s, but no text was recognized on the active page. Check detection and crop selection.`,
+                ? `OCR test passed · ${recognized.length} regions · ${device} · ${elapsed}s · “${preview}”`
+                : `OCR diagnostic failed · runtime responded on ${device} in ${elapsed}s, but no text was recognized on the active page. Check detection, crop selection, source language and model compatibility.`,
             };
           } finally {
             releasePage(activeImage);
