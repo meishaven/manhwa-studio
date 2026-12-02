@@ -70,6 +70,21 @@ def _resolve_batch_id(raw: str | None) -> str:
     return raw
 
 
+def _low_memory_concurrency_limit(available_ram_gb: float | None) -> int | None:
+    """Return a conservative page-worker cap from currently available host RAM.
+
+    The thresholds intentionally use *available* rather than total RAM: other
+    desktop applications and already-loaded models share the same memory pool.
+    """
+    if available_ram_gb is None or available_ram_gb < 0:
+        return None
+    if available_ram_gb < 1.5:
+        return 1
+    if available_ram_gb < 3.0:
+        return 2
+    return None
+
+
 def _resolve_concurrency(requested: int | None) -> tuple[int, int]:
     """Return (requested, effective) concurrency for the batch and preflight routes.
 
@@ -88,6 +103,16 @@ def _resolve_concurrency(requested: int | None) -> tuple[int, int]:
     effective = min(
         requested_value, cfg.batch_max_concurrency, get_inference_worker_capacity()
     )
+    # The same host-memory profile shown in Model Vault is used as a hard
+    # safety cap for page-level parallelism. This prevents a user-configured
+    # thread count from exhausting RAM on CPU-only machines.
+    hardware = build_device_payload(get_device_info())
+    available_ram = hardware.get("ram_available_gb")
+    memory_limit = _low_memory_concurrency_limit(
+        float(available_ram) if isinstance(available_ram, int | float) else None
+    )
+    if memory_limit is not None:
+        effective = min(effective, memory_limit)
     return requested_value, effective
 
 
