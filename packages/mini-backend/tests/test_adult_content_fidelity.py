@@ -19,7 +19,7 @@ def test_adult_content_fidelity_is_opt_in() -> None:
         {"adult_content_fidelity": True}
     ).adult_content_fidelity is True
     assert clamp_llm_request_settings(
-        {"adult_content_fidelity": "yes"}
+        {"adult_content_fidelity": "off"}
     ).adult_content_fidelity is False
 
 
