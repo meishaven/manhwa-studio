@@ -1084,7 +1084,6 @@ export const enMessages = {
   'bugReport.error.imgLoadFailed': 'Failed to load image.',
   'bugReport.error.canvasFailed': 'Canvas processing failed.',
   'modelManager.modal.title': 'Model Vault',
-  'deepL.manager.title': 'DeepL API',
   'deepL.manager.description': 'Direct translation service · API key required',
   'deepL.manager.connected': 'Configured',
   'deepL.manager.needsSetup': 'Needs setup',
