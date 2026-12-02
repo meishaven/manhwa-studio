@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -32,6 +33,7 @@ export interface ModelCardProps {
   onRetry: (modelId: string) => Promise<void>;
   onCancel: (modelId: string) => Promise<void>;
   onSelect?: (modelId: string) => void;
+  onTest?: (modelId: string) => Promise<{ ok: boolean; message: string }>;
 }
 
 const SPEED_CONFIG: Record<string, { label: string; class: string }> = {
@@ -53,7 +55,23 @@ export const ModelCardClassic = ({
   onRetry,
   onCancel,
   onSelect,
+  onTest,
 }: ModelCardProps) => {
+  const [testRunning, setTestRunning] = useState(false);
+  const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null);
+
+  const handleTest = async (): Promise<void> => {
+    if (!onTest) return;
+    setTestRunning(true);
+    setTestResult(null);
+    try {
+      setTestResult(await onTest(model.id));
+    } catch (error) {
+      setTestResult({ ok: false, message: error instanceof Error ? error.message : 'Model test failed.' });
+    } finally {
+      setTestRunning(false);
+    }
+  };
   const { t } = useI18n();
   const { model } = entry;
   const deviceVramGb = useAioPipelineStore((s) => s.aioDeviceInfo?.vram_gb ?? null);
@@ -261,6 +279,11 @@ export const ModelCardClassic = ({
       <div className={styles.modelCardFooter}>
         <div className={styles.statusSlot}>{statusBadge}</div>
         <div className={styles.actionsSlot}>
+          {onTest && (
+            <button type="button" className={styles.ghostButton} disabled={testRunning} onClick={() => void handleTest()}>
+              {testRunning ? t('modelCard.action.testing') : t('modelCard.action.test')}
+            </button>
+          )}
           {canSelect && (
             <button
               type="button"
@@ -282,6 +305,11 @@ export const ModelCardClassic = ({
         </div>
       </div>
 
+      {testResult && (
+        <p className={testResult.ok ? styles.modelCardTestSuccess : styles.errorText} role={testResult.ok ? 'status' : 'alert'}>
+          {testResult.message}
+        </p>
+      )}
       {entry.error && (
         <p className={styles.errorText}>
           {entry.errorCode
