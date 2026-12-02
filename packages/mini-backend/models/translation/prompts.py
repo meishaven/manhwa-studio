@@ -44,11 +44,11 @@ def _adult_content_fidelity_suffix(enabled: bool) -> str:
     if not enabled:
         return ""
     return (
-        "\\n\\nADULT CONTENT FIDELITY:\\n"
-        "- Faithfully translate explicit adult dialogue when it appears in the source.\\n"
-        "- Preserve the original meaning, degree of explicitness, intensity, tone, and register.\\n"
-        "- Do not censor, euphemize, soften, omit, or sanitize source dialogue.\\n"
-        "- Do not invent sexual detail or make the source more explicit than it is.\\n"
+        "\n\nADULT CONTENT FIDELITY:\n"
+        "- Faithfully translate explicit adult dialogue when it appears in the source.\n"
+        "- Preserve the original meaning, degree of explicitness, intensity, tone, and register.\n"
+        "- Do not censor, euphemize, soften, omit, or sanitize source dialogue.\n"
+        "- Do not invent sexual detail or make the source more explicit than it is.\n"
         "- Apply the same accuracy and JSON-format rules as every other translation."
     )
 
