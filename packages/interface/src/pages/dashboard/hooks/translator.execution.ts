@@ -136,9 +136,10 @@ export function useTranslatorExecutionResolvers({
 
   const readinessSink = { openModelManagerForStage };
 
-  const resolveTranslatorTranslationExecution = useCallback(async () => {
+  const resolveTranslatorTranslationExecution = useCallback(async (modelKeyOverride?: string) => {
+    const requestedTranslationKey = modelKeyOverride ?? translationSelectionKey;
     const selectedTranslationKey = resolveTranslationStageExecutionKey(
-      translationSelectionKey,
+      requestedTranslationKey,
       {
         registryModels: TRANSLATION_MODELS_REGISTRY,
         installEntries: modelEntries,
@@ -158,7 +159,9 @@ export function useTranslatorExecutionResolvers({
         modelKey: selectedTranslationKey,
         catalog: stageCatalogOption(selectedTranslationOption),
         modelEntries,
-        customProfile: selectedCustomTranslationProfile,
+        customProfile: modelKeyOverride === undefined
+          ? selectedCustomTranslationProfile
+          : null,
         languages: { source: srcLang, target: tgtLang },
         t,
       },
