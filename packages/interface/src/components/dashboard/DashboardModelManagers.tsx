@@ -107,6 +107,7 @@ export default function DashboardModelManagers({
     useModelManagerSummaries(enhanceModelManagerOpen);
   const aioTgtLang = useAioPipelineStore((s) => s.aioTgtLang);
   const aioSrcLang = useAioPipelineStore((s) => s.aioSrcLang);
+  const aioDeviceInfo = useAioPipelineStore((s) => s.aioDeviceInfo);
   const aioStageLabels = useMemo(() => getAioStageLabels(t), [t]);
 
   const testModel = useCallback(
@@ -134,28 +135,34 @@ export default function DashboardModelManagers({
       try {
         if (stage === 'getTranslations') {
           const samples: Record<string, string> = {
-            ko: '안녕하세요. 잘 지냈어요?',
-            ja: 'こんにちは。元気でしたか？',
-            zh: '你好，最近怎么样？',
-            'zh-cn': '你好，最近怎么样？',
-            en: 'Hello. How have you been?',
+            ko: '안녕하세요. 잘 지냈어요? 진단 번호 {nonce}입니다.',
+            ja: 'こんにちは。元気でしたか？診断番号は {nonce} です。',
+            zh: '你好，最近怎么样？诊断编号是 {nonce}。',
+            'zh-cn': '你好，最近怎么样？诊断编号是 {nonce}。',
+            en: 'Hello. How have you been? Diagnostic reference {nonce}.',
           };
-          const sample = samples[aioSrcLang.toLowerCase()];
-          if (!sample) {
+          const sampleTemplate = samples[aioSrcLang.toLowerCase()];
+          if (!sampleTemplate) {
             return {
               ok: false,
               message: `No built-in diagnostic sample is available for ${aioSrcLang.toUpperCase()} yet.`,
             };
           }
+          const sample = sampleTemplate.replace('{nonce}', String(Date.now()));
           const form = new FormData();
           form.append('model_key', modelKey);
           form.append('source_language', aioSrcLang);
           form.append('target_language', aioTgtLang);
           form.append(
             'regions',
-            JSON.stringify([{ id: 'aian-model-diagnostic', text: sample, source: 'manual' }]),
+            JSON.stringify([{ id: `aian-model-diagnostic-${Date.now()}`, text: sample, source: 'manual' }]),
           );
-          form.append('llm_settings', JSON.stringify(useLlmProvidersStore.getState().llmSettings));
+          // Skip translation-memory hits so this probe exercises the selected engine.
+          const diagnosticSettings = {
+            ...useLlmProvidersStore.getState().llmSettings,
+            translation_memory_enabled: false,
+          };
+          form.append('llm_settings', JSON.stringify(diagnosticSettings));
           const response = await fetchWithTimeoutAndRetry(
             buildUrl('localUrl', '/translate'),
             { method: 'POST', body: form },
@@ -204,7 +211,7 @@ export default function DashboardModelManagers({
             form.append('language', aioSrcLang);
             // No regions are supplied: the backend runs its normal detector,
             // then passes those crops through the exact OCR model under test.
-            form.append('use_gpu', 'false');
+            form.append('use_gpu', String(aioDeviceInfo?.has_gpu === true));
             const response = await fetchWithTimeoutAndRetry(
               buildUrl('localUrl', '/ocr'),
               { method: 'POST', body: form },
@@ -230,11 +237,14 @@ export default function DashboardModelManagers({
               .filter((value): value is string => typeof value === 'string' && value.trim().length > 0);
             const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1);
             const preview = recognized.slice(0, 3).join(' / ').slice(0, 110);
+            const device =
+              typeof payload === 'object' && payload !== null && 'device' in payload &&
+              typeof payload.device === 'string' ? payload.device : 'unknown device';
             return {
               ok: true,
               message: recognized.length > 0
-                ? `OCR test completed · ${recognized.length} regions · ${elapsed}s · “${preview}”`
-                : `OCR runtime responded in ${elapsed}s, but no text was recognized on the active page. Check detection and crop selection.`,
+                ? `OCR test completed · ${recognized.length} regions · ${device} · ${elapsed}s · “${preview}”`
+                : `OCR runtime responded on ${device} in ${elapsed}s, but no text was recognized on the active page. Check detection and crop selection.`,
             };
           } finally {
             releasePage(activeImage);
