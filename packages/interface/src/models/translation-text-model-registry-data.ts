@@ -825,7 +825,10 @@ export const RECOGNIZE_TEXT_MODELS_REGISTRY: TranslationModel[] = [
     id: "paddleocr_vl_1_5",
     name: "PaddleOCR-VL 1.5",
     description: "model.paddleocr_vl_1_5.description",
-    version: REGISTRY_VERSION,
+    // Remote model code refreshed for Transformers 4.x/5.x compatibility.
+    // Bump only this model so an existing install updates the changed Python
+    // source file without redownloading the unchanged 1.9 GB weights.
+    version: "1.1.1",
     stage: "recognizeText",
     sourceLanguages: ["*"],
     targetLanguages: ["*"],
