@@ -181,6 +181,44 @@ jobs:
         run: python -m pip install -r packages/mini-backend/requirements.txt
       - name: Install mini-backend test dependencies
         run: python -m pip install -r packages/mini-backend/requirements-test.txt
+      - name: Temporary probe — PaddleOCR-VL-1.5 remote code digest
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import urllib.request
+
+          repo = "PaddlePaddle/PaddleOCR-VL-1.5"
+          request = urllib.request.Request(
+              f"https://huggingface.co/api/models/{repo}",
+              headers={"User-Agent": "AiAN-Studio-model-integrity-probe"},
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              revision = json.load(response)["sha"]
+
+          relative_path = "modeling_paddleocr_vl.py"
+          url = f"https://huggingface.co/{repo}/resolve/{revision}/{relative_path}"
+          request = urllib.request.Request(
+              url, headers={"User-Agent": "AiAN-Studio-model-integrity-probe"}
+          )
+          with urllib.request.urlopen(request, timeout=90) as response:
+              payload = response.read()
+
+          values = {
+              "HF_REPO": repo,
+              "HF_REVISION": revision,
+              "HF_FILE": relative_path,
+              "HF_FILE_SIZE": str(len(payload)),
+              "HF_FILE_SHA256": hashlib.sha256(payload).hexdigest(),
+          }
+          for key, value in values.items():
+              print(f"{key}={value}")
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Temporary PaddleOCR-VL-1.5 integrity probe\n\n")
+              summary.write("```text\n")
+              summary.write("\n".join(f"{key}={value}" for key, value in values.items()))
+              summary.write("\n```\n")
+          PY
       # pre-existing failure, deselected below
       - name: Unit tests (pytest, default = not slow)
         run: |
