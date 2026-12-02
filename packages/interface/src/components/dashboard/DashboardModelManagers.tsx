@@ -160,6 +160,8 @@ export default function DashboardModelManagers({
           const diagnosticSettings = {
             ...useLlmProvidersStore.getState().llmSettings,
             translation_memory_enabled: false,
+            translation_fallback_chain: [],
+            ocr_fallback_chain: [],
           };
           form.append('llm_settings', JSON.stringify(diagnosticSettings));
           const response = await fetchWithTimeoutAndRetry(
