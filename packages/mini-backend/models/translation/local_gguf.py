@@ -152,6 +152,13 @@ class GGUFLocalTranslator(LocalTranslatorBase):
             source_language=get_language_label(request.source_language),
             target_language=get_language_label(request.target_language),
         )
+        if request.adult_content_fidelity:
+            system_prompt += (
+                "\\n\\nADULT CONTENT FIDELITY:\\n"
+                "Faithfully translate explicit adult dialogue in the source. Preserve its meaning, "
+                "degree of explicitness, tone, and intensity. Do not censor, euphemize, soften, "
+                "omit, sanitize, or invent detail."
+            )
         output = self._llm.create_chat_completion(
             messages=[
                 {"role": "system", "content": system_prompt},
