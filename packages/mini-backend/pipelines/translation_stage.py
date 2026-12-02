@@ -273,6 +273,14 @@ def _store_bump_tm_hits(
         _warn_store_degraded(exc)
 
 
+def _translation_memory_key(text: str, *, adult_content_fidelity: bool) -> str:
+    """Keep normal and adult-fidelity translations in separate TM namespaces."""
+    normalized = normalize_source_text(text)
+    if adult_content_fidelity:
+        normalized = f"aian-adult-fidelity-v1:{normalized}"
+    return tm_key(normalized)
+
+
 def _consult_persistent_cache(
     *,
     request: CachedTranslationRequest,
@@ -367,7 +375,9 @@ def _consult_translation_memory(
     # One batched TM read for every in-memory miss (no N+1 queries).
     wanted_keys = [
         (
-            tm_key(normalize_source_text(seed["text"])),
+            _translation_memory_key(
+                seed["text"], adult_content_fidelity=settings.adult_content_fidelity
+            ),
             request.source_language,
             request.target_language,
         )
@@ -800,7 +810,10 @@ async def run_cached_translation(
             ):
                 tm_writes.append(
                     TMWrite(
-                        nfkc_key=tm_key(normalize_source_text(item.source_text)),
+                        nfkc_key=_translation_memory_key(
+                            item.source_text,
+                            adult_content_fidelity=settings.adult_content_fidelity,
+                        ),
                         src_lang=request.source_language,
                         tgt_lang=request.target_language,
                         translation=outcome.text,
