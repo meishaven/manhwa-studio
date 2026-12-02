@@ -497,7 +497,11 @@ export function useTranslatorRetranslate({
     // of accepting a shared TM answer produced by a different translator.
     const requestLlmSettings = modelKeyOverride === undefined
       ? llmSettings
-      : { ...llmSettings, translation_memory_enabled: false };
+      : {
+          ...llmSettings,
+          translation_memory_enabled: false,
+          translation_fallback_chain: [],
+        };
 
     setProcessing(true);
     setTranslatorVisualRunning(true);
