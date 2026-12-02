@@ -221,6 +221,8 @@ class LLMRequestSettings:
     glossary: tuple[GlossaryTerm, ...] = ()
     # Opt-in TM reads (D2): writes to the local store are always on.
     translation_memory_enabled: bool = False
+    # Prompt instruction for faithful translation of explicit source dialogue.
+    adult_content_fidelity: bool = False
 
 
 def clamp_llm_request_settings(
@@ -256,6 +258,7 @@ def clamp_llm_request_settings(
     translation_memory_enabled = _as_bool(
         raw.get("translation_memory_enabled"), False
     )
+    adult_content_fidelity = _as_bool(raw.get("adult_content_fidelity"), False)
 
     return LLMRequestSettings(
         extra_context=extra_context,
@@ -269,6 +272,7 @@ def clamp_llm_request_settings(
         ocr_fallback_chain=ocr_fallback_chain,
         glossary=glossary,
         translation_memory_enabled=translation_memory_enabled,
+        adult_content_fidelity=adult_content_fidelity,
     )
 
 
