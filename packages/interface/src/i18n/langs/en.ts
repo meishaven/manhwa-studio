@@ -2626,6 +2626,8 @@ export const enMessages = {
   'modelCard.action.retry': 'Retry',
   'modelCard.action.active': 'Active',
   'modelCard.action.use': 'Use',
+  'modelCard.action.test': 'Test model',
+  'modelCard.action.testing': 'Testing…',
   'modelCard.badge.downloadOnly': 'Download only — no local runtime yet',
   'modelCard.badge.aboveHardware': 'Above your hardware',
   'modelCatalog.error.notImplemented': 'Model not implemented',
