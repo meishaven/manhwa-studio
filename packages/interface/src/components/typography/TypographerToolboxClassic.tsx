@@ -253,6 +253,27 @@ export const TypographerToolboxClassic = ({
                 aria-pressed={activeStyle.italic}
                 onClick={() => onUpdateActiveStyle?.({ italic: !activeStyle.italic })}>Italic</button>
             </div>
+            <label className="block space-y-1 text-xs">
+              <span className="flex justify-between"><span>Font size</span><strong>{Math.round(activeStyle.fontSize)} px</strong></span>
+              <input className="w-full" type="range" min="12" max="320" step="1"
+                value={activeStyle.fontSize}
+                onChange={(event) => onUpdateActiveStyle?.({ fontSize: Number(event.target.value), autoFontSize: false })} />
+            </label>
+            <label className="block space-y-1 text-xs">
+              <span className="flex justify-between"><span>Line spacing</span><strong>{activeStyle.lineSpacing.toFixed(2)}×</strong></span>
+              <input className="w-full" type="range" min="0.65" max="2.5" step="0.05"
+                value={activeStyle.lineSpacing}
+                onChange={(event) => onUpdateActiveStyle?.({ lineSpacing: Number(event.target.value) })} />
+            </label>
+            <label className="block space-y-1 text-xs">
+              <span className="flex justify-between"><span>Rotation</span><strong>{Math.round(activeStyle.rotation)}°</strong></span>
+              <input className="w-full" type="range" min="-45" max="45" step="1"
+                value={activeStyle.rotation}
+                onChange={(event) => onUpdateActiveStyle?.({ rotation: Number(event.target.value) })} />
+            </label>
+            <button type="button" className={`koma-btn koma-btn--ghost w-full ${activeStyle.underline ? "is-active" : ""}`}
+              aria-pressed={activeStyle.underline}
+              onClick={() => onUpdateActiveStyle?.({ underline: !activeStyle.underline })}>Underline</button>
             <div className="grid grid-cols-2 gap-2">
               <label className="flex items-center justify-between gap-2 rounded-md border border-[var(--border-subtle)] px-2 py-1.5 text-xs">
                 <span>Text color</span>
