@@ -220,7 +220,7 @@ const OFL_FONT_COPYRIGHTS = [
   "DynaPuff: Copyright 2021 The DynaPuff Project Authors (https://github.com/googlefonts/dynapuff)",
   "Rowdies: Copyright 2018 The Rowdies Project Authors (https://github.com/magictype/rowdies)",
   "Dela Gothic One: Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)",
-  "Creepster: Copyright (c) 2011, Font Diner, Inc (diner@fontdiner.com), with Reserved Font Names \\"Creepster\\\\"",
+  "Creepster: Copyright (c) 2011, Font Diner, Inc DBA Sideshow (diner@fontdiner.com), with Reserved Font Names \\"Creepster\\"",
   "Gaegu: Copyright 2018 The Gaegu Project Authors.",
   "Gamja Flower: Copyright (c) YoonDesign Inc. All Rights Reserved.",
   "Hi Melody: Copyright (c) YoonDesign Inc. All Rights Reserved.",
