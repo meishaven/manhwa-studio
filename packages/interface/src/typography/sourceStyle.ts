@@ -27,7 +27,7 @@ export const rgbToHex = (rgb: readonly number[] | undefined, fallback: string): 
 const stripWeight = (value: string): string => value
   .replace(/\.(otf|ttf|woff2?)$/i, "")
   .replace(/\s+\d+(?:\.\d+)*$/i, "")
-  .replace(/\b(extra\s*bold|semi\s*bold|demi\s*bold|bold|heavy|black|medium|regular|normal|light|thin|italic|oblique)\b|粗体|粗體|黑体|黑體|太字|굵게|두껍게|볼드|진하게|斜体|斜體|イタリック|기울임|이탤릭/giu, " ")
+  .replace(/\b(extra\s*bold|semi\s*bold|demi\s*bold|bold|heavy|black|medium|regular|normal|light|thin|italic|oblique)\b|粗体|粗體|太字|굵게|두껍게|볼드|진하게|斜体|斜體|イタリック|기울임|이탤릭/giu, " ")
   .replace(/[-_]+/g, " ")
   .replace(/[^\p{L}\p{N}]+/gu, " ")
   .trim()
@@ -36,7 +36,7 @@ const stripWeight = (value: string): string => value
 
 const sourceWeight = (name: string): { bold?: boolean; italic?: boolean } => {
   const lower = name.toLowerCase();
-  const bold = /\b(bold|heavy|black|demi|semi|extrabold)\b|粗体|粗體|黑体|黑體|太字|굵게|두껍게|볼드|진하게/.test(lower);
+  const bold = /\b(bold|heavy|black|demi|semi|extrabold)\b|粗体|粗體|太字|굵게|두껍게|볼드|진하게/.test(lower);
   const regular = /\b(regular|normal|light|thin|book)\b|常规|常規|보통|기본/.test(lower);
   const italic = /\b(italic|oblique)\b|斜体|斜體|イタリック|기울임|이탤릭/.test(lower);
   return {
