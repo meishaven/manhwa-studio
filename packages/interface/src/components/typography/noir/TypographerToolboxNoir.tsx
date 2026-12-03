@@ -197,7 +197,7 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
               <button type="button" className={btnGhost} disabled={!props.onAutoContrast}
                 onClick={props.onAutoContrast}>Auto Contrast</button>
             </div>
-            <p className="font-mono text-[9px] leading-relaxed text-paper/40">Analyzes translated bubbles on the current page and applies the closest installed source font, weight, fill and outline to each overlay.</p>
+            <p className="font-mono text-[9px] leading-relaxed text-paper/40">Analyzes translated bubbles on the current page and applies the closest installed source font, weight, fill and outline to each overlay. First use downloads an optional 145 MB model; its hosted weight mirror has no explicit license metadata, so this is experimental.</p>
           </div>
         ) : (
           <p className="font-mono text-[9px] leading-relaxed text-paper/40">Select a translated bubble in the preview to edit its lettering style.</p>
@@ -205,7 +205,7 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
         <div className="mt-3 border-t border-paper/10 pt-3">
           <button type="button" className={btnGhost + " w-full"} disabled={!props.onInstallRecommendedFontPack || props.fontPackInstalling}
             onClick={props.onInstallRecommendedFontPack}>{props.fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
-          <p className="mt-2 font-mono text-[9px] leading-relaxed text-paper/40">Bobby Jones Soft is not bundled. The standard Desktop license excludes app embedding; MyFonts lists App Annual for mobile apps. Confirm Windows desktop-app rights with the foundry before importing. <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="text-gold underline">View license</a>.</p>
+          <p className="mt-2 font-mono text-[9px] leading-relaxed text-paper/40">Bobby Jones Soft is not bundled. Install it to Windows under a suitable Desktop license and it should appear in system fonts. Do not copy it into AiAN's font pack; the App Annual option is for mobile apps. <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="text-gold underline">View license</a>.</p>
         </div>
       </AioSection>
 
