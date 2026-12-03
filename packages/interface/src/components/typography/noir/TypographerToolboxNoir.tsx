@@ -58,6 +58,7 @@ interface TypographerToolboxProps {
   matchingSourceStyle?: boolean;
   onAutoContrast?: () => void;
   onInstallRecommendedFontPack?: () => void;
+  onRefreshFonts?: () => void;
   fontPackInstalling?: boolean;
 }
 
@@ -222,10 +223,12 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
         ) : (
           <p className="font-mono text-[9px] leading-relaxed text-paper/40">Select a translated bubble in the preview to edit its lettering style.</p>
         )}
-        <div className="mt-3 border-t border-paper/10 pt-3">
+        <div className="mt-3 border-t border-paper/10 pt-3 space-y-2">
           <button type="button" className={btnGhost + " w-full"} disabled={!props.onInstallRecommendedFontPack || props.fontPackInstalling}
             onClick={props.onInstallRecommendedFontPack}>{props.fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
-          <p className="mt-2 font-mono text-[9px] leading-relaxed text-paper/40">Bobby Jones Soft is not bundled. Install it to Windows under a suitable Desktop license and it should appear in system fonts. Do not copy it into AiAN's font pack; the App Annual option is for mobile apps. <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="text-gold underline">View license</a>.</p>
+          <button type="button" className={btnGhost + " w-full"} disabled={!props.onRefreshFonts}
+            onClick={props.onRefreshFonts}>Refresh Installed Fonts (Bobby Jones Soft)</button>
+          <p className="mt-2 font-mono text-[9px] leading-relaxed text-paper/40">Bobby Jones Soft is a commercial font and is not bundled. Buy a licence that covers your intended desktop use, install it in Windows, then refresh this list. Do not copy the proprietary font into AiAN's installer. <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="text-gold underline">View licence options</a>.</p>
         </div>
       </AioSection>
 
