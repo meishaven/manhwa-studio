@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from fastapi import HTTPException
 from PIL import Image
 
 from models.detection.font_style import storage
@@ -70,7 +71,7 @@ class FontStyleInferenceBatchTests(unittest.TestCase):
 
     def test_cpu_matcher_requires_at_least_one_and_a_half_gb_free_ram(self) -> None:
         with patch.object(font_style_router, "build_device_payload", return_value={"ram_available_gb": 1.49}):
-            with self.assertRaises(Exception) as context:
+            with self.assertRaises(HTTPException) as context:
                 font_style_router._require_style_model_memory_headroom()
         self.assertIn("at least 1.5 GB", context.exception.detail)
         self.assertIn("no model download or inference was started", context.exception.detail)
@@ -81,7 +82,7 @@ class FontStyleInferenceBatchTests(unittest.TestCase):
 
     def test_cpu_matcher_fails_closed_when_ram_cannot_be_measured(self) -> None:
         with patch.object(font_style_router, "build_device_payload", return_value={"ram_available_gb": None}):
-            with self.assertRaises(Exception) as context:
+            with self.assertRaises(HTTPException) as context:
                 font_style_router._require_style_model_memory_headroom()
         self.assertIn("Could not determine free system RAM", context.exception.detail)
 
