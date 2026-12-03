@@ -9,6 +9,8 @@ from collections.abc import Sequence
 from typing import Annotated, Final
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile, status
+
+from core.device import build_device_payload, get_device_info
 from PIL import Image
 from pydantic import TypeAdapter
 
@@ -45,13 +47,13 @@ def _get_detector() -> YuzuFontStyleDetector:
 def _detect_blocking(
     crops: Sequence[Image.Image], *, original_widths: Sequence[int], top_k: int
 ):  # noqa: ANN202 — return type owned by YuzuFontStyleDetector.detect
-    # Keep CPU peak memory predictable on older PCs. A full page can
-    # contain dozens of text boxes; infer only four crops per forward pass.
+    # The classifier currently uses the PyTorch CPU backend. Process one
+    # crop at a time so activation memory stays predictable on older PCs.
     predictions = []
     detector = _get_detector()
     with _inference_lock:
-        for start in range(0, len(crops), 4):
-            stop = min(start + 4, len(crops))
+        for start in range(0, len(crops), 1):
+            stop = min(start + 1, len(crops))
             predictions.extend(
                 detector.detect(
                     list(crops[start:stop]),
@@ -60,6 +62,31 @@ def _detect_blocking(
                 )
             )
     return predictions
+
+
+_MIN_AVAILABLE_RAM_GB: Final = 1.5
+
+
+def _require_style_model_memory_headroom() -> float:
+    """Refuse the optional PyTorch model when the host is already memory-constrained."""
+    payload = build_device_payload(get_device_info())
+    available = payload.get("ram_available_gb")
+    if not isinstance(available, (int, float)):
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Could not determine free system RAM. Source style matching was not started.",
+        )
+    available_gb = float(available)
+    if available_gb < _MIN_AVAILABLE_RAM_GB:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=(
+                f"Source style matching needs at least {_MIN_AVAILABLE_RAM_GB:.1f} GB of free RAM. "
+                f"Only {available_gb:.2f} GB is currently available. Close other apps and try again; "
+                "no model download or inference was started."
+            ),
+        )
+    return available_gb
 
 
 @router.get("/font-style/status")
@@ -73,6 +100,10 @@ async def detect_font_style(
     regions_json: Annotated[str, Form()] = "[]",
     top_k: Annotated[int, Form(ge=1, le=_MAX_TOP_K)] = 1,
 ) -> FontStyleDetectResponse:
+    # Check before either downloading or loading the optional PyTorch model.
+    # This runs on every request because other apps may consume RAM between uses.
+    _require_style_model_memory_headroom()
+
     if not font_style_runtime_ready():
         try:
             # The ~145 MB checkpoint is downloaded only on the first explicit
