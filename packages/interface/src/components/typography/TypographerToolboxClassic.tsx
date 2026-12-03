@@ -246,10 +246,10 @@ export const TypographerToolboxClassic = ({
               />
             </label>
             <div className="grid grid-cols-2 gap-2">
-              <button type="button" className={`koma-button ${activeStyle.bold ? "is-active" : ""}`}
+              <button type="button" className={`koma-btn koma-btn--ghost ${activeStyle.bold ? "is-active" : ""}`}
                 aria-pressed={activeStyle.bold}
                 onClick={() => onUpdateActiveStyle?.({ bold: !activeStyle.bold })}>Bold</button>
-              <button type="button" className={`koma-button ${activeStyle.italic ? "is-active" : ""}`}
+              <button type="button" className={`koma-btn koma-btn--ghost ${activeStyle.italic ? "is-active" : ""}`}
                 aria-pressed={activeStyle.italic}
                 onClick={() => onUpdateActiveStyle?.({ italic: !activeStyle.italic })}>Italic</button>
             </div>
@@ -275,9 +275,9 @@ export const TypographerToolboxClassic = ({
                 onChange={(event) => onUpdateActiveStyle?.({ outlineWidth: Number(event.target.value) })} />
             </label>
             <div className="grid grid-cols-2 gap-2">
-              <button type="button" className="koma-button" disabled={!onMatchSourceStyle || matchingSourceStyle}
+              <button type="button" className="koma-btn koma-btn--ghost" disabled={!onMatchSourceStyle || matchingSourceStyle}
                 onClick={onMatchSourceStyle}>{matchingSourceStyle ? "Matching…" : "Match Korean Style"}</button>
-              <button type="button" className="koma-button" disabled={!onAutoContrast}
+              <button type="button" className="koma-btn koma-btn--ghost" disabled={!onAutoContrast}
                 onClick={onAutoContrast}>Auto Contrast</button>
             </div>
             <p className="koma-tools-hint">Style matching reads the source bubble and applies its closest available font, weight, color and outline to this translated overlay.</p>
@@ -286,7 +286,7 @@ export const TypographerToolboxClassic = ({
           <p className="koma-tools-hint">Select a translated bubble in the preview to edit its lettering style.</p>
         )}
         <div className="mt-3 border-t border-[var(--border-subtle)] pt-3">
-          <button type="button" className="koma-button w-full" disabled={!onInstallRecommendedFontPack || fontPackInstalling}
+          <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onInstallRecommendedFontPack || fontPackInstalling}
             onClick={onInstallRecommendedFontPack}>{fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
           <p className="koma-tools-hint mt-2">Bobby Jones Soft is proprietary: import your licensed font file through Import Font. <a href="https://www.myfonts.com/collections/bobby-jones-soft-font-jeremy-dooley" target="_blank" rel="noreferrer" className="underline">View license</a>.</p>
         </div>
