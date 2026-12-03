@@ -75,6 +75,21 @@ transformers_hiddenimports = [
     *collect_submodules('transformers.models.glm_ocr'),
 ]
 transformers_datas = collect_data_files('transformers')
+
+# Transformers 5.25+ enables Hub kernels by default. The kernels runtime reads
+# _internals/python_depends.json at runtime; PyInstaller does not collect package
+# data automatically, so bundle the package metadata and its importable modules.
+kernels_hiddenimports = []
+kernels_datas = []
+if importlib.util.find_spec('kernels') is not None:
+    kernels_hiddenimports = collect_submodules('kernels')
+    kernels_datas = collect_data_files('kernels')
+    if not any(Path(source).name == 'python_depends.json' for source, _destination in kernels_datas):
+        raise SystemExit(
+            "build.spec preflight: 'kernels' is installed but python_depends.json "
+            "was not collected. The packaged Transformers VLM runtime would fail "
+            "with 'Cannot load dependency data'."
+        )
 tokenizers_hiddenimports = collect_submodules('tokenizers')
 tokenizers_datas = collect_data_files('tokenizers')
 sentencepiece_hiddenimports = collect_submodules('sentencepiece')
@@ -161,9 +176,9 @@ a = Analysis(
         # module; without this entry every packaged exe crashes at boot with
         # FileNotFoundError for model-assets.json.
         (str(PROJECT_ROOT / 'models' / 'manifests' / 'model-assets.json'), 'models/manifests'),
-        *psd_datas, *photoshop_datas, *pdfium_datas, *py7zr_datas, *transformers_datas, *tokenizers_datas, *onnxruntime_datas, *nvidia_datas, *llama_cpp_datas, *ctranslate2_datas, *easyocr_datas, *comtypes_datas,
+        *psd_datas, *photoshop_datas, *pdfium_datas, *py7zr_datas, *transformers_datas, *kernels_datas, *tokenizers_datas, *onnxruntime_datas, *nvidia_datas, *llama_cpp_datas, *ctranslate2_datas, *easyocr_datas, *comtypes_datas,
     ],
-    hiddenimports=['uvicorn.logging', 'uvicorn.loops', 'uvicorn.loops.auto', 'uvicorn.protocols', 'uvicorn.protocols.http', 'uvicorn.protocols.http.auto', 'uvicorn.protocols.websockets', 'uvicorn.protocols.websockets.auto', 'uvicorn.lifespan', 'uvicorn.lifespan.on', 'multipart', *local_hiddenimports, *psd_hiddenimports, *photoshop_hiddenimports, *pdfium_hiddenimports, *py7zr_hiddenimports, *transformers_hiddenimports, *tokenizers_hiddenimports, *sentencepiece_hiddenimports, *torch_hiddenimports, *torchvision_hiddenimports, *onnxruntime_hiddenimports, *llama_cpp_hiddenimports, *ctranslate2_hiddenimports, *easyocr_hiddenimports, *safetensors_hiddenimports, *comtypes_hiddenimports],
+    hiddenimports=['uvicorn.logging', 'uvicorn.loops', 'uvicorn.loops.auto', 'uvicorn.protocols', 'uvicorn.protocols.http', 'uvicorn.protocols.http.auto', 'uvicorn.protocols.websockets', 'uvicorn.protocols.websockets.auto', 'uvicorn.lifespan', 'uvicorn.lifespan.on', 'multipart', *local_hiddenimports, *psd_hiddenimports, *photoshop_hiddenimports, *pdfium_hiddenimports, *py7zr_hiddenimports, *transformers_hiddenimports, *kernels_hiddenimports, *tokenizers_hiddenimports, *sentencepiece_hiddenimports, *torch_hiddenimports, *torchvision_hiddenimports, *onnxruntime_hiddenimports, *llama_cpp_hiddenimports, *ctranslate2_hiddenimports, *easyocr_hiddenimports, *safetensors_hiddenimports, *comtypes_hiddenimports],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
