@@ -44,6 +44,7 @@ interface TypesetterToolsPanelProps {
   matchingSourceStyle?: boolean;
   onAutoContrast?: () => void;
   onInstallRecommendedFontPack?: () => void;
+  onRefreshFonts?: () => void;
   fontPackInstalling?: boolean;
 }
 
