@@ -28,9 +28,10 @@ available offline after installation. No font files are installed system-wide.
 | DynaPuff | Rounded, expressive display text |
 | Bangers | Loud action lettering and sound effects |
 
-The pack installs regular weight files. The renderer can synthesize bold and italic styling;
-where a family has separate weight files, users can also import their own TTF, OTF, WOFF,
-or WOFF2 files through **Import Font**. Imported files are app-local.
+The pack installs regular Latin subsets for English overlays. The renderer can synthesize
+bold and italic styling. The pack does not replace the original Korean lettering in the
+artwork; it supplies Latin characters for translated overlays. Users can also import other
+TTF, OTF, WOFF, or WOFF2 families where their license permits app-local use.
 
 ## Source-style matching
 
@@ -41,7 +42,12 @@ or load the classifier on app startup. The action suggests the closest matching 
 the fonts already installed on the PC, and transfers detected bold/italic cues, text color,
 outline color/width, direction, size, angle, and line spacing to editable translated bubbles.
 An unavailable source font is not silently substituted with a different family: the current
-font stays selected while the other detected traits can still be applied.
+font stays selected while the other detected traits can still be applied. The Hugging Face
+mirror serving the converted checkpoint currently has no explicit license metadata. The
+original YuzuMarker source project is marked MIT, but that does not establish a license for
+the separately hosted weights. This matcher is experimental, downloads only after an
+explicit user action, and is not included in the installer; confirm checkpoint rights before
+redistributing or relying on it in a commercial release.
 
 **Auto Contrast** samples the selected bubble's background and chooses a contrasting text
 fill and outline. The font family, bold/italic state, text color, outline color, and outline
@@ -56,11 +62,10 @@ Google Fonts over HTTPS; the main process accepts only allowlisted families and 
 `fonts.gstatic.com` file host, caps each file at 12 MiB, and validates the WOFF2 signature.
 Failures are reported per family so one failed download does not block the rest.
 
-**Bobby Jones Soft is not included in the free pack.** MyFonts' standard Desktop license
-covers creating and printing design materials and excludes embedding the font inside
-applications. The App Annual option listed for Bobby Jones Soft is for mobile-app embedding
-(up to 25,000 registered users). MyFonts does not identify that as a Windows desktop-app
-license, so obtain written confirmation of the correct Windows desktop application rights
-from MyFonts or the foundry before importing or distributing the font with AiAN Studio.
+**Bobby Jones Soft is not included in the free pack.** Install it as a Windows system font
+under a suitable MyFonts Desktop license and AiAN Studio should pick it up in its system
+font list. Do not place the proprietary file in the AiAN font pack or redistribute it with
+the installer. MyFonts' App Annual option is described for mobile-app embedding (up to
+25,000 registered users); it is not presented as a Windows desktop-app license.
 
 - [Bobby Jones Soft — MyFonts licensing](https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses)
