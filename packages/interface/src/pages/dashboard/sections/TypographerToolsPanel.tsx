@@ -58,7 +58,7 @@ interface TypographerToolsPanelProps {
 
   retranslateTranslatorRegions: TranslatorRetranslateApi;
   updateAioRegionsForImage: AioSnapshotSyncApi['updateAioRegionsForImage'];
-  loadRenderFontCatalog: RenderFontCatalogApi['loadRenderFontCatalog'];
+  loadRenderFontCatalog?: RenderFontCatalogApi['loadRenderFontCatalog'];
 }
 
 /**
@@ -136,7 +136,7 @@ export default function TypographerToolsPanel({
     setFontPackInstalling(true);
     try {
       const result = await fontsApi.installRecommendedPack();
-      await loadRenderFontCatalog();
+      await loadRenderFontCatalog?.();
       const failed = result.failures.length;
       setTonedStatus(
         `Lettering fonts ready: ${result.installedFamilies.length} installed, ${result.existingFamilies.length} already present${failed ? `; ${failed} failed — see font catalog for details` : ""}.`,
