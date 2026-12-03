@@ -177,7 +177,9 @@ const RECOMMENDED_LETTERING_FONTS: readonly RecommendedFontDefinition[] = [
   // Clean comic lettering and dialogue.
   { family: "Comic Neue", googleFamily: "Comic Neue", fileName: "aian-lettering-comic-neue-regular.woff2" },
   { family: "Patrick Hand", googleFamily: "Patrick Hand", fileName: "aian-lettering-patrick-hand-regular.woff2" },
+  { family: "Balsamiq Sans", googleFamily: "Balsamiq Sans", fileName: "aian-lettering-balsamiq-sans-regular.woff2" },
   { family: "Short Stack", googleFamily: "Short Stack", fileName: "aian-lettering-short-stack-regular.woff2" },
+  { family: "Boogaloo", googleFamily: "Boogaloo", fileName: "aian-lettering-boogaloo-regular.woff2" },
   { family: "Pangolin", googleFamily: "Pangolin", fileName: "aian-lettering-pangolin-regular.woff2" },
   { family: "Itim", googleFamily: "Itim", fileName: "aian-lettering-itim-regular.woff2" },
   { family: "Mali", googleFamily: "Mali", fileName: "aian-lettering-mali-regular.woff2" },
@@ -194,11 +196,16 @@ const RECOMMENDED_LETTERING_FONTS: readonly RecommendedFontDefinition[] = [
   { family: "Caveat", googleFamily: "Caveat", fileName: "aian-lettering-caveat-regular.woff2" },
   { family: "DynaPuff", googleFamily: "DynaPuff", fileName: "aian-lettering-dynapuff-regular.woff2" },
   { family: "Bangers", googleFamily: "Bangers", fileName: "aian-lettering-bangers-regular.woff2" },
+  { family: "Rowdies", googleFamily: "Rowdies", fileName: "aian-lettering-rowdies-regular.woff2" },
+  { family: "Dela Gothic One", googleFamily: "Dela Gothic One", fileName: "aian-lettering-dela-gothic-one-regular.woff2" },
+  { family: "Creepster", googleFamily: "Creepster", fileName: "aian-lettering-creepster-regular.woff2" },
 ];
 
 const OFL_FONT_COPYRIGHTS = [
   "Comic Neue: Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue)",
   "Patrick Hand: Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)",
+  "Balsamiq Sans: Copyright 2011 The Balsamiq Sans Project Authors (https://github.com/balsamiq/balsamiqsans)",
+  "Boogaloo: Copyright (c) 2011, John Vargas Beltrán (www.johnvargasbeltran.com), with Reserved Font Name Boogaloo.",
   "Kalam: Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).",
   "Caveat: Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)",
   "Bangers: Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)",
@@ -211,6 +218,9 @@ const OFL_FONT_COPYRIGHTS = [
   "Mali: Copyright 2018 The Mali Project Authors (https://github.com/cadsondemak/Mali)",
   "Nanum Pen Script: Copyright (c) 2010, NHN Corporation. Reserved Font Names include NanumPen and Naver NanumPen.",
   "DynaPuff: Copyright 2021 The DynaPuff Project Authors (https://github.com/googlefonts/dynapuff)",
+  "Rowdies: Copyright 2018 The Rowdies Project Authors (https://github.com/magictype/rowdies)",
+  "Dela Gothic One: Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)",
+  "Creepster: Copyright (c) 2011, Font Diner, Inc (diner@fontdiner.com), with Reserved Font Names \\"Creepster\\\\"",
   "Gaegu: Copyright 2018 The Gaegu Project Authors.",
   "Gamja Flower: Copyright (c) YoonDesign Inc. All Rights Reserved.",
   "Hi Melody: Copyright (c) YoonDesign Inc. All Rights Reserved.",
