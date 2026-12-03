@@ -1291,6 +1291,7 @@ export default memo(function DashboardMainLayout({
               handleUpdateTypographyPreset={handleUpdateTypographyPreset}
               retranslateTranslatorRegions={retranslateTranslatorRegions}
               updateAioRegionsForImage={updateAioRegionsForImage}
+              loadRenderFontCatalog={loadRenderFontCatalog}
             />
           </Suspense>
         )}
