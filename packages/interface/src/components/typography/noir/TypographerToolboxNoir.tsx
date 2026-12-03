@@ -170,6 +170,26 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
               <button type="button" className={btnGhost} aria-pressed={activeStyle.italic}
                 onClick={() => props.onUpdateActiveStyle?.({ italic: !activeStyle.italic })}>Italic</button>
             </div>
+            <label className="block space-y-1 font-mono text-[9px] uppercase tracking-wider text-paper/45">
+              <span className="flex justify-between"><span>Font size</span><strong>{Math.round(activeStyle.fontSize)} px</strong></span>
+              <input className="w-full" type="range" min="12" max="320" step="1"
+                value={activeStyle.fontSize}
+                onChange={(event) => props.onUpdateActiveStyle?.({ fontSize: Number(event.target.value), autoFontSize: false })} />
+            </label>
+            <label className="block space-y-1 font-mono text-[9px] uppercase tracking-wider text-paper/45">
+              <span className="flex justify-between"><span>Line spacing</span><strong>{activeStyle.lineSpacing.toFixed(2)}×</strong></span>
+              <input className="w-full" type="range" min="0.65" max="2.5" step="0.05"
+                value={activeStyle.lineSpacing}
+                onChange={(event) => props.onUpdateActiveStyle?.({ lineSpacing: Number(event.target.value) })} />
+            </label>
+            <label className="block space-y-1 font-mono text-[9px] uppercase tracking-wider text-paper/45">
+              <span className="flex justify-between"><span>Rotation</span><strong>{Math.round(activeStyle.rotation)}°</strong></span>
+              <input className="w-full" type="range" min="-45" max="45" step="1"
+                value={activeStyle.rotation}
+                onChange={(event) => props.onUpdateActiveStyle?.({ rotation: Number(event.target.value) })} />
+            </label>
+            <button type="button" className={btnGhost} aria-pressed={activeStyle.underline}
+              onClick={() => props.onUpdateActiveStyle?.({ underline: !activeStyle.underline })}>Underline</button>
             <div className="grid grid-cols-2 gap-2">
               <label className={`${inputCls} flex items-center justify-between gap-2`}>
                 <span>Text color</span>
