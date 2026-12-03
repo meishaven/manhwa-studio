@@ -75,6 +75,31 @@ class TransformersVlmEngineTests(unittest.TestCase):
         self.assertIsNone(processor.calls[0]["text"])
         self.assertEqual(processor.template_calls, [])
 
+    def test_cpu_vlm_loading_disables_optional_hub_kernels(self) -> None:
+        class RecordingAutoModel:
+            kwargs: dict[str, object] = {}
+
+            @classmethod
+            def from_pretrained(cls, *_args, **kwargs):  # noqa: ANN002, ANN003
+                cls.kwargs = kwargs
+                return object()
+
+        transformers = type(
+            "FakeTransformers",
+            (),
+            {"AutoModelForImageTextToText": RecordingAutoModel},
+        )()
+        engine = TransformersVlmOcrEngine(
+            key="got_ocr2",
+            name="GOT OCR2",
+            model_dir=".",
+            use_gpu=False,
+        )
+
+        engine._instantiate_model(transformers, dtype=object(), device="cpu")
+
+        self.assertIs(RecordingAutoModel.kwargs["use_kernels"], False)
+
     def test_generic_engine_uses_chat_template_when_available(self) -> None:
         engine = TransformersVlmOcrEngine(
             key="rolmocr",
