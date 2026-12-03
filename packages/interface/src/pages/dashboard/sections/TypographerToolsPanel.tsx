@@ -10,6 +10,7 @@ import { useTypographerStore } from '../stores/typographer-store';
 import type { useAioRegionSnapshotSync } from '../hooks/region-editor.snapshot';
 import type { useTranslatorRetranslate } from '../hooks/translator.execution';
 import type { useTypographerControls } from '../hooks/typographer';
+import type { useRenderFontCatalog } from '../../../hooks/useRenderFontCatalog';
 import {
   applyTypographyPresetToRegionIds,
   readSfxApprovedRegionIds,
@@ -28,6 +29,7 @@ type AioRegionEditingApi = ReturnType<typeof useAioRegionEditing>;
 type TypographerControlsApi = ReturnType<typeof useTypographerControls>;
 type TranslatorRetranslateApi = ReturnType<typeof useTranslatorRetranslate>;
 type AioSnapshotSyncApi = ReturnType<typeof useAioRegionSnapshotSync>;
+type RenderFontCatalogApi = ReturnType<typeof useRenderFontCatalog>;
 
 interface TypographerToolsPanelProps {
   /* ── Render font catalog (not yet migrated) ── */
@@ -56,6 +58,7 @@ interface TypographerToolsPanelProps {
 
   retranslateTranslatorRegions: TranslatorRetranslateApi;
   updateAioRegionsForImage: AioSnapshotSyncApi['updateAioRegionsForImage'];
+  loadRenderFontCatalog: RenderFontCatalogApi['loadRenderFontCatalog'];
 }
 
 /**
@@ -86,6 +89,7 @@ export default function TypographerToolsPanel({
   handleUpdateTypographyPreset,
   retranslateTranslatorRegions,
   updateAioRegionsForImage,
+  loadRenderFontCatalog,
 }: TypographerToolsPanelProps) {
   const images = useImageCollectionStore((s) => s.images);
   const activeId = useImageCollectionStore((s) => s.activeId);
@@ -123,11 +127,6 @@ export default function TypographerToolsPanel({
   const { t } = useI18n();
   const [matchingSourceStyle, setMatchingSourceStyle] = useState(false);
   const [fontPackInstalling, setFontPackInstalling] = useState(false);
-  const [refreshedFontFamilies, setRefreshedFontFamilies] = useState<string[]>([]);
-  const availableTypographyFonts = useMemo(
-    () => Array.from(new Set([...availableRenderFonts, ...refreshedFontFamilies])),
-    [availableRenderFonts, refreshedFontFamilies],
-  );
   const handleInstallRecommendedFontPack = useCallback(async () => {
     const fontsApi = desktopBridge.desktop?.api?.fonts;
     if (!fontsApi?.installRecommendedPack) {
@@ -137,11 +136,7 @@ export default function TypographerToolsPanel({
     setFontPackInstalling(true);
     try {
       const result = await fontsApi.installRecommendedPack();
-      const catalog = await fontsApi.list();
-      setRefreshedFontFamilies([
-        ...catalog.system,
-        ...catalog.custom.map((font) => font.family),
-      ]);
+      await loadRenderFontCatalog();
       const failed = result.failures.length;
       setTonedStatus(
         `Lettering fonts ready: ${result.installedFamilies.length} installed, ${result.existingFamilies.length} already present${failed ? `; ${failed} failed — see font catalog for details` : ""}.`,
@@ -155,7 +150,7 @@ export default function TypographerToolsPanel({
     } finally {
       setFontPackInstalling(false);
     }
-  }, [setTonedStatus]);
+  }, [loadRenderFontCatalog, setTonedStatus]);
 
   // Same derivations the page computes (duplicate expression, single source
   // stores — consolidation candidate in T12).
@@ -527,7 +522,7 @@ export default function TypographerToolsPanel({
       )}
       onReorderMultiBubbleRegions={handleTypographerMultiSelectReorder}
       availableFolders={typographyFolderList}
-      availableFonts={availableTypographyFonts}
+      availableFonts={availableRenderFonts}
       onUpdatePreset={handleUpdateTypographyPreset}
       />
       {/* I4 group actions: counter + apply/retranslate/deselect/delete. The
