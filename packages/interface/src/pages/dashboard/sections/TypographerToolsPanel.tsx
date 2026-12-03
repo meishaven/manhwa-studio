@@ -56,8 +56,6 @@ interface TypographerToolsPanelProps {
 
   retranslateTranslatorRegions: TranslatorRetranslateApi;
   updateAioRegionsForImage: AioSnapshotSyncApi['updateAioRegionsForImage'];
-  onInstallRecommendedFontPack: () => void;
-  fontPackInstalling: boolean;
 }
 
 /**
@@ -88,8 +86,6 @@ export default function TypographerToolsPanel({
   handleUpdateTypographyPreset,
   retranslateTranslatorRegions,
   updateAioRegionsForImage,
-  onInstallRecommendedFontPack,
-  fontPackInstalling,
 }: TypographerToolsPanelProps) {
   const images = useImageCollectionStore((s) => s.images);
   const activeId = useImageCollectionStore((s) => s.activeId);
@@ -126,6 +122,40 @@ export default function TypographerToolsPanel({
   const setTonedStatus = useStatusStore((s) => s.setTonedStatus);
   const { t } = useI18n();
   const [matchingSourceStyle, setMatchingSourceStyle] = useState(false);
+  const [fontPackInstalling, setFontPackInstalling] = useState(false);
+  const [refreshedFontFamilies, setRefreshedFontFamilies] = useState<string[]>([]);
+  const availableTypographyFonts = useMemo(
+    () => Array.from(new Set([...availableRenderFonts, ...refreshedFontFamilies])),
+    [availableRenderFonts, refreshedFontFamilies],
+  );
+  const handleInstallRecommendedFontPack = useCallback(async () => {
+    const fontsApi = desktopBridge.desktop?.api?.fonts;
+    if (!fontsApi?.installRecommendedPack) {
+      setTonedStatus("The recommended lettering font pack is unavailable in this desktop shell.", "warning");
+      return;
+    }
+    setFontPackInstalling(true);
+    try {
+      const result = await fontsApi.installRecommendedPack();
+      const catalog = await fontsApi.list();
+      setRefreshedFontFamilies([
+        ...catalog.system,
+        ...catalog.custom.map((font) => font.family),
+      ]);
+      const failed = result.failures.length;
+      setTonedStatus(
+        `Lettering fonts ready: ${result.installedFamilies.length} installed, ${result.existingFamilies.length} already present${failed ? `; ${failed} failed — see font catalog for details` : ""}.`,
+        failed ? "warning" : "success",
+      );
+    } catch (error) {
+      setTonedStatus(
+        error instanceof Error ? error.message : "Could not install the webtoon/manhwa lettering pack.",
+        "error",
+      );
+    } finally {
+      setFontPackInstalling(false);
+    }
+  }, [setTonedStatus]);
 
   // Same derivations the page computes (duplicate expression, single source
   // stores — consolidation candidate in T12).
@@ -437,7 +467,6 @@ export default function TypographerToolsPanel({
       onMatchSourceStyle={() => void handleMatchSourceStyle()}
       matchingSourceStyle={matchingSourceStyle}
       onAutoContrast={() => void handleAutoContrast()}
-      onInstallRecommendedFontPack={onInstallRecommendedFontPack}
       fontPackInstalling={fontPackInstalling}
       regionsCount={activeImageDetections.length}
       session={activeTypographerSession}
@@ -498,7 +527,7 @@ export default function TypographerToolsPanel({
       )}
       onReorderMultiBubbleRegions={handleTypographerMultiSelectReorder}
       availableFolders={typographyFolderList}
-      availableFonts={availableRenderFonts}
+      availableFonts={availableTypographyFonts}
       onUpdatePreset={handleUpdateTypographyPreset}
       />
       {/* I4 group actions: counter + apply/retranslate/deselect/delete. The
