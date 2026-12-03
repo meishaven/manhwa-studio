@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useI18n } from '../../../i18n';
 import TypesetterToolsPanel from '../../../components/dashboard/TypesetterToolsPanel';
@@ -18,6 +18,11 @@ import {
 import { resolveTypographyPresetForMode } from '../../../typography/presets';
 import { resolveRenderTextMode } from '../../../utils/renderModes';
 import { EMPTY_SELECTED_REGION_IDS } from '../../../utils/dashboardRenderUtils';
+import { getApiConfig } from '../../../config/api';
+import { desktopBridge } from '@/lib/desktop-bridge';
+import { localApiSessionHeader, desktopCommandChannels } from '@shared/desktop-api';
+import { applySourceFontPrediction, contrastPaletteForBackground } from '../../../typography/sourceStyle';
+import type { SourceFontStylePrediction } from '../../../typography/sourceStyle';
 
 type AioRegionEditingApi = ReturnType<typeof useAioRegionEditing>;
 type TypographerControlsApi = ReturnType<typeof useTypographerControls>;
@@ -120,6 +125,7 @@ export default function TypographerToolsPanel({
   );
   const setTonedStatus = useStatusStore((s) => s.setTonedStatus);
   const { t } = useI18n();
+  const [matchingSourceStyle, setMatchingSourceStyle] = useState(false);
 
   // Same derivations the page computes (duplicate expression, single source
   // stores — consolidation candidate in T12).
@@ -187,6 +193,161 @@ export default function TypographerToolsPanel({
     activeTypographerSession?.activePresetId,
     typographyPresetState,
   ]);
+  const activeRegionStyle = useMemo(
+    () => activeSelectedRegion?.renderStyle ?? activeTypographerPreset?.style ?? null,
+    [activeSelectedRegion?.renderStyle, activeTypographerPreset?.style],
+  );
+
+  const updateSelectedRegionStyle = useCallback((patch: Partial<import('../../../typography/renderStyle').RenderTextStyle>) => {
+    if (!activeImage || !activeSelectedRegion) return;
+    if (activeSelectedRegion.locked || activeSelectedRegion.lockedFields?.style) {
+      setTonedStatus("This bubble's lettering style is locked.", "warning");
+      return;
+    }
+    const baseStyle = activeSelectedRegion.renderStyle ?? activeTypographerPreset?.style;
+    if (!baseStyle) return;
+    const nextRegions = activeImageDetections.map((region) => region.id === activeSelectedRegion.id
+      ? { ...region, renderStyle: { ...baseStyle, ...patch } }
+      : region);
+    updateAioRegionsForImage(activeImage.id, nextRegions, activeSelectedRegion.id);
+  }, [
+    activeImage,
+    activeSelectedRegion,
+    activeTypographerPreset?.style,
+    activeImageDetections,
+    setTonedStatus,
+    updateAioRegionsForImage,
+  ]);
+
+  const handleAutoContrast = useCallback(async () => {
+    if (!activeImage || !activeSelectedRegion) return;
+    try {
+      const [x1, y1, x2, y2] = activeSelectedRegion.bbox;
+      const left = Math.max(0, Math.floor(Math.min(x1, x2)));
+      const top = Math.max(0, Math.floor(Math.min(y1, y2)));
+      const right = Math.max(left + 1, Math.ceil(Math.max(x1, x2)));
+      const bottom = Math.max(top + 1, Math.ceil(Math.max(y1, y2)));
+      const bitmap = await createImageBitmap(await activeImage.file.toBlob());
+      try {
+        const sample = document.createElement("canvas");
+        sample.width = 32;
+        sample.height = 32;
+        const context = sample.getContext("2d", { willReadFrequently: true });
+        if (!context) throw new Error("Could not read the bubble background.");
+        context.drawImage(bitmap, left, top, right - left, bottom - top, 0, 0, 32, 32);
+        const pixels = context.getImageData(0, 0, 32, 32).data;
+        const channels: number[][] = [[], [], []];
+        for (let y = 0; y < 32; y += 1) {
+          for (let x = 0; x < 32; x += 1) {
+            if (x > 5 && x < 26 && y > 5 && y < 26) continue;
+            const index = (y * 32 + x) * 4;
+            if (pixels[index + 3] < 96) continue;
+            channels[0].push(pixels[index]);
+            channels[1].push(pixels[index + 1]);
+            channels[2].push(pixels[index + 2]);
+          }
+        }
+        const average = channels.map((values) => values.length
+          ? values.reduce((sum, value) => sum + value, 0) / values.length
+          : 128) as [number, number, number];
+        const palette = contrastPaletteForBackground(average);
+        updateSelectedRegionStyle({
+          color: palette.fill,
+          fillCssValue: palette.fill,
+          gradientEnabled: false,
+          detectGradient: false,
+          outlineColor: palette.outline,
+          outlineOpacity: 1,
+          outlineWidth: palette.outlineWidth,
+        });
+        setTonedStatus("Text and outline colors adjusted for the bubble background.", "success");
+      } finally {
+        bitmap.close();
+      }
+    } catch (error) {
+      setTonedStatus(error instanceof Error ? error.message : "Could not sample the bubble background.", "error");
+    }
+  }, [activeImage, activeSelectedRegion, setTonedStatus, updateSelectedRegionStyle]);
+
+  const handleMatchSourceStyle = useCallback(async () => {
+    if (!activeImage) return;
+    const regionsToMatch = activeImageDetections.filter((region) =>
+      Boolean((region.translatedText ?? region.renderText ?? "").trim()),
+    );
+    if (regionsToMatch.length === 0) {
+      setTonedStatus("Translate or add text to at least one bubble before matching source lettering.", "warning");
+      return;
+    }
+
+    setMatchingSourceStyle(true);
+    setTonedStatus("Loading source lettering matcher on first use can download about 145 MB.", "info");
+    try {
+      const sessionSecret = await desktopBridge.invokeCommand<string>(
+        desktopCommandChannels.localBackend.getSessionSecret,
+      );
+      if (!sessionSecret || !sessionSecret.trim()) {
+        throw new Error("Could not access the local desktop session.");
+      }
+      const form = new FormData();
+      form.append("file", await activeImage.file.toBlob(), activeImage.file.name);
+      form.append("regions_json", JSON.stringify(regionsToMatch.map((region) => {
+        const [x1, y1, x2, y2] = region.bbox;
+        const left = Math.min(x1, x2);
+        const top = Math.min(y1, y2);
+        return {
+          id: region.id,
+          x: Math.round(left),
+          y: Math.round(top),
+          w: Math.max(1, Math.round(Math.abs(x2 - x1))),
+          h: Math.max(1, Math.round(Math.abs(y2 - y1))),
+        };
+      })));
+      const response = await fetch(`${getApiConfig().localUrl}/font-style/detect`, {
+        method: "POST",
+        headers: { [localApiSessionHeader]: sessionSecret },
+        body: form,
+      });
+      const payload = await response.json().catch(() => ({})) as {
+        detail?: string;
+        predictions?: Array<{ region_id: string } & SourceFontStylePrediction>;
+      };
+      if (!response.ok) {
+        throw new Error(payload.detail ?? `Source style matching failed (${response.status}).`);
+      }
+      const predictions = new Map((payload.predictions ?? []).map((item) => [item.region_id, item]));
+      let applied = 0;
+      const nextRegions = activeImageDetections.map((region) => {
+        const prediction = predictions.get(region.id);
+        if (!prediction || region.locked || region.lockedFields?.style) return region;
+        const baseStyle = region.renderStyle ?? activeTypographerPreset?.style;
+        if (!baseStyle) return region;
+        applied += 1;
+        return {
+          ...region,
+          renderStyle: applySourceFontPrediction(baseStyle, prediction, availableRenderFonts),
+        };
+      });
+      if (applied > 0) {
+        updateAioRegionsForImage(activeImage.id, nextRegions, activeSelectedRegionId);
+        setTonedStatus(`Source lettering suggestions applied to ${applied} translated bubble(s). Review font matches where needed.`, "success");
+      } else {
+        setTonedStatus("No editable translated bubbles were matched. Locked styles were left unchanged.", "warning");
+      }
+    } catch (error) {
+      setTonedStatus(error instanceof Error ? error.message : "Source lettering match failed.", "error");
+    } finally {
+      setMatchingSourceStyle(false);
+    }
+  }, [
+    activeImage,
+    activeImageDetections,
+    activeSelectedRegionId,
+    activeTypographerPreset?.style,
+    availableRenderFonts,
+    setTonedStatus,
+    updateAioRegionsForImage,
+  ]);
+
   const handleTypographerMultiSelectReorder = useMemo(
     () => (nextOrder: string[]) => {
       if (!resolvedActiveId) return;
@@ -271,6 +432,13 @@ export default function TypographerToolsPanel({
       <TypesetterToolsPanel
       activeImageName={activeImage?.file.name ?? images[0]?.file.name ?? null}
       activeRegion={activeSelectedRegion}
+      activeStyle={activeRegionStyle}
+      onUpdateActiveStyle={updateSelectedRegionStyle}
+      onMatchSourceStyle={() => void handleMatchSourceStyle()}
+      matchingSourceStyle={matchingSourceStyle}
+      onAutoContrast={() => void handleAutoContrast()}
+      onInstallRecommendedFontPack={onInstallRecommendedFontPack}
+      fontPackInstalling={fontPackInstalling}
       regionsCount={activeImageDetections.length}
       session={activeTypographerSession}
       queueSelectedId={typographerQueueSelectedId}
