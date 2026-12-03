@@ -32,6 +32,9 @@ describe("DEFAULT_LLM_REQUEST_SETTINGS", () => {
   it("starts with translation memory reads off", () => {
     expect(DEFAULT_LLM_REQUEST_SETTINGS.translation_memory_enabled).toBe(false);
   });
+  it("starts with adult content fidelity disabled", () => {
+    expect(DEFAULT_LLM_REQUEST_SETTINGS.adult_content_fidelity).toBe(false);
+  });
 
   it("keeps the never_translate flag through the settings clamp", () => {
     const settings = clampLlmRequestSettings({
@@ -89,6 +92,11 @@ describe("DEFAULT_LLM_REQUEST_SETTINGS", () => {
     expect(clampLlmRequestSettings({ translation_memory_enabled: true }).translation_memory_enabled).toBe(true);
     expect(clampLlmRequestSettings({ translation_memory_enabled: "yes" }).translation_memory_enabled).toBe(false);
     expect(clampLlmRequestSettings({}).translation_memory_enabled).toBe(false);
+  });
+  it("coerces adult_content_fidelity to a strict boolean", () => {
+    expect(clampLlmRequestSettings({ adult_content_fidelity: true }).adult_content_fidelity).toBe(true);
+    expect(clampLlmRequestSettings({ adult_content_fidelity: "yes" }).adult_content_fidelity).toBe(false);
+    expect(clampLlmRequestSettings({}).adult_content_fidelity).toBe(false);
   });
 });
 

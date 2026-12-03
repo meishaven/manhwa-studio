@@ -40,11 +40,25 @@ def _money_notes_instruction(target_language: str) -> str:
     )
 
 
+def _adult_content_fidelity_suffix(enabled: bool) -> str:
+    if not enabled:
+        return ""
+    return (
+        "\n\nADULT CONTENT FIDELITY:\n"
+        "- Faithfully translate explicit adult dialogue when it appears in the source.\n"
+        "- Preserve the original meaning, degree of explicitness, intensity, tone, and register.\n"
+        "- Do not censor, euphemize, soften, omit, or sanitize source dialogue.\n"
+        "- Do not invent sexual detail or make the source more explicit than it is.\n"
+        "- Apply the same accuracy and JSON-format rules as every other translation."
+    )
+
+
 def _llm_system_prompt(
     source_language: str,
     target_language: str,
     translation_notes_enabled: bool,
     translation_mode: str = "default",
+    adult_content_fidelity: bool = False,
 ) -> str:
     if str(translation_mode or "").strip().lower() == "sfx":
         source_label = _language_label(source_language, allow_auto=True)
@@ -61,6 +75,7 @@ def _llm_system_prompt(
             "\n6. Never place notes or explanations inside text.\n\n"
             f"Source language context: {source_label}.\n"
             f"Target language: {target_label}.\n"
+            + _adult_content_fidelity_suffix(adult_content_fidelity)
         )
 
     source_label = _language_label(source_language, allow_auto=True)
@@ -112,6 +127,7 @@ def _llm_system_prompt(
         f"Source language context: {source_label}.\n\n"
         "FINAL INSTRUCTION:\n"
         "Translate the provided items following every rule above."
+        + _adult_content_fidelity_suffix(adult_content_fidelity)
     )
 
 

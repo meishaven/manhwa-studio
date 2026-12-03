@@ -67,6 +67,7 @@ export interface ModelManagerModalProps {
   onUninstallModel: (modelId: string) => Promise<void>;
   onRetryModel: (modelId: string) => Promise<void>;
   onCancelModel: (modelId: string) => Promise<void>;
+  onTestModel?: (modelId: string) => Promise<{ ok: boolean; message: string }>;
   onSelectModel: (modelKey: string) => void;
   onInstallAll: (modelIds?: string[]) => Promise<unknown>;
   onCancelAll: () => Promise<void>;
@@ -154,6 +155,7 @@ export const ModelManagerModalNoir = ({
   onUninstallModel,
   onRetryModel,
   onCancelModel,
+  onTestModel,
   onSelectModel,
   onInstallAll,
   onCancelAll,
@@ -167,7 +169,8 @@ export const ModelManagerModalNoir = ({
     refresh: refreshHardware,
   } = useModelHardwareProfile(open);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [hardwarePanelExpanded, setHardwarePanelExpanded] = useState(true);
+  // Keep the catalogue focused on models by default; hardware details remain one click away.
+  const [hardwarePanelExpanded, setHardwarePanelExpanded] = useState(false);
   const [sourceFilter, setSourceFilter] = useState<ModelFilterState['source']>(
     initialSourceFilter ?? 'local',
   );
@@ -278,6 +281,7 @@ export const ModelManagerModalNoir = ({
     onUninstall: onUninstallModel,
     onRetry: onRetryModel,
     onCancel: onCancelModel,
+    onTest: (selectionStage === 'translation' || selectionStage === 'recognizeText') ? onTestModel : undefined,
     onSelect: onSelectModel,
   };
 
@@ -388,17 +392,28 @@ export const ModelManagerModalNoir = ({
             )}
 
             {/* ═══ LOCAL HARDWARE PROFILE ═══ */}
-            <section className="mx-5 mt-4 border border-paper/10 bg-ink/55 p-4 sm:mx-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <section
+              aria-label={t('modelHardware.title')}
+              className={`mx-5 border border-paper/10 bg-ink/55 transition-[margin,padding] sm:mx-6 ${
+                hardwarePanelExpanded ? 'mt-4 p-4' : 'mt-2 px-3 py-2'
+              }`}
+            >
+              <div className={`flex items-center justify-between ${
+                hardwarePanelExpanded ? 'flex-wrap gap-3' : 'gap-2'
+              }`}>
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-mint/30 bg-mint/10 text-mint">
-                    <Cpu size={15} />
+                  <span className={`flex shrink-0 items-center justify-center border border-mint/30 bg-mint/10 text-mint ${hardwarePanelExpanded ? "h-8 w-8" : "h-6 w-6"}`}>
+                    <Cpu size={hardwarePanelExpanded ? 15 : 12} />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-display text-sm font-bold uppercase tracking-wide text-paper">
-                      {t('modelHardware.title')}
+                    <h3 className={`font-display font-bold uppercase tracking-wide text-paper ${
+                      hardwarePanelExpanded ? 'text-sm' : 'text-[10px]'
+                    }`}>
+                      {hardwarePanelExpanded ? t('modelHardware.title') : 'PC SPECS'}
                     </h3>
-                    <p className="font-mono text-[9px] uppercase tracking-wider text-paper/40">
+                    <p className={`font-mono text-[9px] uppercase tracking-wider text-paper/40 ${
+                      hardwarePanelExpanded ? '' : 'sr-only'
+                    }`}>
                       {t('modelHardware.subtitle')}
                     </p>
                   </div>

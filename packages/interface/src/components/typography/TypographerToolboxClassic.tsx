@@ -11,6 +11,8 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useI18n } from '../../i18n';
+import { FontFamilySelect } from '../fonts/FontFamilySelect';
+import type { RenderTextStyle } from '../../typography/renderStyle';
 
 import type {
   TypographyRegion,
@@ -66,6 +68,14 @@ interface TypographerToolboxProps {
   availableFolders?: TypographyStyleFolder[];
   availableFonts?: string[];
   onUpdatePreset?: (presetId: string, patch: Partial<TypographyStylePreset>) => void;
+  activeStyle?: RenderTextStyle | null;
+  onUpdateActiveStyle?: (patch: Partial<RenderTextStyle>) => void;
+  onMatchSourceStyle?: () => void;
+  matchingSourceStyle?: boolean;
+  onAutoContrast?: () => void;
+  onInstallRecommendedFontPack?: () => void;
+  onRefreshFonts?: () => void;
+  fontPackInstalling?: boolean;
 }
 
 export const TypographerToolboxClassic = ({
@@ -104,6 +114,14 @@ export const TypographerToolboxClassic = ({
   availableFolders = EMPTY_FOLDERS,
   availableFonts = EMPTY_FONTS,
   onUpdatePreset,
+  activeStyle,
+  onUpdateActiveStyle,
+  onMatchSourceStyle,
+  matchingSourceStyle = false,
+  onAutoContrast,
+  onInstallRecommendedFontPack,
+  onRefreshFonts,
+  fontPackInstalling = false,
 }: TypographerToolboxProps) => {
   const { t } = useI18n();
 
@@ -212,6 +230,91 @@ export const TypographerToolboxClassic = ({
         >
           <Trash2 size={12} /> {t("typo.actions.delete")}
         </button>
+      </AioSection>
+
+      {/* Source lettering style and direct per-bubble edits */}
+      <AioSection icon={Paintbrush} title="Lettering Style" defaultOpen={false}>
+        {activeRegion && activeStyle ? (
+          <div className="space-y-3">
+            <label className="block space-y-1">
+              <span className="koma-tools-hint">Font family</span>
+              <FontFamilySelect
+                value={activeStyle.fontFamily}
+                families={availableFonts}
+                ariaLabel="Overlay font family"
+                previewText={activeRegion.renderText ?? activeRegion.translatedText ?? "Aa Bb 123"}
+                className="w-full"
+                onChange={(fontFamily) => onUpdateActiveStyle?.({ fontFamily })}
+              />
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" className={`koma-btn koma-btn--ghost ${activeStyle.bold ? "is-active" : ""}`}
+                aria-pressed={activeStyle.bold}
+                onClick={() => onUpdateActiveStyle?.({ bold: !activeStyle.bold })}>Bold</button>
+              <button type="button" className={`koma-btn koma-btn--ghost ${activeStyle.italic ? "is-active" : ""}`}
+                aria-pressed={activeStyle.italic}
+                onClick={() => onUpdateActiveStyle?.({ italic: !activeStyle.italic })}>Italic</button>
+            </div>
+            <label className="block space-y-1 text-xs">
+              <span className="flex justify-between"><span>Font size</span><strong>{Math.round(activeStyle.fontSize)} px</strong></span>
+              <input className="w-full" type="range" min="12" max="320" step="1"
+                value={activeStyle.fontSize}
+                onChange={(event) => onUpdateActiveStyle?.({ fontSize: Number(event.target.value), autoFontSize: false })} />
+            </label>
+            <label className="block space-y-1 text-xs">
+              <span className="flex justify-between"><span>Line spacing</span><strong>{activeStyle.lineSpacing.toFixed(2)}×</strong></span>
+              <input className="w-full" type="range" min="0.65" max="2.5" step="0.05"
+                value={activeStyle.lineSpacing}
+                onChange={(event) => onUpdateActiveStyle?.({ lineSpacing: Number(event.target.value) })} />
+            </label>
+            <label className="block space-y-1 text-xs">
+              <span className="flex justify-between"><span>Rotation</span><strong>{Math.round(activeStyle.rotation)}°</strong></span>
+              <input className="w-full" type="range" min="-45" max="45" step="1"
+                value={activeStyle.rotation}
+                onChange={(event) => onUpdateActiveStyle?.({ rotation: Number(event.target.value) })} />
+            </label>
+            <button type="button" className={`koma-btn koma-btn--ghost w-full ${activeStyle.underline ? "is-active" : ""}`}
+              aria-pressed={activeStyle.underline}
+              onClick={() => onUpdateActiveStyle?.({ underline: !activeStyle.underline })}>Underline</button>
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex items-center justify-between gap-2 rounded-md border border-[var(--border-subtle)] px-2 py-1.5 text-xs">
+                <span>Text color</span>
+                <input type="color" aria-label="Text color" value={activeStyle.color}
+                  onChange={(event) => onUpdateActiveStyle?.({
+                    color: event.target.value, fillCssValue: event.target.value,
+                    gradientEnabled: false, detectGradient: false,
+                  })} />
+              </label>
+              <label className="flex items-center justify-between gap-2 rounded-md border border-[var(--border-subtle)] px-2 py-1.5 text-xs">
+                <span>Outline</span>
+                <input type="color" aria-label="Outline color" value={activeStyle.outlineColor}
+                  onChange={(event) => onUpdateActiveStyle?.({ outlineColor: event.target.value, outlineOpacity: 1 })} />
+              </label>
+            </div>
+            <label className="block space-y-1 text-xs">
+              <span className="flex justify-between"><span>Outline width</span><strong>{activeStyle.outlineWidth.toFixed(1)} px</strong></span>
+              <input className="w-full" type="range" min="0" max="12" step="0.5"
+                value={activeStyle.outlineWidth}
+                onChange={(event) => onUpdateActiveStyle?.({ outlineWidth: Number(event.target.value) })} />
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" className="koma-btn koma-btn--ghost" disabled={!onMatchSourceStyle || matchingSourceStyle}
+                onClick={onMatchSourceStyle}>{matchingSourceStyle ? "Matching…" : "Match Page Styles"}</button>
+              <button type="button" className="koma-btn koma-btn--ghost" disabled={!onAutoContrast}
+                onClick={onAutoContrast}>Auto Contrast</button>
+            </div>
+            <p className="koma-tools-hint">Style matching analyzes the current page's translated bubbles and applies the closest installed source font, weight, color and outline to each overlay. It downloads an optional 145 MB model on first use; the hosted weight mirror has no explicit license metadata, so this is experimental.</p>
+          </div>
+        ) : (
+          <p className="koma-tools-hint">Select a translated bubble in the preview to edit its lettering style.</p>
+        )}
+        <div className="mt-3 border-t border-[var(--border-subtle)] pt-3 space-y-2">
+          <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onInstallRecommendedFontPack || fontPackInstalling}
+            onClick={onInstallRecommendedFontPack}>{fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
+          <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onRefreshFonts}
+            onClick={onRefreshFonts}>Refresh Installed Fonts (Bobby Jones Soft)</button>
+          <p className="koma-tools-hint mt-2">Bobby Jones Soft is a commercial font and is not bundled. Buy a licence that covers your intended desktop use, install it in Windows, then refresh this list. Do not copy the proprietary font into AiAN's installer. <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View licence options</a>.</p>
+        </div>
       </AioSection>
 
       {/* ═══ Presets ═══ */}

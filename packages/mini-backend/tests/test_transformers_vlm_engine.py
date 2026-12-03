@@ -12,6 +12,8 @@ if str(MINI_BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(MINI_BACKEND_DIR))
 
 from models.ocr.transformers_vlm.engine import TransformersVlmOcrEngine
+from models.ocr.transformers_vlm.storage import _TRANSFORMERS_VLM_MODEL_SOURCES
+from models.manifests import manifest_assets_by_path
 
 
 class _RecordingProcessor:
@@ -38,6 +40,20 @@ class _RecordingProcessor:
 
 
 class TransformersVlmEngineTests(unittest.TestCase):
+    def test_paddleocr_vl_1_5_uses_verified_transformers_compatibility_revision(self) -> None:
+        source = _TRANSFORMERS_VLM_MODEL_SOURCES["paddleocr_vl_1_5"]
+        self.assertEqual(source.revision, "1e5216083435c7851caad5d691ef55aab81b5949")
+        self.assertIn("modeling_paddleocr_vl.py", source.files)
+        self.assertIn("model.safetensors", source.files)
+
+        assets = manifest_assets_by_path("paddleocr_vl_1_5")
+        code_asset = assets["modeling_paddleocr_vl.py"]
+        self.assertEqual(code_asset["size"], 110957)
+        self.assertEqual(
+            code_asset["sha256"],
+            "4b2f0c894be95b48fa6dcf18745b8307efe1290725a258f65c6c8b503b69c060",
+        )
+
     def test_got_ocr2_uses_image_only_inputs_without_prompt_text(self) -> None:
         # GOT-OCR2's processor renders its own prompt: the profile routes it to
         # image-only inputs (text=None), never through the chat template.
@@ -58,6 +74,31 @@ class TransformersVlmEngineTests(unittest.TestCase):
         self.assertEqual(len(processor.calls), 1)
         self.assertIsNone(processor.calls[0]["text"])
         self.assertEqual(processor.template_calls, [])
+
+    def test_cpu_vlm_loading_disables_optional_hub_kernels(self) -> None:
+        class RecordingAutoModel:
+            kwargs: dict[str, object] = {}
+
+            @classmethod
+            def from_pretrained(cls, *_args, **kwargs):  # noqa: ANN002, ANN003
+                cls.kwargs = kwargs
+                return object()
+
+        transformers = type(
+            "FakeTransformers",
+            (),
+            {"AutoModelForImageTextToText": RecordingAutoModel},
+        )()
+        engine = TransformersVlmOcrEngine(
+            key="got_ocr2",
+            name="GOT OCR2",
+            model_dir=".",
+            use_gpu=False,
+        )
+
+        engine._instantiate_model(transformers, dtype=object(), device="cpu")
+
+        self.assertIs(RecordingAutoModel.kwargs["use_kernels"], False)
 
     def test_generic_engine_uses_chat_template_when_available(self) -> None:
         engine = TransformersVlmOcrEngine(

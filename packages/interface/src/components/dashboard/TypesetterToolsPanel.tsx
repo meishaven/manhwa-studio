@@ -1,5 +1,6 @@
 
 import { TypographerToolbox } from '../typography/TypographerToolbox';
+import type { RenderTextStyle } from '../../typography/renderStyle';
 
 interface TypesetterToolsPanelProps {
   activeImageName: string | null;
@@ -37,6 +38,14 @@ interface TypesetterToolsPanelProps {
   availableFolders?: any[];
   availableFonts?: string[];
   onUpdatePreset?: (presetId: string, patch: any) => void;
+  activeStyle?: RenderTextStyle | null;
+  onUpdateActiveStyle?: (patch: Partial<RenderTextStyle>) => void;
+  onMatchSourceStyle?: () => void;
+  matchingSourceStyle?: boolean;
+  onAutoContrast?: () => void;
+  onInstallRecommendedFontPack?: () => void;
+  onRefreshFonts?: () => void;
+  fontPackInstalling?: boolean;
 }
 
 export default function TypesetterToolsPanel(props: TypesetterToolsPanelProps) {

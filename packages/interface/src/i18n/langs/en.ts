@@ -1084,6 +1084,17 @@ export const enMessages = {
   'bugReport.error.imgLoadFailed': 'Failed to load image.',
   'bugReport.error.canvasFailed': 'Canvas processing failed.',
   'modelManager.modal.title': 'Model Vault',
+  'deepL.manager.description': 'Direct translation service · API key required',
+  'deepL.manager.connected': 'Configured',
+  'deepL.manager.needsSetup': 'Needs setup',
+  'deepL.manager.apiKeyPlaceholder': 'DeepL API key',
+  'deepL.manager.save': 'Save key',
+  'deepL.manager.saved': 'Saved',
+  'deepL.manager.testing': 'Testing…',
+  'deepL.manager.test': 'Test connection',
+  'deepL.manager.use': 'Use DeepL',
+  'deepL.manager.active': 'Active translator',
+  'deepL.manager.note': 'DeepL is a fixed machine-translation service. Prompt-based options such as adult-content fidelity do not apply to it.',
   'modelHardware.title': 'My PC',
   'modelHardware.subtitle': 'Local model recommendations based on this computer',
   'modelHardware.loading': 'Checking your hardware…',
@@ -1832,6 +1843,10 @@ export const enMessages = {
     'Send the page image as multimodal context',
   'dashboard.aio.translation.memoryToggle':
     'Reuse translations from the local memory',
+  'dashboard.aio.translation.adultContentFidelityToggle':
+    'Preserve explicit adult dialogue (supported text models)',
+  'dashboard.aio.translation.adultContentFidelityHint':
+    'Adds instructions to prompt-capable text translators. It cannot override provider policies and does not change fixed machine-translation services such as DeepL.',
   'dashboard.aio.translation.memory':
     'Reads are opt-in (default off): past translations are reused from your local database only while this is on. Writing to the local memory store is always active and sends nothing off-device.',
   'dashboard.aio.translation.tmHitCount':
@@ -2379,6 +2394,10 @@ export const enMessages = {
   'dashboard.translator.detectTranslate': 'Detect + Translate',
   'dashboard.translator.retranslateImage': 'Re-translate image',
   'dashboard.translator.retranslateRegion': 'Re-translate region',
+  'dashboard.translator.rescue.title': 'Translation Rescue',
+  'dashboard.translator.rescue.chooseModel': 'Choose an alternative translator',
+  'dashboard.translator.rescue.retry': 'Retry selected bubble',
+  'dashboard.translator.rescue.hint': 'Reuses the existing OCR text. Detection and recognition are not repeated.',
   'dashboard.translator.sheet.exportCsv': 'Export CSV',
   'dashboard.translator.sheet.exportXlsx': 'Export XLSX',
   'dashboard.translator.sheet.import': 'Import corrections',
@@ -2606,6 +2625,8 @@ export const enMessages = {
   'modelCard.action.retry': 'Retry',
   'modelCard.action.active': 'Active',
   'modelCard.action.use': 'Use',
+  'modelCard.action.test': 'Test model',
+  'modelCard.action.testing': 'Testing…',
   'modelCard.badge.downloadOnly': 'Download only — no local runtime yet',
   'modelCard.badge.aboveHardware': 'Above your hardware',
   'modelCatalog.error.notImplemented': 'Model not implemented',

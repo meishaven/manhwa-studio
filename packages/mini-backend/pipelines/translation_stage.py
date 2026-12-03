@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import inspect
 import json
 import logging
 import re
@@ -75,6 +76,41 @@ from schemas.translation import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+async def _invoke_translator(
+    translator: BaseTranslator,
+    *,
+    regions: Sequence[TranslationInputRegion],
+    source_language: str,
+    target_language: str,
+    extra_context: str,
+    translation_notes_enabled: bool,
+    translation_mode: str,
+    adult_content_fidelity: bool,
+) -> list[TranslationTextResult]:
+    """Call old translator overrides without leaking new optional keywords.
+
+    Production BaseTranslator implementations inherit the extended signature
+    and receive adult_content_fidelity. Older overrides (including external
+    adapters and test doubles) keep working until they opt into the new flag.
+    """
+    kwargs: dict[str, object] = {
+        "regions": regions,
+        "source_language": source_language,
+        "target_language": target_language,
+        "extra_context": extra_context,
+        "translation_notes_enabled": translation_notes_enabled,
+        "translation_mode": translation_mode,
+    }
+    try:
+        parameters = inspect.signature(translator.translate).parameters
+    except (TypeError, ValueError):
+        parameters = {}
+    if "adult_content_fidelity" in parameters:
+        kwargs["adult_content_fidelity"] = adult_content_fidelity
+    return await translator.translate(**kwargs)  # type: ignore[arg-type]
+
 
 # Providers that were unreachable today; in-memory, process-wide.
 _TRANSLATION_QUOTA = QuotaBlocklist()
@@ -273,6 +309,14 @@ def _store_bump_tm_hits(
         _warn_store_degraded(exc)
 
 
+def _translation_memory_key(text: str, *, adult_content_fidelity: bool) -> str:
+    """Keep normal and adult-fidelity translations in separate TM namespaces."""
+    normalized = normalize_source_text(text)
+    if adult_content_fidelity:
+        normalized = f"aian-adult-fidelity-v1:{normalized}"
+    return tm_key(normalized)
+
+
 def _consult_persistent_cache(
     *,
     request: CachedTranslationRequest,
@@ -296,6 +340,8 @@ def _consult_persistent_cache(
         [(term.source, term.target, term.never_translate) for term in settings.glossary]
     )
     mode = (request.translation_mode or "").strip().lower() or "default"
+    if settings.adult_content_fidelity:
+        mode += "+adult-fidelity"
     keys_by_id = {
         seed["id"]: persistent_cache_key(
             model_key,
@@ -365,7 +411,9 @@ def _consult_translation_memory(
     # One batched TM read for every in-memory miss (no N+1 queries).
     wanted_keys = [
         (
-            tm_key(normalize_source_text(seed["text"])),
+            _translation_memory_key(
+                seed["text"], adult_content_fidelity=settings.adult_content_fidelity
+            ),
             request.source_language,
             request.target_language,
         )
@@ -446,6 +494,7 @@ async def _translate_masked(
     extra_context: str,
     translation_notes_enabled: bool,
     translation_mode: str,
+    adult_content_fidelity: bool,
 ) -> list[TranslationTextResult]:
     """Fresh dispatch through the never-translate mask (local engines only).
 
@@ -478,7 +527,8 @@ async def _translate_masked(
             for rep in reps
         ]
 
-    results = await translator.translate(
+    results = await _invoke_translator(
+        translator,
         regions=[
             TranslationInputRegion(id=f"mask-run-{index}", text=run)
             for index, run in enumerate(global_runs)
@@ -488,6 +538,7 @@ async def _translate_masked(
         extra_context=extra_context,
         translation_notes_enabled=translation_notes_enabled,
         translation_mode=translation_mode,
+        adult_content_fidelity=adult_content_fidelity,
     )
     blank_runs = [result for result in results if not result.translated_text.strip()]
     if blank_runs:
@@ -709,15 +760,18 @@ async def run_cached_translation(
                 extra_context=effective_context,
                 translation_notes_enabled=settings.translation_notes_enabled,
                 translation_mode=request.translation_mode,
+                adult_content_fidelity=settings.adult_content_fidelity,
             )
         else:
-            results = await translator.translate(
+            results = await _invoke_translator(
+                translator,
                 regions=[to_input_region(seed) for seed in dedup_reps],
                 source_language=request.source_language,
                 target_language=request.target_language,
                 extra_context=effective_context,
                 translation_notes_enabled=settings.translation_notes_enabled,
                 translation_mode=request.translation_mode,
+                adult_content_fidelity=settings.adult_content_fidelity,
             )
         # A provider that gave up on every region answers with empty text. This
         # has to fail inside the attempt so a fallback chain can try the next
@@ -794,7 +848,10 @@ async def run_cached_translation(
             ):
                 tm_writes.append(
                     TMWrite(
-                        nfkc_key=tm_key(normalize_source_text(item.source_text)),
+                        nfkc_key=_translation_memory_key(
+                            item.source_text,
+                            adult_content_fidelity=settings.adult_content_fidelity,
+                        ),
                         src_lang=request.source_language,
                         tgt_lang=request.target_language,
                         translation=outcome.text,

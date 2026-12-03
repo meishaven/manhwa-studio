@@ -227,7 +227,7 @@ class TransformersVlmOcrEngine(BaseOCR):
                 trust_remote_code=self.profile.trust_remote_code,
             ),
         )
-        model = self._instantiate_model(transformers, dtype)
+        model = self._instantiate_model(transformers, dtype, device=device)
         model.to(device)
         model.eval()
         logger.info(
@@ -236,7 +236,9 @@ class TransformersVlmOcrEngine(BaseOCR):
         )
         return _LoadedRuntime(model=model, processor=processor, device=device)
 
-    def _instantiate_model(self, transformers: object, dtype: "torch.dtype") -> VlmModel:
+    def _instantiate_model(
+        self, transformers: object, dtype: "torch.dtype", *, device: str
+    ) -> VlmModel:
         last_error: ValueError | None = None
         for class_name in _AUTO_MODEL_CLASSES:
             auto_cls = getattr(transformers, class_name, None)
@@ -251,6 +253,10 @@ class TransformersVlmOcrEngine(BaseOCR):
                         torch_dtype=dtype,
                         low_cpu_mem_usage=True,
                         trust_remote_code=self.profile.trust_remote_code,
+                        # Transformers 5.25+ enables Hub kernels by default. Keep
+                        # CPU-only runs on standard PyTorch (our low-RAM Windows
+                        # target has no supported accelerator); retain kernels on CUDA.
+                        use_kernels=(device == "cuda"),
                     ),
                 )
             except ValueError as exc:

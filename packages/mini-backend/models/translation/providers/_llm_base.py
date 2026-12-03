@@ -90,6 +90,7 @@ class LLMTranslatorBase(BaseTranslator):
             request.target_language,
             request.translation_notes_enabled,
             request.translation_mode,
+            request.adult_content_fidelity,
         )
         user_prompt = _llm_user_prompt(
             prepared,

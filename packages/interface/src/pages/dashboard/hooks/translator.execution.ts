@@ -136,9 +136,10 @@ export function useTranslatorExecutionResolvers({
 
   const readinessSink = { openModelManagerForStage };
 
-  const resolveTranslatorTranslationExecution = useCallback(async () => {
+  const resolveTranslatorTranslationExecution = useCallback(async (modelKeyOverride?: string) => {
+    const requestedTranslationKey = modelKeyOverride ?? translationSelectionKey;
     const selectedTranslationKey = resolveTranslationStageExecutionKey(
-      translationSelectionKey,
+      requestedTranslationKey,
       {
         registryModels: TRANSLATION_MODELS_REGISTRY,
         installEntries: modelEntries,
@@ -158,7 +159,9 @@ export function useTranslatorExecutionResolvers({
         modelKey: selectedTranslationKey,
         catalog: stageCatalogOption(selectedTranslationOption),
         modelEntries,
-        customProfile: selectedCustomTranslationProfile,
+        customProfile: modelKeyOverride === undefined
+          ? selectedCustomTranslationProfile
+          : null,
         languages: { source: srcLang, target: tgtLang },
         t,
       },
@@ -416,7 +419,7 @@ interface UseTranslatorRetranslateArgs {
   localApiUrl: string;
   selectedCustomTranslationProfile: CustomProfileLike | null;
   ensureVerifiedEmailOrNotify: () => boolean;
-  resolveTranslatorTranslationExecution: () => Promise<TranslationExecutionResult>;
+  resolveTranslatorTranslationExecution: (modelKeyOverride?: string) => Promise<TranslationExecutionResult>;
   setDiscordTranslating: (targetLabel: string, sourceLanguage: string, targetLanguage: string) => Promise<void>;
   syncDiscordForTab: () => Promise<void> | void;
   recordProcessedPages: (pages: number) => void;
@@ -469,6 +472,7 @@ export function useTranslatorRetranslate({
   return useCallback(async (
     imageId: string,
     regionIds?: string[],
+    modelKeyOverride?: string,
   ) => {
     if (!ensureVerifiedEmailOrNotify()) return;
     const imgData = images.find((image) => image.id === imageId);
@@ -489,6 +493,15 @@ export function useTranslatorRetranslate({
       imgData,
       useLlmProvidersStore.getState().llmSettings,
     );
+    // Translation Rescue must exercise the requested alternate engine instead
+    // of accepting a shared TM answer produced by a different translator.
+    const requestLlmSettings = modelKeyOverride === undefined
+      ? llmSettings
+      : {
+          ...llmSettings,
+          translation_memory_enabled: false,
+          translation_fallback_chain: [],
+        };
 
     setProcessing(true);
     setTranslatorVisualRunning(true);
@@ -497,7 +510,7 @@ export function useTranslatorRetranslate({
       const {
         selectedTranslationKey,
         useLlmSettingsForTranslation,
-      } = await resolveTranslatorTranslationExecution();
+      } = await resolveTranslatorTranslationExecution(modelKeyOverride);
       await setDiscordTranslating(imgData.file.name, srcLang, tgtLang);
       setStatusMessage(
         t(regionIds?.length ? 'translatorRetranslate.retranslatingRegion' : 'translatorRetranslate.retranslatingActive'),
@@ -523,10 +536,10 @@ export function useTranslatorRetranslate({
         sfx: sfxExtraContext != null ? { extraContext: sfxExtraContext } : undefined,
         llmSettings: useLlmSettingsForTranslation
           ? (isSfxRetranslate && sfxExtraContext != null
-              ? withSfxTranslationSettings(llmSettings, sfxExtraContext)
-              : llmSettings)
+              ? withSfxTranslationSettings(requestLlmSettings, sfxExtraContext)
+              : requestLlmSettings)
           : null,
-        customProfile: useLlmSettingsForTranslation
+        customProfile: useLlmSettingsForTranslation && modelKeyOverride === undefined
           ? selectedCustomTranslationProfile
           : null,
       },

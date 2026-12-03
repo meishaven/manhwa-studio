@@ -482,7 +482,12 @@ def _transformers_vlm_models(verify: bool) -> dict[str, dict[str, Any]]:
     models: dict[str, dict[str, Any]] = {}
     for model_id, spec in _TRANSFORMERS_VLM_MODEL_SOURCES.items():
         models[model_id] = {
-            "assets": _hf_bundle(spec.repo, list(spec.files), verify=verify)
+            "assets": _hf_bundle(
+                spec.repo,
+                list(spec.files),
+                verify=verify,
+                revision=spec.revision,
+            )
         }
     _model_total(models)
     return models

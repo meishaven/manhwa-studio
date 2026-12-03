@@ -63,6 +63,7 @@ export interface ModelManagerModalProps {
   onUninstallModel: (modelId: string) => Promise<void>;
   onRetryModel: (modelId: string) => Promise<void>;
   onCancelModel: (modelId: string) => Promise<void>;
+  onTestModel?: (modelId: string) => Promise<{ ok: boolean; message: string }>;
   onSelectModel: (modelKey: string) => void;
   onInstallAll: (modelIds?: string[]) => Promise<unknown>;
   onCancelAll: () => Promise<void>;
@@ -128,6 +129,7 @@ export const ModelManagerModalClassic = ({
   onUninstallModel,
   onRetryModel,
   onCancelModel,
+  onTestModel,
   onSelectModel,
   onInstallAll,
   onCancelAll,
@@ -326,6 +328,7 @@ export const ModelManagerModalClassic = ({
                     onUninstall={onUninstallModel}
                     onRetry={onRetryModel}
                     onCancel={onCancelModel}
+                    onTest={(selectionStage === 'translation' || selectionStage === 'recognizeText') ? onTestModel : undefined}
                     onSelect={onSelectModel}
                   />
                 ))}

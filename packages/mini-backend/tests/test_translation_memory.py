@@ -174,6 +174,33 @@ class TranslationMemoryStageTests(unittest.TestCase):
         )
         self.assertEqual(self._tm_hits(), 1)
 
+    def test_adult_fidelity_uses_an_isolated_tm_namespace(self) -> None:
+        self.store.put_tm(
+            [TMWrite(tm_key("konnichiwa"), "ja", "en", "Normal-mode translation", "m2m100_1_2b_ct2")]
+        )
+
+        adult_settings = clamp_llm_request_settings(
+            {"translation_memory_enabled": True, "adult_content_fidelity": True}
+        )
+        adult_engine = _FakeEngine("fake-adult")
+        adult_result = _run(_request(settings=adult_settings), adult_engine, self.store)
+
+        self.assertEqual(adult_engine.calls, 1)
+        self.assertEqual(adult_result.records[0]["translation_source"], "engine")
+        self.assertEqual(adult_result.records[0]["translated_text"], "ok-konnichiwa")
+
+        normal_settings = clamp_llm_request_settings({"translation_memory_enabled": True})
+        normal_engine = _FakeEngine("fake-normal")
+        normal_result = _run(
+            _request(settings=normal_settings, model_key="fake-normal"),
+            normal_engine,
+            self.store,
+        )
+
+        self.assertEqual(normal_engine.calls, 0)
+        self.assertEqual(normal_result.records[0]["translation_source"], "tm")
+        self.assertEqual(normal_result.records[0]["translated_text"], "Normal-mode translation")
+
     def test_second_run_reuses_tm_and_stamps_translation_source(self) -> None:
         """Cross-source reuse: the first run's engine answer feeds the memory;
         the second run (persistent-cache miss through a different model key,

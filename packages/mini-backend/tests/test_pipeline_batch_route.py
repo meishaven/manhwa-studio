@@ -627,6 +627,14 @@ class PipelineBatchRouteTests(unittest.TestCase):
 
     # ------------------------------------------------------ 3.3 concurrency
 
+    def test_low_memory_concurrency_cap_uses_available_ram(self) -> None:
+        self.assertEqual(pipeline_router._low_memory_concurrency_limit(1.0), 1)
+        self.assertEqual(pipeline_router._low_memory_concurrency_limit(1.49), 1)
+        self.assertEqual(pipeline_router._low_memory_concurrency_limit(1.5), 2)
+        self.assertEqual(pipeline_router._low_memory_concurrency_limit(2.99), 2)
+        self.assertIsNone(pipeline_router._low_memory_concurrency_limit(3.0))
+        self.assertIsNone(pipeline_router._low_memory_concurrency_limit(None))
+
     def test_batch_capacity_contract(self) -> None:
         cfg = get_config()
         response = self.client.get(
