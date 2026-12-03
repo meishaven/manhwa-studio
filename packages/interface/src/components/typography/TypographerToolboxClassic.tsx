@@ -288,7 +288,7 @@ export const TypographerToolboxClassic = ({
         <div className="mt-3 border-t border-[var(--border-subtle)] pt-3">
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onInstallRecommendedFontPack || fontPackInstalling}
             onClick={onInstallRecommendedFontPack}>{fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
-          <p className="koma-tools-hint mt-2">Bobby Jones Soft is proprietary: import your licensed font file through Import Font. <a href="https://www.myfonts.com/collections/bobby-jones-soft-font-jeremy-dooley" target="_blank" rel="noreferrer" className="underline">View license</a>.</p>
+          <p className="koma-tools-hint mt-2">Bobby Jones Soft is proprietary: import your licensed font file through Import Font. <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View license</a>.</p>
         </div>
       </AioSection>
 
