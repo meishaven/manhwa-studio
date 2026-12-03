@@ -295,6 +295,10 @@ export default function TypographerToolsPanel({
   }, [activeImage, activeSelectedRegion, setTonedStatus, updateSelectedRegionStyle]);
 
   const handleRefreshInstalledFonts = useCallback(async () => {
+    if (!loadRenderFontCatalog) {
+      setTonedStatus("Font catalog refresh is unavailable in this panel.", "warning");
+      return;
+    }
     try {
       await loadRenderFontCatalog();
       setTonedStatus("Installed font list refreshed. Bobby Jones Soft will appear here when it is installed on Windows and your licence permits this use.", "success");
