@@ -280,7 +280,7 @@ export const TypographerToolboxClassic = ({
               <button type="button" className="koma-btn koma-btn--ghost" disabled={!onAutoContrast}
                 onClick={onAutoContrast}>Auto Contrast</button>
             </div>
-            <p className="koma-tools-hint">Style matching analyzes the current page's translated bubbles and applies the closest installed source font, weight, color and outline to each overlay.</p>
+            <p className="koma-tools-hint">Style matching analyzes the current page's translated bubbles and applies the closest installed source font, weight, color and outline to each overlay. It downloads an optional 145 MB model on first use; the hosted weight mirror has no explicit license metadata, so this is experimental.</p>
           </div>
         ) : (
           <p className="koma-tools-hint">Select a translated bubble in the preview to edit its lettering style.</p>
@@ -288,7 +288,7 @@ export const TypographerToolboxClassic = ({
         <div className="mt-3 border-t border-[var(--border-subtle)] pt-3">
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onInstallRecommendedFontPack || fontPackInstalling}
             onClick={onInstallRecommendedFontPack}>{fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
-          <p className="koma-tools-hint mt-2">Bobby Jones Soft is not bundled. The standard Desktop license excludes app embedding; MyFonts lists App Annual for mobile apps. Confirm Windows desktop-app rights with the foundry before importing. <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View license</a>.</p>
+          <p className="koma-tools-hint mt-2">Bobby Jones Soft is not bundled. Install it to Windows under a suitable Desktop license and it should appear in system fonts. Do not copy it into AiAN's font pack; the App Annual option is for mobile apps. <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View license</a>.</p>
         </div>
       </AioSection>
 
