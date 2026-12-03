@@ -65,8 +65,25 @@ class FontStyleInferenceBatchTests(unittest.TestCase):
                 top_k=1,
             )
 
-        self.assertEqual(detector.batch_sizes, [4, 4, 1])
+        self.assertEqual(detector.batch_sizes, [1] * 9)
         self.assertEqual(len(result), 9)
+
+    def test_cpu_matcher_requires_at_least_one_and_a_half_gb_free_ram(self) -> None:
+        with patch.object(font_style_router, "build_device_payload", return_value={"ram_available_gb": 1.49}):
+            with self.assertRaises(Exception) as context:
+                font_style_router._require_style_model_memory_headroom()
+        self.assertIn("at least 1.5 GB", str(context.exception))
+        self.assertIn("no model download or inference was started", str(context.exception))
+
+    def test_cpu_matcher_allows_sufficient_free_ram(self) -> None:
+        with patch.object(font_style_router, "build_device_payload", return_value={"ram_available_gb": 2.0}):
+            self.assertEqual(font_style_router._require_style_model_memory_headroom(), 2.0)
+
+    def test_cpu_matcher_fails_closed_when_ram_cannot_be_measured(self) -> None:
+        with patch.object(font_style_router, "build_device_payload", return_value={"ram_available_gb": None}):
+            with self.assertRaises(Exception) as context:
+                font_style_router._require_style_model_memory_headroom()
+        self.assertIn("Could not determine free system RAM", str(context.exception))
 
 
 if __name__ == "__main__":
