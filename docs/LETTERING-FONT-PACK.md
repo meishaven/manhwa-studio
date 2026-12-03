@@ -35,7 +35,7 @@ TTF, OTF, WOFF, or WOFF2 families where their license permits app-local use.
 
 ## Source-style matching
 
-The **Match Korean Style** action uses the optional YuzuMarker font-style model to inspect
+The **Match Page Styles** action uses the optional YuzuMarker font-style model to inspect
 the lettering inside the source page. On first use, AiAN downloads the pinned model and
 label file (approximately 145 MB) into its managed model directory. It does not download
 or load the classifier on app startup. The action suggests the closest matching font from
