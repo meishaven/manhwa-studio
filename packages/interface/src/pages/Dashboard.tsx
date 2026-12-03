@@ -931,9 +931,7 @@ export const DashboardPage = ({
     availableRenderFonts,
     fontCatalogLoading,
     fontCatalogImporting,
-    fontPackInstalling,
     fontCatalogError,
-    handleInstallRecommendedFontPack,
     renderFontRefreshToken,
     loadRenderFontCatalog,
     handleRenderFontImport,
@@ -1832,9 +1830,7 @@ export const DashboardPage = ({
       loadRenderFontCatalog={loadRenderFontCatalog}
       fontCatalogLoading={fontCatalogLoading}
       fontCatalogImporting={fontCatalogImporting}
-      fontPackInstalling={fontPackInstalling}
       fontCatalogError={fontCatalogError}
-      handleInstallRecommendedFontPack={handleInstallRecommendedFontPack}
       handleRenderFontImport={handleRenderFontImport}
       renderFontRefreshToken={renderFontRefreshToken}
       availableRenderFonts={availableRenderFonts}
