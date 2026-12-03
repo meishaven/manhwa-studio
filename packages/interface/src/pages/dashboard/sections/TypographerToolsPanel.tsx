@@ -294,6 +294,15 @@ export default function TypographerToolsPanel({
     }
   }, [activeImage, activeSelectedRegion, setTonedStatus, updateSelectedRegionStyle]);
 
+  const handleRefreshInstalledFonts = useCallback(async () => {
+    try {
+      await loadRenderFontCatalog();
+      setTonedStatus("Installed font list refreshed. Bobby Jones Soft will appear here when it is installed on Windows and your licence permits this use.", "success");
+    } catch (error) {
+      setTonedStatus(error instanceof Error ? error.message : "Could not refresh installed fonts.", "error");
+    }
+  }, [loadRenderFontCatalog, setTonedStatus]);
+
   const handleMatchSourceStyle = useCallback(async () => {
     if (!activeImage) return;
     const regionsToMatch = activeImageDetections.filter((region) =>
@@ -315,6 +324,7 @@ export default function TypographerToolsPanel({
       }
       const form = new FormData();
       form.append("file", await activeImage.file.toBlob(), activeImage.file.name);
+      form.append("top_k", "5");
       form.append("regions_json", JSON.stringify(regionsToMatch.map((region) => {
         const [x1, y1, x2, y2] = region.bbox;
         const left = Math.min(x1, x2);
@@ -463,6 +473,7 @@ export default function TypographerToolsPanel({
       matchingSourceStyle={matchingSourceStyle}
       onAutoContrast={() => void handleAutoContrast()}
       onInstallRecommendedFontPack={() => void handleInstallRecommendedFontPack()}
+      onRefreshFonts={() => void handleRefreshInstalledFonts()}
       fontPackInstalling={fontPackInstalling}
       regionsCount={activeImageDetections.length}
       session={activeTypographerSession}
