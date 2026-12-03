@@ -25,6 +25,7 @@ export const rgbToHex = (rgb: readonly number[] | undefined, fallback: string): 
 };
 
 const normalizeFontTokens = (value: string): string => value
+  .replace(/\.(otf|ttf|woff2?)$/i, "")
   .replace(/([a-z])([A-Z])/g, "$1 $2")
   .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
   .replace(/[._-]+/g, " ")
@@ -38,16 +39,22 @@ const stripWeight = (value: string): string => normalizeFontTokens(value)
   .replace(/\s+/g, "");
 
 const sourceWeight = (candidateNames: readonly string[]): { bold?: boolean; italic?: boolean } => {
-  const normalized = candidateNames.map(normalizeFontTokens).join(" ");
-  const bold = /\b(?:bold|heavy|black|demi|semi|extra\s*bold|ultra\s*bold)\b|粗体|粗體|太字|굵게|두껍게|볼드|진하게/.test(normalized);
-  const regular = /\b(?:regular|normal|light|thin|book|medium|roman|upright)\b|常规|常規|보통|기본/.test(normalized);
-  const italic = /\b(?:italic|oblique)\b|斜体|斜體|イタリック|기울임|이탤릭/.test(normalized);
-  const upright = /\b(?:regular|normal|roman|upright)\b|常规|常規|보통|기본/.test(normalized);
-  return {
-    ...(bold ? { bold: true } : regular ? { bold: false } : {}),
-    ...(italic ? { italic: true } : upright ? { italic: false } : {}),
-  };
+  for (const name of candidateNames) {
+    const normalized = normalizeFontTokens(name);
+    const bold = /\b(?:bold|heavy|black|demi|semi|extra\s*bold|ultra\s*bold)\b|粗体|粗體|太字|굵게|두껍게|볼드|진하게/.test(normalized);
+    const regular = /\b(?:regular|normal|light|thin|book|medium|roman|upright)\b|常规|常規|보통|기본/.test(normalized);
+    const italic = /\b(?:italic|oblique)\b|斜体|斜體|イタリック|기울임|이탤릭/.test(normalized);
+    const upright = /\b(?:regular|normal|roman|upright)\b|常规|常規|보통|기본/.test(normalized);
+    if (bold || regular || italic || upright) {
+      return {
+        ...(bold ? { bold: true } : regular ? { bold: false } : {}),
+        ...(italic ? { italic: true } : bold || regular || upright ? { italic: false } : {}),
+      };
+    }
+  }
+  return {};
 };
+
 
 const matchInstalledFamily = (
   candidateName: string | undefined,
@@ -83,7 +90,6 @@ export const applySourceFontPrediction = (
   availableFonts: readonly string[],
 ): RenderTextStyle => {
   const rankedCandidates = prediction.font_candidates ?? [];
-  const topCandidate = rankedCandidates[0];
   const inferredWeight = sourceWeight(
     rankedCandidates.slice(0, 5).map((candidate) => candidate.name ?? ""),
   );
