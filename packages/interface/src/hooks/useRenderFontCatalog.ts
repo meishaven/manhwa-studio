@@ -25,7 +25,6 @@ export function useRenderFontCatalog({ onImportSuccess }: UseRenderFontCatalogAr
   const [renderFontCatalog, setRenderFontCatalog] = useState<RenderFontCatalog>({ system: [], custom: [] });
   const [fontCatalogLoading, setFontCatalogLoading] = useState(false);
   const [fontCatalogImporting, setFontCatalogImporting] = useState(false);
-  const [fontPackInstalling, setFontPackInstalling] = useState(false);
   const [fontCatalogError, setFontCatalogError] = useState<string | null>(null);
   const [renderFontRefreshToken, setRenderFontRefreshToken] = useState(0);
 
@@ -135,31 +134,6 @@ export function useRenderFontCatalog({ onImportSuccess }: UseRenderFontCatalogAr
     }
   }, [clearRegisteredCustomFontFaces, registerCustomFontFace, syncRegisteredCustomFamilies]);
 
-  const handleInstallRecommendedFontPack = useCallback(async () => {
-    const desktopFontsApi = desktopBridge.desktop?.api?.fonts;
-    if (!desktopFontsApi?.installRecommendedPack) {
-      setFontCatalogError("The recommended lettering font pack is not supported by this desktop shell.");
-      return;
-    }
-    setFontPackInstalling(true);
-    setFontCatalogError(null);
-    try {
-      const result = await desktopFontsApi.installRecommendedPack();
-      await loadRenderFontCatalog();
-      const installedCount = result.installedFamilies.length;
-      const existingCount = result.existingFamilies.length;
-      onImportSuccess(
-        `Lettering fonts ready: ${installedCount} installed, ${existingCount} already present.`,
-      );
-      if (result.failures.length > 0) {
-        setFontCatalogError(result.failures.join("\\n"));
-      }
-    } catch (error) {
-      setFontCatalogError(error instanceof Error ? error.message : "Failed to install the lettering font pack.");
-    } finally {
-      setFontPackInstalling(false);
-    }
-  }, [loadRenderFontCatalog, onImportSuccess]);
 
   const handleRenderFontImport = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
     const desktopFontsApi = desktopBridge.desktop?.api?.fonts;
@@ -214,11 +188,9 @@ export function useRenderFontCatalog({ onImportSuccess }: UseRenderFontCatalogAr
     renderFontCatalog,
     fontCatalogLoading,
     fontCatalogImporting,
-    fontPackInstalling,
     fontCatalogError,
     renderFontRefreshToken,
     loadRenderFontCatalog,
     handleRenderFontImport,
-    handleInstallRecommendedFontPack,
   };
 }
