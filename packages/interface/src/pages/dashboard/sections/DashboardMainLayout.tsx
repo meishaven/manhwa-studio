@@ -394,8 +394,6 @@ export interface DashboardMainLayoutProps {
   fontCatalogImporting: boolean;
   fontCatalogError: RenderFontCatalogApi['fontCatalogError'];
   handleRenderFontImport: RenderFontCatalogApi['handleRenderFontImport'];
-  handleInstallRecommendedFontPack: RenderFontCatalogApi['handleInstallRecommendedFontPack'];
-  fontPackInstalling: boolean;
   renderFontRefreshToken: RenderFontCatalogApi['renderFontRefreshToken'];
   availableRenderFonts: RenderFontCatalogApi['availableRenderFonts'];
 
@@ -655,8 +653,6 @@ export default memo(function DashboardMainLayout({
   fontCatalogImporting,
   fontCatalogError,
   handleRenderFontImport,
-  handleInstallRecommendedFontPack,
-  fontPackInstalling,
   renderFontRefreshToken,
   availableRenderFonts,
   cleanerAiOptionsForSelect,
@@ -1295,8 +1291,6 @@ export default memo(function DashboardMainLayout({
               handleUpdateTypographyPreset={handleUpdateTypographyPreset}
               retranslateTranslatorRegions={retranslateTranslatorRegions}
               updateAioRegionsForImage={updateAioRegionsForImage}
-              onInstallRecommendedFontPack={handleInstallRecommendedFontPack}
-              fontPackInstalling={fontPackInstalling}
             />
           </Suspense>
         )}
