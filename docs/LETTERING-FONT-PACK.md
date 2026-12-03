@@ -7,11 +7,17 @@ available offline after installation. No font files are installed system-wide.
 
 ## Included families
 
+The optional pack now contains 23 families spanning clean balloon dialogue, rounded/soft
+webtoon lettering, handwritten thoughts, Korean-capable letterforms, action lettering,
+impact SFX and horror lettering.
+
 | Font | Intended lettering use |
 | --- | --- |
 | Comic Neue | Clean, compact dialogue |
 | Patrick Hand | Casual handwritten dialogue |
+| Balsamiq Sans | Soft, rounded everyday dialogue |
 | Short Stack | Soft, rounded dialogue |
+| Boogaloo | Energetic, informal dialogue |
 | Pangolin | Friendly, comic-style lettering |
 | Itim | Rounded, hand-lettered dialogue |
 | Mali | Soft handwritten dialogue |
@@ -27,6 +33,9 @@ available offline after installation. No font files are installed system-wide.
 | Caveat | Notes, whispers, and internal thoughts |
 | DynaPuff | Rounded, expressive display text |
 | Bangers | Loud action lettering and sound effects |
+| Rowdies | Heavy emphasis and action captions |
+| Dela Gothic One | Large impact words and sound effects |
+| Creepster | Horror and suspense lettering |
 
 The pack installs regular Latin subsets for English overlays. The renderer can synthesize
 bold and italic styling. The pack does not replace the original Korean lettering in the
@@ -62,10 +71,11 @@ Google Fonts over HTTPS; the main process accepts only allowlisted families and 
 `fonts.gstatic.com` file host, caps each file at 12 MiB, and validates the WOFF2 signature.
 Failures are reported per family so one failed download does not block the rest.
 
-**Bobby Jones Soft is not included in the free pack.** Install it as a Windows system font
-under a suitable MyFonts Desktop license and AiAN Studio should pick it up in its system
-font list. Do not place the proprietary file in the AiAN font pack or redistribute it with
-the installer. MyFonts' App Annual option is described for mobile-app embedding (up to
-25,000 registered users); it is not presented as a Windows desktop-app license.
+**Bobby Jones Soft is not included in the free pack.** It is a commercial font with separate
+desktop and app/web licensing options. Purchase a licence that covers the intended desktop
+use, install it as a Windows system font, then use **Refresh Installed Fonts (Bobby Jones Soft)**
+in the Typesetter panel. Do not copy the proprietary font into AiAN's installer or redistribute
+it. MyFonts describes its App Annual option as mobile-app embedding; do not treat it as
+permission to ship Bobby Jones Soft with the Windows build.
 
 - [Bobby Jones Soft — MyFonts licensing](https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses)
