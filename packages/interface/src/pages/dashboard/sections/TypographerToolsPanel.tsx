@@ -51,6 +51,8 @@ interface TypographerToolsPanelProps {
 
   retranslateTranslatorRegions: TranslatorRetranslateApi;
   updateAioRegionsForImage: AioSnapshotSyncApi['updateAioRegionsForImage'];
+  onInstallRecommendedFontPack: () => void;
+  fontPackInstalling: boolean;
 }
 
 /**
@@ -81,6 +83,8 @@ export default function TypographerToolsPanel({
   handleUpdateTypographyPreset,
   retranslateTranslatorRegions,
   updateAioRegionsForImage,
+  onInstallRecommendedFontPack,
+  fontPackInstalling,
 }: TypographerToolsPanelProps) {
   const images = useImageCollectionStore((s) => s.images);
   const activeId = useImageCollectionStore((s) => s.activeId);
