@@ -72,8 +72,8 @@ class FontStyleInferenceBatchTests(unittest.TestCase):
         with patch.object(font_style_router, "build_device_payload", return_value={"ram_available_gb": 1.49}):
             with self.assertRaises(Exception) as context:
                 font_style_router._require_style_model_memory_headroom()
-        self.assertIn("at least 1.5 GB", str(context.exception))
-        self.assertIn("no model download or inference was started", str(context.exception))
+        self.assertIn("at least 1.5 GB", context.exception.detail)
+        self.assertIn("no model download or inference was started", context.exception.detail)
 
     def test_cpu_matcher_allows_sufficient_free_ram(self) -> None:
         with patch.object(font_style_router, "build_device_payload", return_value={"ram_available_gb": 2.0}):
@@ -83,7 +83,7 @@ class FontStyleInferenceBatchTests(unittest.TestCase):
         with patch.object(font_style_router, "build_device_payload", return_value={"ram_available_gb": None}):
             with self.assertRaises(Exception) as context:
                 font_style_router._require_style_model_memory_headroom()
-        self.assertIn("Could not determine free system RAM", str(context.exception))
+        self.assertIn("Could not determine free system RAM", context.exception.detail)
 
 
 if __name__ == "__main__":
