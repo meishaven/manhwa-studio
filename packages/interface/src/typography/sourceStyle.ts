@@ -79,8 +79,13 @@ export const applySourceFontPrediction = (
   availableFonts: readonly string[],
 ): RenderTextStyle => {
   const topCandidate = prediction.font_candidates?.[0];
-  const matchedFamily = matchInstalledFamily(topCandidate?.name, availableFonts);
   const inferredWeight = sourceWeight(topCandidate?.name ?? "");
+  // Prefer the highest-ranked candidate that is actually installed. This
+  // avoids leaving the user's current face in place when candidate #1 is
+  // absent but candidate #2 is available on the machine.
+  const matchedFamily = (prediction.font_candidates ?? [])
+    .map((candidate) => matchInstalledFamily(candidate.name, availableFonts))
+    .find((family): family is string => Boolean(family));
   const textColor = rgbToHex(prediction.text_color, current.color);
   const outlineColor = rgbToHex(prediction.stroke_color, current.outlineColor);
   const pageSize = Number(prediction.font_size_px);
