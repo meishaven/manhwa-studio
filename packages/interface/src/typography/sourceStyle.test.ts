@@ -81,6 +81,20 @@ describe("source lettering style", () => {
     expect(result.bold).toBe(true);
   });
 
+  it("recognizes compact and combined font-weight labels", () => {
+    const semiBold = applySourceFontPrediction(style, {
+      font_candidates: [{ name: "fonts/SourceHanSansKR-SemiBold.otf", probability: 0.9 }],
+    }, ["Source Han Sans KR"]);
+    expect(semiBold.bold).toBe(true);
+    expect(semiBold.fontFamily).toBe("Source Han Sans KR");
+
+    const boldItalic = applySourceFontPrediction(style, {
+      font_candidates: [{ name: "comic/BobbyJones-BoldItalic.ttf", probability: 0.9 }],
+    }, ["Arial"]);
+    expect(boldItalic.bold).toBe(true);
+    expect(boldItalic.italic).toBe(true);
+  });
+
   it("uses the next source candidate when the top candidate is not installed", () => {
     const result = applySourceFontPrediction(style, {
       font_candidates: [
@@ -102,6 +116,11 @@ describe("source lettering style", () => {
   it("chooses dark text on a light bubble and light text on a dark background", () => {
     expect(contrastPaletteForBackground([250, 240, 235]).fill).toBe("#17131a");
     expect(contrastPaletteForBackground([18, 20, 24]).fill).toBe("#ffffff");
+  });
+
+  it("uses the strongest black-or-white contrast on mid-tone backgrounds", () => {
+    expect(contrastPaletteForBackground([128, 128, 128]).fill).toBe("#17131a");
+    expect(contrastPaletteForBackground([96, 96, 96]).fill).toBe("#ffffff");
   });
 
   it("normalizes RGB values to hex safely", () => {
