@@ -26,6 +26,7 @@ from core.device import (
     get_onnx_execution_providers,
 )
 from models.detection.font_style.types import FontCandidate, FontLabel, FontStylePrediction
+from models.detection.font_style.storage import resolve_font_style_weights_dir
 
 logger = logging.getLogger(__name__)
 
@@ -49,8 +50,8 @@ COLOR_SIMILARITY_THRESHOLD = 16
 # ── Bundled model paths ─────────────────────────────────────────────────────
 
 def _resolve_bundled_model_dir() -> Path:
-    """Return the directory containing bundled YuzuMarker weights."""
-    return Path(__file__).resolve().parent / "weights"
+    """Resolve the lazily installed managed checkpoint or bundled fallback."""
+    return resolve_font_style_weights_dir()
 
 
 # ── Preprocessing ────────────────────────────────────────────────────────────
@@ -156,8 +157,7 @@ class _TorchBackend:
 class YuzuFontStyleDetector:
     """Font/color/style detector backed by the YuzuMarker SafeTensors model.
 
-    The model weights are expected to be bundled inside
-    ``models/detection/font_style/weights/``.
+    The model weights are installed on demand into the managed model directory.
     """
 
     def __init__(
