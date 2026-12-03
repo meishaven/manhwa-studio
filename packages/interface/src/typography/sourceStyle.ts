@@ -24,24 +24,28 @@ export const rgbToHex = (rgb: readonly number[] | undefined, fallback: string): 
     .toString(16).padStart(2, "0")).join("")}`;
 };
 
-const stripWeight = (value: string): string => value
-  .replace(/\.(otf|ttf|woff2?)$/i, "")
-  .replace(/\s+\d+(?:\.\d+)*$/i, "")
-  .replace(/\b(extra\s*bold|semi\s*bold|demi\s*bold|bold|heavy|black|medium|regular|normal|light|thin|italic|oblique)\b|粗体|粗體|太字|굵게|두껍게|볼드|진하게|斜体|斜體|イタリック|기울임|이탤릭/giu, " ")
-  .replace(/[-_]+/g, " ")
+const normalizeFontTokens = (value: string): string => value
+  .replace(/([a-z])([A-Z])/g, "$1 $2")
+  .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
+  .replace(/[._-]+/g, " ")
+  .toLocaleLowerCase();
+
+const stripWeight = (value: string): string => normalizeFontTokens(value)
+  .replace(/\.(otf|ttf|woff2?)\b/gi, " ")
+  .replace(/\b(?:extra|semi|demi|ultra)\s*bold\b|\b(?:bold|heavy|black|medium|regular|normal|light|thin|italic|oblique|book)\b|粗体|粗體|太字|굵게|두껍게|볼드|진하게|斜体|斜體|イタリック|기울임|이탤릭/giu, " ")
   .replace(/[^\p{L}\p{N}]+/gu, " ")
   .trim()
-  .toLocaleLowerCase()
   .replace(/\s+/g, "");
 
-const sourceWeight = (name: string): { bold?: boolean; italic?: boolean } => {
-  const lower = name.toLowerCase();
-  const bold = /\b(bold|heavy|black|demi|semi|extrabold)\b|粗体|粗體|太字|굵게|두껍게|볼드|진하게/.test(lower);
-  const regular = /\b(regular|normal|light|thin|book)\b|常规|常規|보통|기본/.test(lower);
-  const italic = /\b(italic|oblique)\b|斜体|斜體|イタリック|기울임|이탤릭/.test(lower);
+const sourceWeight = (candidateNames: readonly string[]): { bold?: boolean; italic?: boolean } => {
+  const normalized = candidateNames.map(normalizeFontTokens).join(" ");
+  const bold = /\b(?:bold|heavy|black|demi|semi|extra\s*bold|ultra\s*bold)\b|粗体|粗體|太字|굵게|두껍게|볼드|진하게/.test(normalized);
+  const regular = /\b(?:regular|normal|light|thin|book|medium|roman|upright)\b|常规|常規|보통|기본/.test(normalized);
+  const italic = /\b(?:italic|oblique)\b|斜体|斜體|イタリック|기울임|이탤릭/.test(normalized);
+  const upright = /\b(?:regular|normal|roman|upright)\b|常规|常規|보통|기본/.test(normalized);
   return {
     ...(bold ? { bold: true } : regular ? { bold: false } : {}),
-    ...(italic ? { italic: true } : {}),
+    ...(italic ? { italic: true } : upright ? { italic: false } : {}),
   };
 };
 
@@ -78,8 +82,11 @@ export const applySourceFontPrediction = (
   prediction: SourceFontStylePrediction,
   availableFonts: readonly string[],
 ): RenderTextStyle => {
-  const topCandidate = prediction.font_candidates?.[0];
-  const inferredWeight = sourceWeight(topCandidate?.name ?? "");
+  const rankedCandidates = prediction.font_candidates ?? [];
+  const topCandidate = rankedCandidates[0];
+  const inferredWeight = sourceWeight(
+    rankedCandidates.slice(0, 5).map((candidate) => candidate.name ?? ""),
+  );
   // Prefer the highest-ranked candidate that is actually installed. This
   // avoids leaving the user's current face in place when candidate #1 is
   // absent but candidate #2 is available on the machine.
@@ -130,7 +137,9 @@ export const contrastPaletteForBackground = (
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
   });
   const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-  return luminance > 0.46
-    ? { fill: "#17131a", outline: "#ffffff", outlineWidth: 3 }
-    : { fill: "#ffffff", outline: "#17131a", outlineWidth: 3 };
+  const darkContrast = (luminance + 0.05) / (0.007 + 0.05);
+  const lightContrast = 1.05 / (luminance + 0.05);
+  return darkContrast >= lightContrast
+    ? { fill: "#17131a", outline: "#ffffff", outlineWidth: 2 }
+    : { fill: "#ffffff", outline: "#17131a", outlineWidth: 2 };
 };
