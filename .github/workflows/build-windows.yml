@@ -9,6 +9,10 @@ on:
       - work/1.0.6.1-stability-and-control
   workflow_dispatch:
 
+concurrency:
+  group: aian-windows-installer-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
