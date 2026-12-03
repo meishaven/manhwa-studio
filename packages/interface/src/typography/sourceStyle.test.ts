@@ -73,6 +73,14 @@ describe("source lettering style", () => {
     expect(result.rotation).toBe(-3);
   });
 
+  it("matches Korean family names and Korean bold cues", () => {
+    const result = applySourceFontPrediction(style, {
+      font_candidates: [{ name: "Microsoft/맑은 고딕 굵게.otf", probability: 0.9 }],
+    }, ["맑은 고딕", "Arial"]);
+    expect(result.fontFamily).toBe("맑은 고딕");
+    expect(result.bold).toBe(true);
+  });
+
   it("uses the next source candidate when the top candidate is not installed", () => {
     const result = applySourceFontPrediction(style, {
       font_candidates: [
