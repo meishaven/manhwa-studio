@@ -276,11 +276,11 @@ export const TypographerToolboxClassic = ({
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className="koma-btn koma-btn--ghost" disabled={!onMatchSourceStyle || matchingSourceStyle}
-                onClick={onMatchSourceStyle}>{matchingSourceStyle ? "Matching…" : "Match Korean Style"}</button>
+                onClick={onMatchSourceStyle}>{matchingSourceStyle ? "Matching…" : "Match Page Styles"}</button>
               <button type="button" className="koma-btn koma-btn--ghost" disabled={!onAutoContrast}
                 onClick={onAutoContrast}>Auto Contrast</button>
             </div>
-            <p className="koma-tools-hint">Style matching reads the source bubble and applies its closest available font, weight, color and outline to this translated overlay.</p>
+            <p className="koma-tools-hint">Style matching analyzes the current page's translated bubbles and applies the closest installed source font, weight, color and outline to each overlay.</p>
           </div>
         ) : (
           <p className="koma-tools-hint">Select a translated bubble in the preview to edit its lettering style.</p>
