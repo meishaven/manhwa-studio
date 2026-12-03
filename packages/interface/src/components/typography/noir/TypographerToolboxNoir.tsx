@@ -3,6 +3,8 @@ import {
   Circle, Square, SquareDashed, ScanSearch, Copy, Trash2, Save, Library, Paintbrush, RotateCcw,
 } from "lucide-react";
 import { useI18n } from "../../../i18n";
+import { FontFamilySelect } from "../../fonts/FontFamilySelect";
+import type { RenderTextStyle } from "../../../typography/renderStyle";
 import type {
   TypographyRegion, TypographyShapeKind, TypographyStyleFolder,
   TypographyStylePreset, TypographySession,
@@ -50,6 +52,13 @@ interface TypographerToolboxProps {
   availableFolders?: TypographyStyleFolder[];
   availableFonts?: string[];
   onUpdatePreset?: (presetId: string, patch: Partial<TypographyStylePreset>) => void;
+  activeStyle?: RenderTextStyle | null;
+  onUpdateActiveStyle?: (patch: Partial<RenderTextStyle>) => void;
+  onMatchSourceStyle?: () => void;
+  matchingSourceStyle?: boolean;
+  onAutoContrast?: () => void;
+  onInstallRecommendedFontPack?: () => void;
+  fontPackInstalling?: boolean;
 }
 
 const TOOLS = [
@@ -65,6 +74,7 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
     activeImageName, activeRegion, regionsCount, session, selectedTool,
     snapshotName, selectedSnapshotId,
   } = props;
+  const activeStyle = props.activeStyle ?? activeRegion?.renderStyle ?? null;
 
   const badge = (n: number) => (
     <span className="border border-crimson/40 bg-crimson/10 px-1.5 font-mono text-[9px] font-bold text-crimson">{n}</span>
@@ -137,6 +147,66 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
           className="panel-cut-sm mt-1.5 inline-flex w-full items-center justify-center gap-1.5 border border-crimson/40 bg-crimson/8 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-crimson transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:[filter:drop-shadow(3px_3px_0_rgba(255,46,99,0.5))] disabled:opacity-30 disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:[filter:none]">
           <Trash2 size={11} /> {t("typo.actions.delete")}
         </button>
+      </AioSection>
+
+      {/* Source lettering style and direct per-bubble edits */}
+      <AioSection icon={Paintbrush} title="Lettering Style" defaultOpen={false}>
+        {activeRegion && activeStyle ? (
+          <div className="space-y-3">
+            <label className="block space-y-1">
+              <span className="font-mono text-[9px] uppercase tracking-wider text-paper/45">Font family</span>
+              <FontFamilySelect
+                value={activeStyle.fontFamily}
+                families={props.availableFonts ?? []}
+                ariaLabel="Overlay font family"
+                previewText={activeRegion.renderText ?? activeRegion.translatedText ?? "Aa Bb 123"}
+                className="w-full"
+                onChange={(fontFamily) => props.onUpdateActiveStyle?.({ fontFamily })}
+              />
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" className={btnGhost} aria-pressed={activeStyle.bold}
+                onClick={() => props.onUpdateActiveStyle?.({ bold: !activeStyle.bold })}>Bold</button>
+              <button type="button" className={btnGhost} aria-pressed={activeStyle.italic}
+                onClick={() => props.onUpdateActiveStyle?.({ italic: !activeStyle.italic })}>Italic</button>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <label className={`${inputCls} flex items-center justify-between gap-2`}>
+                <span>Text color</span>
+                <input type="color" aria-label="Text color" value={activeStyle.color}
+                  onChange={(event) => props.onUpdateActiveStyle?.({
+                    color: event.target.value, fillCssValue: event.target.value,
+                    gradientEnabled: false, detectGradient: false,
+                  })} />
+              </label>
+              <label className={`${inputCls} flex items-center justify-between gap-2`}>
+                <span>Outline</span>
+                <input type="color" aria-label="Outline color" value={activeStyle.outlineColor}
+                  onChange={(event) => props.onUpdateActiveStyle?.({ outlineColor: event.target.value, outlineOpacity: 1 })} />
+              </label>
+            </div>
+            <label className="block space-y-1 font-mono text-[9px] uppercase tracking-wider text-paper/45">
+              <span className="flex justify-between"><span>Outline width</span><strong>{activeStyle.outlineWidth.toFixed(1)} px</strong></span>
+              <input className="w-full" type="range" min="0" max="12" step="0.5"
+                value={activeStyle.outlineWidth}
+                onChange={(event) => props.onUpdateActiveStyle?.({ outlineWidth: Number(event.target.value) })} />
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" className={btnPrimary} disabled={!props.onMatchSourceStyle || props.matchingSourceStyle}
+                onClick={props.onMatchSourceStyle}>{props.matchingSourceStyle ? "Matching…" : "Match Korean Style"}</button>
+              <button type="button" className={btnGhost} disabled={!props.onAutoContrast}
+                onClick={props.onAutoContrast}>Auto Contrast</button>
+            </div>
+            <p className="font-mono text-[9px] leading-relaxed text-paper/40">Copies the closest available source font, weight, fill and outline onto this translated overlay.</p>
+          </div>
+        ) : (
+          <p className="font-mono text-[9px] leading-relaxed text-paper/40">Select a translated bubble in the preview to edit its lettering style.</p>
+        )}
+        <div className="mt-3 border-t border-paper/10 pt-3">
+          <button type="button" className={btnGhost + " w-full"} disabled={!props.onInstallRecommendedFontPack || props.fontPackInstalling}
+            onClick={props.onInstallRecommendedFontPack}>{props.fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
+          <p className="mt-2 font-mono text-[9px] leading-relaxed text-paper/40">Bobby Jones Soft is proprietary: import your licensed file through Import Font. <a href="https://www.myfonts.com/collections/bobby-jones-soft-font-jeremy-dooley" target="_blank" rel="noreferrer" className="text-gold underline">View license</a>.</p>
+        </div>
       </AioSection>
 
       {/* ═══ Presets ═══ */}
