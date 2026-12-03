@@ -193,11 +193,11 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className={btnPrimary} disabled={!props.onMatchSourceStyle || props.matchingSourceStyle}
-                onClick={props.onMatchSourceStyle}>{props.matchingSourceStyle ? "Matching…" : "Match Korean Style"}</button>
+                onClick={props.onMatchSourceStyle}>{props.matchingSourceStyle ? "Matching…" : "Match Page Styles"}</button>
               <button type="button" className={btnGhost} disabled={!props.onAutoContrast}
                 onClick={props.onAutoContrast}>Auto Contrast</button>
             </div>
-            <p className="font-mono text-[9px] leading-relaxed text-paper/40">Copies the closest available source font, weight, fill and outline onto this translated overlay.</p>
+            <p className="font-mono text-[9px] leading-relaxed text-paper/40">Analyzes translated bubbles on the current page and applies the closest installed source font, weight, fill and outline to each overlay.</p>
           </div>
         ) : (
           <p className="font-mono text-[9px] leading-relaxed text-paper/40">Select a translated bubble in the preview to edit its lettering style.</p>
