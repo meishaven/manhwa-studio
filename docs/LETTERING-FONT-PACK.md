@@ -56,8 +56,11 @@ Google Fonts over HTTPS; the main process accepts only allowlisted families and 
 `fonts.gstatic.com` file host, caps each file at 12 MiB, and validates the WOFF2 signature.
 Failures are reported per family so one failed download does not block the rest.
 
-**Bobby Jones Soft is not included in the free pack.** Its publisher requires an App Annual
-license for embedding the font in an application distributed to end users. After obtaining
-the appropriate app license, import the licensed file through **Import Font**:
+**Bobby Jones Soft is not included in the free pack.** MyFonts' standard Desktop license
+covers creating and printing design materials and excludes embedding the font inside
+applications. The App Annual option listed for Bobby Jones Soft is for mobile-app embedding
+(up to 25,000 registered users). MyFonts does not identify that as a Windows desktop-app
+license, so obtain written confirmation of the correct Windows desktop application rights
+from MyFonts or the foundry before importing or distributing the font with AiAN Studio.
 
 - [Bobby Jones Soft — MyFonts licensing](https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses)
