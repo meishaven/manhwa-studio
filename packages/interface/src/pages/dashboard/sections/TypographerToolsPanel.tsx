@@ -462,6 +462,7 @@ export default function TypographerToolsPanel({
       onMatchSourceStyle={() => void handleMatchSourceStyle()}
       matchingSourceStyle={matchingSourceStyle}
       onAutoContrast={() => void handleAutoContrast()}
+      onInstallRecommendedFontPack={() => void handleInstallRecommendedFontPack()}
       fontPackInstalling={fontPackInstalling}
       regionsCount={activeImageDetections.length}
       session={activeTypographerSession}
