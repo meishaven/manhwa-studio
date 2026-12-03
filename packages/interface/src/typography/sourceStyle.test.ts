@@ -73,6 +73,16 @@ describe("source lettering style", () => {
     expect(result.rotation).toBe(-3);
   });
 
+  it("uses the next source candidate when the top candidate is not installed", () => {
+    const result = applySourceFontPrediction(style, {
+      font_candidates: [
+        { name: "Unknown/ComicTypeface-Bold.otf", probability: 0.8 },
+        { name: "Adobe/CJK/SourceHanSans.otf", probability: 0.2 },
+      ],
+    }, ["Arial", "Source Han Sans"]);
+    expect(result.fontFamily).toBe("Source Han Sans");
+  });
+
   it("keeps the selected family when no matching source font is installed", () => {
     const result = applySourceFontPrediction(style, {
       font_candidates: [{ name: "Unknown/ComicTypeface-Bold.otf" }],
