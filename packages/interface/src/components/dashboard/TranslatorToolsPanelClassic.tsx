@@ -73,6 +73,7 @@ interface TranslatorToolsPanelProps {
     extra_context: string;
     translation_notes_enabled: boolean;
     image_input_enabled: boolean;
+    adult_content_fidelity: boolean;
     temperature: number;
     top_p: number;
     max_tokens: number;
@@ -462,7 +463,23 @@ export default function TranslatorToolsPanelClassic({
                 />
                 <span>{t("dashboard.translator.llm.multimodalContext")}</span>
               </label>
+              <label className="koma-checklist__item">
+                <input
+                  type="checkbox"
+                  checked={llmSettings.adult_content_fidelity}
+                  onChange={(e) =>
+                    setLlmSettings((prev) =>
+                      clampLlmRequestSettings({
+                        ...prev,
+                        adult_content_fidelity: e.target.checked,
+                      }),
+                    )
+                  }
+                />
+                <span>{t("dashboard.aio.translation.adultContentFidelityToggle")}</span>
+              </label>
             </div>
+            <p className="koma-tools-hint">{t("dashboard.aio.translation.adultContentFidelityHint")}</p>
 
             <div className="koma-llm-compact__sliders">
               <KlSlider
