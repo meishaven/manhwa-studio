@@ -1844,9 +1844,9 @@ export const enMessages = {
   'dashboard.aio.translation.memoryToggle':
     'Reuse translations from the local memory',
   'dashboard.aio.translation.adultContentFidelityToggle':
-    'Preserve explicit adult dialogue (supported text models)',
+    'NSFW / adult content: preserve source wording',
   'dashboard.aio.translation.adultContentFidelityHint':
-    'Adds instructions to prompt-capable text translators. It cannot override provider policies and does not change fixed machine-translation services such as DeepL.',
+    'Prompt-capable cloud and local GGUF translators are instructed to translate explicit dialogue faithfully without censoring or softening it. This does not affect DeepL or fixed machine-translation APIs, and provider safety policies may still reject a request.',
   'dashboard.aio.translation.memory':
     'Reads are opt-in (default off): past translations are reused from your local database only while this is on. Writing to the local memory store is always active and sends nothing off-device.',
   'dashboard.aio.translation.tmHitCount':
