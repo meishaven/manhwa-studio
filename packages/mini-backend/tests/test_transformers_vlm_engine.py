@@ -11,7 +11,7 @@ MINI_BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(MINI_BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(MINI_BACKEND_DIR))
 
-from models.ocr.transformers_vlm.engine import TransformersVlmOcrEngine
+from models.ocr.transformers_vlm.engine import TransformersVlmOcrEngine, VLM_PROFILES
 from models.ocr.transformers_vlm.storage import _TRANSFORMERS_VLM_MODEL_SOURCES
 from models.manifests import manifest_assets_by_path
 
@@ -40,6 +40,32 @@ class _RecordingProcessor:
 
 
 class TransformersVlmEngineTests(unittest.TestCase):
+    def test_paddleocr_vl_1_5_uses_native_transformers_loader(self) -> None:
+        self.assertFalse(VLM_PROFILES["paddleocr_vl_1_5"].trust_remote_code)
+
+        class RecordingAutoModel:
+            kwargs: dict[str, object] = {}
+
+            @classmethod
+            def from_pretrained(cls, *_args, **kwargs):  # noqa: ANN002, ANN003
+                cls.kwargs = kwargs
+                return object()
+
+        transformers = type(
+            "FakeTransformers",
+            (),
+            {"AutoModelForImageTextToText": RecordingAutoModel},
+        )()
+        engine = TransformersVlmOcrEngine(
+            key="paddleocr_vl_1_5",
+            name="PaddleOCR-VL 1.5",
+            model_dir=".",
+        )
+
+        engine._instantiate_model(transformers, dtype=object(), device="cpu")
+
+        self.assertIs(RecordingAutoModel.kwargs["trust_remote_code"], False)
+
     def test_paddleocr_vl_1_5_uses_verified_transformers_compatibility_revision(self) -> None:
         source = _TRANSFORMERS_VLM_MODEL_SOURCES["paddleocr_vl_1_5"]
         self.assertEqual(source.revision, "1e5216083435c7851caad5d691ef55aab81b5949")
