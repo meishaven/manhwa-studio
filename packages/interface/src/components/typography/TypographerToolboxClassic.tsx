@@ -355,7 +355,13 @@ export const TypographerToolboxClassic = ({
             onClick={onInstallRecommendedFontPack}>{fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onRefreshFonts}
             onClick={onRefreshFonts}>Refresh Installed Fonts (Bobby Jones Soft)</button>
-          <p className="koma-tools-hint mt-2">Bobby Jones Soft is a commercial font and is not bundled. Buy a licence that covers your intended desktop use, install it in Windows, then refresh this list. Do not copy the proprietary font into AiAN's installer. <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View licence options</a>.</p>
+          <p className="koma-tools-hint mt-2">
+            {availableFonts.some((font) => /bobby\\s*jones\\s*soft/i.test(font))
+              ? "Bobby Jones Soft detected. Select it from Font family above."
+              : "Bobby Jones Soft is not bundled. Install your licensed copy as a Windows system font, then refresh this list."}
+            {" "}AiAN can use the installed family locally, but does not package or redistribute the proprietary font file.{" "}
+            <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View licence options</a>.
+          </p>
         </div>
       </AioSection>
 
