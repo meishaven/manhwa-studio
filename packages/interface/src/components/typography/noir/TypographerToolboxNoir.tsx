@@ -265,7 +265,7 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
           <button type="button" className={btnGhost + " w-full"} disabled={!props.onRefreshFonts}
             onClick={props.onRefreshFonts}>Refresh Installed Fonts (Bobby Jones Soft)</button>
           <p className="mt-2 font-mono text-[9px] leading-relaxed text-paper/40">
-            {props.availableFonts?.some((font) => /bobby\\s*jones\\s*soft/i.test(font))
+            {props.availableFonts?.some((font) => /bobby/i.test(font) && /jones/i.test(font) && /soft/i.test(font))
               ? "Bobby Jones Soft detected. Select it from Font family above."
               : "Bobby Jones Soft is not bundled. Install your licensed copy as a Windows system font, then refresh this list."}
             {" "}AiAN can use the installed family locally, but does not package or redistribute the proprietary font file.{" "}
