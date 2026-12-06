@@ -341,8 +341,16 @@ export default function TypographerToolsPanel({
     ),
     [activeImageDetections],
   );
+  const resolvePageRegionStyle = useCallback((region: (typeof activeImageDetections)[number]) => {
+    if (region.renderStyle) return region.renderStyle;
+    const mode = resolveRenderTextMode({
+      renderMode: region.renderMode ?? "auto",
+      detectedRenderMode: region.detectedRenderMode ?? "text_bubble",
+    });
+    return resolveTypographyPresetForMode(mode, typographyPresetState)?.style ?? null;
+  }, [typographyPresetState]);
   const allTextUppercase = translatedPageRegions.length > 0 && translatedPageRegions.every((region) =>
-    (region.renderStyle ?? activeTypographerPreset?.style)?.uppercase === true,
+    resolvePageRegionStyle(region)?.uppercase === true,
   );
   const handleSetAllTextUppercase = useCallback((uppercase: boolean) => {
     if (!activeImage || translatedPageRegions.length === 0) return;
@@ -356,7 +364,7 @@ export default function TypographerToolsPanel({
     const translatedIds = new Set(editableRegions.map((region) => region.id));
     const nextRegions = activeImageDetections.map((region) => {
       if (!translatedIds.has(region.id)) return region;
-      const baseStyle = region.renderStyle ?? activeTypographerPreset?.style;
+      const baseStyle = resolvePageRegionStyle(region);
       return baseStyle ? { ...region, renderStyle: { ...baseStyle, uppercase } } : region;
     });
     updateAioRegionsForImage(activeImage.id, nextRegions, activeSelectedRegion?.id ?? null);
@@ -365,7 +373,7 @@ export default function TypographerToolsPanel({
       `${uppercase ? "Uppercase applied" : "Original letter casing restored"} to ${editableRegions.length} translated bubbles${lockedCount ? `; skipped ${lockedCount} locked` : ""}.`,
       lockedCount ? "warning" : "success",
     );
-  }, [activeImage, activeImageDetections, activeSelectedRegion?.id, activeTypographerPreset?.style, setTonedStatus, translatedPageRegions, updateAioRegionsForImage]);
+  }, [activeImage, activeImageDetections, activeSelectedRegion?.id, resolvePageRegionStyle, setTonedStatus, translatedPageRegions, updateAioRegionsForImage]);
 
   const handleRefreshInstalledFonts = useCallback(async () => {
     if (!loadRenderFontCatalog) {
