@@ -199,6 +199,7 @@ export default function TranslatorToolsPanelSection({
       extra_context: s.llmSettings.extra_context,
       translation_notes_enabled: s.llmSettings.translation_notes_enabled,
       image_input_enabled: s.llmSettings.image_input_enabled,
+      adult_content_fidelity: s.llmSettings.adult_content_fidelity,
       temperature: s.llmSettings.temperature,
       top_p: s.llmSettings.top_p,
       max_tokens: s.llmSettings.max_tokens,
