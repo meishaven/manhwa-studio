@@ -135,6 +135,73 @@ export const applySourceFontPrediction = (
   };
 };
 
+export const letteringPaletteForBackground = (
+  rgb: readonly [number, number, number],
+): Partial<RenderTextStyle> => {
+  const channels = rgb.map((value) => {
+    const channel = Math.max(0, Math.min(255, value)) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+
+  const [red, green, blue] = rgb.map((value) => Math.max(0, Math.min(255, value)) / 255);
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const delta = max - min;
+  let hue = 0;
+  if (delta > 0) {
+    if (max === red) hue = 60 * (((green - blue) / delta) % 6);
+    else if (max === green) hue = 60 * ((blue - red) / delta + 2);
+    else hue = 60 * ((red - green) / delta + 4);
+  }
+  hue = (hue + 360) % 360;
+  const saturation = max === 0 ? 0 : delta / (1 - Math.abs(2 * ((max + min) / 2) - 1));
+  const hueSaturation = Math.max(18, Math.min(72, Math.round(saturation * 72 + 16)));
+  const hsl = (h: number, s: number, l: number): string =>
+    `hsl(${Math.round((h + 360) % 360)} ${Math.round(s)}% ${Math.round(l)}%)`;
+
+  // Use the bubble's hue for a restrained highlight/gradient, but move the
+  // fill far away from the sampled luminance so the lettering stays readable.
+  const lightBubble = luminance >= 0.42;
+  const gradientStart = hsl(
+    hue,
+    lightBubble ? Math.min(48, hueSaturation * 0.55) : Math.min(38, hueSaturation * 0.42),
+    98,
+  );
+  const gradientEnd = hsl(
+    hue,
+    lightBubble ? hueSaturation : Math.min(58, hueSaturation),
+    lightBubble ? 86 : 88,
+  );
+  const outline = lightBubble
+    ? hsl(hue, Math.min(90, hueSaturation + 18), 18)
+    : hsl(hue + 8, Math.min(90, hueSaturation + 18), 62);
+  const shadow = lightBubble
+    ? hsl(hue, Math.min(88, hueSaturation + 10), 10)
+    : hsl(hue, Math.min(90, hueSaturation + 12), 6);
+
+  return {
+    color: gradientStart,
+    fillCssValue: `linear-gradient(180deg, ${gradientStart} 0%, ${gradientEnd} 100%)`,
+    gradientEnabled: true,
+    gradientStartColor: gradientStart,
+    gradientEndColor: gradientEnd,
+    gradientAngle: 180,
+    detectGradient: false,
+    outlineColor: outline,
+    outlineOpacity: 1,
+    outlineWidth: lightBubble ? 3.2 : 2.4,
+    shadowEnabled: true,
+    shadowColor: shadow,
+    shadowFillCssValue: shadow,
+    shadowGradientEnabled: false,
+    shadowOpacity: 0.3,
+    shadowBlur: 2,
+    shadowOffsetX: 0,
+    shadowOffsetY: 1,
+  };
+};
+
 export const contrastPaletteForBackground = (
   rgb: readonly [number, number, number],
 ): { fill: string; outline: string; outlineWidth: number } => {
