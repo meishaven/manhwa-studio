@@ -22,8 +22,8 @@ tokenizers>=0.20.0
 ctranslate2>=4.6.0
 sentencepiece>=0.2.0
 safetensors>=0.4.5
-# PaddleOCR-VL 1.5 custom model config requires Transformers 5.x.
-transformers>=5.0.0
+# PaddleOCR-VL 1.5 uses the native model/config/processor implementation.
+transformers>=5.2.0
 torch>=2.5.0
 torchvision>=0.20.0
 pyinstaller
