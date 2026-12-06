@@ -54,7 +54,10 @@ class TransformersVlmEngineTests(unittest.TestCase):
         transformers = type(
             "FakeTransformers",
             (),
-            {"AutoModelForImageTextToText": RecordingAutoModel},
+            {
+                "__version__": "5.2.0",
+                "AutoModelForImageTextToText": RecordingAutoModel,
+            },
         )()
         engine = TransformersVlmOcrEngine(
             key="paddleocr_vl_1_5",
@@ -65,6 +68,34 @@ class TransformersVlmEngineTests(unittest.TestCase):
         engine._instantiate_model(transformers, dtype=object(), device="cpu")
 
         self.assertIs(RecordingAutoModel.kwargs["trust_remote_code"], False)
+        self.assertNotIn("use_kernels", RecordingAutoModel.kwargs)
+
+    def test_paddleocr_vl_1_5_disables_hub_kernels_on_cpu_with_new_transformers(self) -> None:
+        class RecordingAutoModel:
+            kwargs: dict[str, object] = {}
+
+            @classmethod
+            def from_pretrained(cls, *_args, **kwargs):  # noqa: ANN002, ANN003
+                cls.kwargs = kwargs
+                return object()
+
+        transformers = type(
+            "FakeTransformers",
+            (),
+            {
+                "__version__": "5.25.0",
+                "AutoModelForImageTextToText": RecordingAutoModel,
+            },
+        )()
+        engine = TransformersVlmOcrEngine(
+            key="paddleocr_vl_1_5",
+            name="PaddleOCR-VL 1.5",
+            model_dir=".",
+        )
+
+        engine._instantiate_model(transformers, dtype=object(), device="cpu")
+
+        self.assertIs(RecordingAutoModel.kwargs["use_kernels"], False)
 
     def test_paddleocr_vl_1_5_uses_verified_transformers_compatibility_revision(self) -> None:
         source = _TRANSFORMERS_VLM_MODEL_SOURCES["paddleocr_vl_1_5"]
