@@ -19,6 +19,7 @@ import { useLlmProvidersStore } from '../stores/llm-providers-store';
 import { useStatusStore } from '../stores/status-store';
 import CustomLlmProfilesManagerSection from '../../../components/dashboard/CustomLlmProfilesManagerSection';
 import FreeProviderManagerSection from '../../../components/dashboard/FreeProviderManagerSection';
+import DeepLTranslationServiceCard from '../../../components/dashboard/DeepLTranslationServiceCard';
 
 type CustomLlmDraftsApi = ReturnType<typeof useCustomLlmDrafts>;
 type FreeProviderProfilesApi = ReturnType<typeof useFreeProviderProfiles>;
@@ -175,7 +176,12 @@ export function TranslationFreeProviderManagerSection({
     ],
   );
 
-  return translationFreeProviderManagerSection;
+  return (
+    <>
+      <DeepLTranslationServiceCard />
+      {translationFreeProviderManagerSection}
+    </>
+  );
 }
 
 export function OcrFreeProviderManagerSection({

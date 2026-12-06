@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 
 import TranslationModelControl from '../../AioStageModelControls/TranslationModelControl';
+import { isCustomModelSelectionKey } from '../../../utils/customLlm';
 
 import KlSlider from '../KlSlider';
 import { useI18n } from '../../../i18n';
@@ -55,7 +56,7 @@ interface TranslatorToolsPanelProps {
   translatorSfxAdditionalInstructions: string;
   setTranslatorSfxAdditionalInstructions: (v: string) => void;
   showLlmSettingsPanel: boolean;
-  llmSettings: { extra_context: string; translation_notes_enabled: boolean; image_input_enabled: boolean; temperature: number; top_p: number; max_tokens: number };
+  llmSettings: { extra_context: string; translation_notes_enabled: boolean; image_input_enabled: boolean; adult_content_fidelity: boolean; temperature: number; top_p: number; max_tokens: number };
   setLlmSettings: (updater: (prev: any) => any) => void;
   clampLlmRequestSettings: (next: any) => any;
   translatorTextImportRef: React.RefObject<HTMLInputElement | null>;
@@ -75,7 +76,7 @@ interface TranslatorToolsPanelProps {
   activeTranslatorImageDetectionsCount: number;
   activeTranslatorSelectedRegion: { id: string; recognizedText?: string; translatedText?: string } | null;
   activeTranslatorSelectedTranslationNotes: string[];
-  retranslateTranslatorRegions: (imageId: string, regionIds?: string[]) => Promise<void> | void;
+  retranslateTranslatorRegions: (imageId: string, regionIds?: string[], modelKeyOverride?: string) => Promise<void> | void;
   /* ── Bilingual spreadsheet (Feature 3): export / import corrections ── */
   onSheetExport: (format: SheetExportFormat) => void;
   sheetImportRef: React.RefObject<HTMLInputElement | null>;
@@ -103,6 +104,15 @@ export default function TranslatorToolsPanel(props: TranslatorToolsPanelProps) {
   } = props;
 
   const { t } = useI18n();
+  const [rescueModelChoice, setRescueModelChoice] = React.useState('');
+  const rescueModelOptions = availableTranslationStageOptions.filter(
+    (option: any) => option.available && option.implemented &&
+      option.key !== translationSelectedModelId && !isCustomModelSelectionKey(option.key) &&
+      option.key !== '__auto__',
+  );
+  const selectedRescueModelKey = rescueModelOptions.some((option: any) => option.key === rescueModelChoice)
+    ? rescueModelChoice
+    : (rescueModelOptions[0]?.key ?? '');
   const isVisualSfxMode = translatorWorkspaceMode === 'visual' && translatorVisualProcessingMode === 'ai_sfx';
   const selectVal = (opts: any[], v: string) => (opts.some((o) => o.key === v) ? v : '');
 
@@ -182,7 +192,9 @@ export default function TranslatorToolsPanel(props: TranslatorToolsPanelProps) {
           <div className="space-y-1.5">
             <Check label={t('dashboard.translator.llm.generateNotes')} checked={llmSettings.translation_notes_enabled} onChange={(v: boolean) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, translation_notes_enabled: v }))} />
             <Check label={t('dashboard.translator.llm.multimodalContext')} checked={llmSettings.image_input_enabled} onChange={(v: boolean) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, image_input_enabled: v }))} />
+            <Check label={t('dashboard.aio.translation.adultContentFidelityToggle')} checked={llmSettings.adult_content_fidelity} onChange={(v: boolean) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, adult_content_fidelity: v }))} />
           </div>
+          <p className="font-mono text-[9px] leading-relaxed text-paper/40">{t('dashboard.aio.translation.adultContentFidelityHint')}</p>
           <div className="space-y-2">
             <KlSlider label={t('dashboard.translator.llm.temperature')} value={llmSettings.temperature} min={0} max={2} step={0.05} onChange={(v: number) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, temperature: v }))} resetVal={0.2} />
             <KlSlider label={t('dashboard.translator.llm.topP')} value={llmSettings.top_p} min={0} max={1} step={0.01} onChange={(v: number) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, top_p: v }))} resetVal={0.95} />
@@ -216,6 +228,37 @@ export default function TranslatorToolsPanel(props: TranslatorToolsPanelProps) {
               <button type="button" className="btn-ghost panel-cut-sm" disabled={processing || !activeId || activeTranslatorImageDetectionsCount === 0} onClick={() => { if (activeId) void retranslateTranslatorRegions(activeId); }}><RefreshCcw size={11} /> {t('dashboard.translator.retranslateImage')}</button>
               <button type="button" className="btn-ghost panel-cut-sm" disabled={processing || !activeId || !activeTranslatorSelectedRegion} onClick={() => { if (activeId && activeTranslatorSelectedRegion) void retranslateTranslatorRegions(activeId, [activeTranslatorSelectedRegion.id]); }}><Sparkles size={11} /> {t('dashboard.translator.retranslateRegion')}</button>
             </div>
+            {activeTranslatorSelectedRegion && rescueModelOptions.length > 0 && (
+              <div className="space-y-2 border border-paper/10 bg-ink-2 p-2">
+                <label className="block font-mono text-[9px] uppercase tracking-wider text-paper/55" htmlFor="aian-translation-rescue-model">
+                  {t('dashboard.translator.rescue.title')}
+                </label>
+                <select
+                  id="aian-translation-rescue-model"
+                  className="noir-select panel-cut-sm w-full"
+                  value={selectedRescueModelKey}
+                  onChange={(event) => setRescueModelChoice(event.target.value)}
+                  aria-label={t('dashboard.translator.rescue.chooseModel')}
+                >
+                  {rescueModelOptions.map((option: any) => (
+                    <option key={option.key} value={option.key}>{option.name}</option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="btn-ghost panel-cut-sm w-full"
+                  disabled={processing || !activeId || !selectedRescueModelKey}
+                  onClick={() => {
+                    if (activeId && activeTranslatorSelectedRegion && selectedRescueModelKey) {
+                      void retranslateTranslatorRegions(activeId, [activeTranslatorSelectedRegion.id], selectedRescueModelKey);
+                    }
+                  }}
+                >
+                  <Sparkles size={11} /> {t('dashboard.translator.rescue.retry')}
+                </button>
+                <Hint>{t('dashboard.translator.rescue.hint')}</Hint>
+              </div>
+            )}
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className="btn-ghost panel-cut-sm" disabled={processing || imagesCount === 0} onClick={() => onSheetExport('csv')}><FileDown size={11} /> {t('dashboard.translator.sheet.exportCsv')}</button>
               <button type="button" className="btn-ghost panel-cut-sm" disabled={processing || imagesCount === 0} onClick={() => onSheetExport('xlsx')}><FileSpreadsheet size={11} /> {t('dashboard.translator.sheet.exportXlsx')}</button>

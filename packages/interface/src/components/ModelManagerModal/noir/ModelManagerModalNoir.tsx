@@ -67,6 +67,7 @@ export interface ModelManagerModalProps {
   onUninstallModel: (modelId: string) => Promise<void>;
   onRetryModel: (modelId: string) => Promise<void>;
   onCancelModel: (modelId: string) => Promise<void>;
+  onTestModel?: (modelId: string) => Promise<{ ok: boolean; message: string }>;
   onSelectModel: (modelKey: string) => void;
   onInstallAll: (modelIds?: string[]) => Promise<unknown>;
   onCancelAll: () => Promise<void>;
@@ -154,6 +155,7 @@ export const ModelManagerModalNoir = ({
   onUninstallModel,
   onRetryModel,
   onCancelModel,
+  onTestModel,
   onSelectModel,
   onInstallAll,
   onCancelAll,
@@ -167,7 +169,8 @@ export const ModelManagerModalNoir = ({
     refresh: refreshHardware,
   } = useModelHardwareProfile(open);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [hardwarePanelExpanded, setHardwarePanelExpanded] = useState(true);
+  // Keep the catalogue focused on models by default; hardware details remain one click away.
+  const [hardwarePanelExpanded, setHardwarePanelExpanded] = useState(false);
   const [sourceFilter, setSourceFilter] = useState<ModelFilterState['source']>(
     initialSourceFilter ?? 'local',
   );
@@ -278,6 +281,7 @@ export const ModelManagerModalNoir = ({
     onUninstall: onUninstallModel,
     onRetry: onRetryModel,
     onCancel: onCancelModel,
+    onTest: (selectionStage === 'translation' || selectionStage === 'recognizeText') ? onTestModel : undefined,
     onSelect: onSelectModel,
   };
 
@@ -388,17 +392,28 @@ export const ModelManagerModalNoir = ({
             )}
 
             {/* ═══ LOCAL HARDWARE PROFILE ═══ */}
-            <section className="mx-5 mt-4 border border-paper/10 bg-ink/55 p-4 sm:mx-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-mint/30 bg-mint/10 text-mint">
-                    <Cpu size={15} />
+            <section
+              aria-label={t('modelHardware.title')}
+              className={hardwarePanelExpanded
+                ? 'mx-5 mt-4 border border-paper/10 bg-ink/55 p-4 sm:mx-6'
+                : 'mx-5 mt-1 flex justify-end sm:mx-6'}
+            >
+              <div className={hardwarePanelExpanded
+                ? 'flex items-center justify-between flex-wrap gap-3'
+                : 'flex justify-end'}>
+                <div className={hardwarePanelExpanded ? 'flex min-w-0 items-center gap-2' : 'hidden'}>
+                  <span className={`flex shrink-0 items-center justify-center border border-mint/30 bg-mint/10 text-mint ${hardwarePanelExpanded ? "h-8 w-8" : "h-6 w-6"}`}>
+                    <Cpu size={hardwarePanelExpanded ? 15 : 12} />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-display text-sm font-bold uppercase tracking-wide text-paper">
-                      {t('modelHardware.title')}
+                    <h3 className={`font-display font-bold uppercase tracking-wide text-paper ${
+                      hardwarePanelExpanded ? 'text-sm' : 'text-[10px]'
+                    }`}>
+                      {hardwarePanelExpanded ? t('modelHardware.title') : 'PC SPECS'}
                     </h3>
-                    <p className="font-mono text-[9px] uppercase tracking-wider text-paper/40">
+                    <p className={`font-mono text-[9px] uppercase tracking-wider text-paper/40 ${
+                      hardwarePanelExpanded ? '' : 'sr-only'
+                    }`}>
                       {t('modelHardware.subtitle')}
                     </p>
                   </div>
@@ -409,12 +424,17 @@ export const ModelManagerModalNoir = ({
                     onClick={() => setHardwarePanelExpanded((value) => !value)}
                     aria-expanded={hardwarePanelExpanded}
                     aria-label={t(hardwarePanelExpanded ? 'modelHardware.hideDetails' : 'modelHardware.showDetails')}
-                    className="inline-flex items-center gap-1 border border-paper/15 px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-wider text-paper/65 transition-colors hover:border-mint/40 hover:text-paper"
+                    title={t(hardwarePanelExpanded ? 'modelHardware.hideDetails' : 'modelHardware.showDetails')}
+                    className={hardwarePanelExpanded
+                      ? 'inline-flex items-center gap-1 border border-paper/15 px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-wider text-paper/65 transition-colors hover:border-mint/40 hover:text-paper'
+                      : 'inline-flex h-6 w-6 items-center justify-center border border-paper/15 text-paper/65 transition-colors hover:border-mint/40 hover:text-paper'}
                   >
-                    {t(hardwarePanelExpanded ? 'modelHardware.hideDetails' : 'modelHardware.showDetails')}
+                    {hardwarePanelExpanded
+                      ? t('modelHardware.hideDetails')
+                      : <span className="sr-only">{t('modelHardware.showDetails')}</span>}
                     {hardwarePanelExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
                   </button>
-                  <button
+                  {hardwarePanelExpanded && (<button
                     type="button"
                     onClick={() => void refreshHardware()}
                     disabled={hardwareLoading}
@@ -422,7 +442,7 @@ export const ModelManagerModalNoir = ({
                   >
                     <RefreshCw size={11} className={hardwareLoading ? 'animate-spin' : ''} />
                     {t(hardwareLoading ? 'modelHardware.status.refreshing' : 'modelHardware.refresh')}
-                  </button>
+                  </button>)}
                 </div>
               </div>
 

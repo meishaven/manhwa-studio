@@ -28,6 +28,7 @@ import { TranslatorWorkspaceToggle } from '../../pages/TranslatorWorkspaceToggle
 import type { SheetReimportReport } from '../../utils/spreadsheet-bridge';
 import type { SheetExportFormat } from '../../pages/dashboard/hooks/exportSheetWorker';
 import type { TranslationAutoResolved } from '../../utils/translationAutoResolution';
+import { isCustomModelSelectionKey } from '../../utils/customLlm';
 import SheetConflictReport from '../../pages/dashboard/sections/SheetConflictReport';
 
 interface TranslatorToolsPanelProps {
@@ -72,6 +73,7 @@ interface TranslatorToolsPanelProps {
     extra_context: string;
     translation_notes_enabled: boolean;
     image_input_enabled: boolean;
+    adult_content_fidelity: boolean;
     temperature: number;
     top_p: number;
     max_tokens: number;
@@ -101,6 +103,7 @@ interface TranslatorToolsPanelProps {
   retranslateTranslatorRegions: (
     imageId: string,
     regionIds?: string[],
+    modelKeyOverride?: string,
   ) => Promise<void> | void;
   /* ── Bilingual spreadsheet (Feature 3): export / import corrections ── */
   onSheetExport: (format: SheetExportFormat) => void;
@@ -172,6 +175,15 @@ export default function TranslatorToolsPanelClassic({
   onApplySheetConflict,
 }: TranslatorToolsPanelProps) {
   const { t } = useI18n();
+  const [rescueModelChoice, setRescueModelChoice] = React.useState('');
+  const rescueModelOptions = availableTranslationStageOptions.filter(
+    (option: any) => option.available && option.implemented &&
+      option.key !== translationSelectedModelId && !isCustomModelSelectionKey(option.key) &&
+      option.key !== '__auto__',
+  );
+  const selectedRescueModelKey = rescueModelOptions.some((option: any) => option.key === rescueModelChoice)
+    ? rescueModelChoice
+    : (rescueModelOptions[0]?.key ?? '');
   const isVisualSfxMode =
     translatorWorkspaceMode === 'visual' &&
     translatorVisualProcessingMode === 'ai_sfx';
@@ -451,7 +463,23 @@ export default function TranslatorToolsPanelClassic({
                 />
                 <span>{t("dashboard.translator.llm.multimodalContext")}</span>
               </label>
+              <label className="koma-checklist__item">
+                <input
+                  type="checkbox"
+                  checked={llmSettings.adult_content_fidelity}
+                  onChange={(e) =>
+                    setLlmSettings((prev) =>
+                      clampLlmRequestSettings({
+                        ...prev,
+                        adult_content_fidelity: e.target.checked,
+                      }),
+                    )
+                  }
+                />
+                <span>{t("dashboard.aio.translation.adultContentFidelityToggle")}</span>
+              </label>
             </div>
+            <p className="koma-tools-hint">{t("dashboard.aio.translation.adultContentFidelityHint")}</p>
 
             <div className="koma-llm-compact__sliders">
               <KlSlider
@@ -615,6 +643,37 @@ export default function TranslatorToolsPanelClassic({
                 <Sparkles size={11} /> {t("dashboard.translator.retranslateRegion")}
               </button>
             </div>
+            {activeTranslatorSelectedRegion && rescueModelOptions.length > 0 && (
+              <div className="koma-translator-actions">
+                <label className="koma-field__label" htmlFor="aian-translation-rescue-model">
+                  {t('dashboard.translator.rescue.title')}
+                </label>
+                <select
+                  id="aian-translation-rescue-model"
+                  className="koma-select"
+                  value={selectedRescueModelKey}
+                  onChange={(event) => setRescueModelChoice(event.target.value)}
+                  aria-label={t('dashboard.translator.rescue.chooseModel')}
+                >
+                  {rescueModelOptions.map((option: any) => (
+                    <option key={option.key} value={option.key}>{option.name}</option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="koma-btn koma-btn--ghost"
+                  disabled={processing || !activeId || !selectedRescueModelKey}
+                  onClick={() => {
+                    if (activeId && activeTranslatorSelectedRegion && selectedRescueModelKey) {
+                      void retranslateTranslatorRegions(activeId, [activeTranslatorSelectedRegion.id], selectedRescueModelKey);
+                    }
+                  }}
+                >
+                  <Sparkles size={11} /> {t('dashboard.translator.rescue.retry')}
+                </button>
+                <p className="koma-tools-hint">{t('dashboard.translator.rescue.hint')}</p>
+              </div>
+            )}
 
             {/* ═══ Bilingual spreadsheet: export / import corrections ═══ */}
             <div className="koma-translator-actions">

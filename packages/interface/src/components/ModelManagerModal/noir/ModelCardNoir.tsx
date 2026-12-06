@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { m } from "framer-motion";
 import {
   AlertTriangle, CheckCircle2, Download, RefreshCcw,
@@ -50,14 +51,29 @@ interface ModelCardProps {
   onRetry: (modelId: string) => Promise<void>;
   onCancel: (modelId: string) => Promise<void>;
   onSelect?: (modelId: string) => void;
+  onTest?: (modelId: string) => Promise<{ ok: boolean; message: string }>;
 }
 
 export const ModelCardNoir = ({
   entry, focused = false, selected = false, selectable = true,
-  onInstall, onUpdate, onUninstall, onRetry, onCancel, onSelect,
+  onInstall, onUpdate, onUninstall, onRetry, onCancel, onSelect, onTest,
 }: ModelCardProps) => {
   const { t } = useI18n();
   const { model } = entry;
+  const [testRunning, setTestRunning] = useState(false);
+  const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null);
+  const handleTest = async (): Promise<void> => {
+    if (!onTest) return;
+    setTestRunning(true);
+    setTestResult(null);
+    try {
+      setTestResult(await onTest(model.id));
+    } catch (error) {
+      setTestResult({ ok: false, message: error instanceof Error ? error.message : 'Model test failed.' });
+    } finally {
+      setTestRunning(false);
+    }
+  };
   const deviceInfo = useAioPipelineStore((s) => s.aioDeviceInfo);
   const deviceVramGb = deviceInfo?.vram_gb ?? null;
   const aboveHardware =
@@ -209,6 +225,11 @@ export const ModelCardNoir = ({
       <footer className="mt-auto flex items-center justify-between gap-2 border-t border-paper/8 pt-3">
         <div>{statusStamp}</div>
         <div className="flex items-center gap-1.5">
+          {onTest && (
+            <button type="button" className={btnGhost} disabled={testRunning} onClick={() => void handleTest()}>
+              {testRunning ? t("modelCard.action.testing") : t("modelCard.action.test")}
+            </button>
+          )}
           {canSelect && (
             <button type="button" disabled={selected} onClick={() => onSelect?.(model.id)} className={btnGhost}>
               {selected
@@ -221,6 +242,11 @@ export const ModelCardNoir = ({
         </div>
       </footer>
 
+      {testResult && (
+        <p className={testResult.ok ? 'border-l-2 border-mint bg-mint/5 px-2 py-1 font-mono text-[10px] text-mint' : 'border-l-2 border-crimson bg-crimson/5 px-2 py-1 font-mono text-[10px] text-crimson'} role={testResult.ok ? 'status' : 'alert'}>
+          {testResult.message}
+        </p>
+      )}
       {entry.error && (
         <p className="border-l-2 border-crimson bg-crimson/5 px-2 py-1 font-mono text-[10px] text-crimson">
           {entry.error ? t(entry.error as Parameters<typeof t>[0]) : null}

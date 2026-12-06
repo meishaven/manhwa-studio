@@ -1290,7 +1290,7 @@ export default memo(function DashboardMainLayout({
               handleTypographerImportQueueText={handleTypographerImportQueueText}
               handleUpdateTypographyPreset={handleUpdateTypographyPreset}
               retranslateTranslatorRegions={retranslateTranslatorRegions}
-              updateAioRegionsForImage={updateAioRegionsForImage}
+              updateAioRegionsForImage={updateAioRegionsForImage} loadRenderFontCatalog={loadRenderFontCatalog}
             />
           </Suspense>
         )}

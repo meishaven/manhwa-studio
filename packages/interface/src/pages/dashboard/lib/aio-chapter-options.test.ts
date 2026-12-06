@@ -82,7 +82,7 @@ const makeBase = (): LocalAioBatchOptions => ({
     translation_notes_enabled: false,
     neighbor_image_context_enabled: false,
     translation_memory_enabled: false,
-
+    adult_content_fidelity: false,
     translation_fallback_chain: [],
 
     ocr_fallback_chain: [],

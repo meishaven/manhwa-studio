@@ -122,7 +122,9 @@ VLM_PROFILES: Final[Mapping[str, VlmProfile]] = {
     ),
     "paddleocr_vl_1_5": VlmProfile(
         prompt=lambda _: "OCR:",
-        trust_remote_code=True,
+        # Transformers 5.2+ ships the native PaddleOCR-VL config/model/processor.
+        # Avoid the upstream custom config, which lacks rope_parameters on newer runtimes.
+        trust_remote_code=False,
     ),
 }
 _DEFAULT_PROFILE: Final = VlmProfile(prompt=_generic_prompt)
@@ -227,7 +229,7 @@ class TransformersVlmOcrEngine(BaseOCR):
                 trust_remote_code=self.profile.trust_remote_code,
             ),
         )
-        model = self._instantiate_model(transformers, dtype)
+        model = self._instantiate_model(transformers, dtype, device=device)
         model.to(device)
         model.eval()
         logger.info(
@@ -236,22 +238,33 @@ class TransformersVlmOcrEngine(BaseOCR):
         )
         return _LoadedRuntime(model=model, processor=processor, device=device)
 
-    def _instantiate_model(self, transformers: object, dtype: "torch.dtype") -> VlmModel:
+    def _instantiate_model(
+        self, transformers: object, dtype: "torch.dtype", *, device: str
+    ) -> VlmModel:
+        from packaging.version import Version
+
+        version_text = str(getattr(transformers, "__version__", "0.0.0"))
+        supports_hub_kernels = Version(version_text) >= Version("5.25.0")
         last_error: ValueError | None = None
         for class_name in _AUTO_MODEL_CLASSES:
             auto_cls = getattr(transformers, class_name, None)
             if auto_cls is None:
                 continue
+            model_kwargs: dict[str, object] = {
+                "local_files_only": True,
+                "torch_dtype": dtype,
+                "low_cpu_mem_usage": True,
+                "trust_remote_code": self.profile.trust_remote_code,
+            }
+            # Transformers 5.25+ enables Hub kernels by default. Disable them
+            # on CPU-only/low-RAM systems, while leaving older supported releases
+            # free of an argument they do not recognize.
+            if supports_hub_kernels:
+                model_kwargs["use_kernels"] = device == "cuda"
             try:
                 return cast(
                     VlmModel,
-                    auto_cls.from_pretrained(
-                        str(self.model_dir),
-                        local_files_only=True,
-                        torch_dtype=dtype,
-                        low_cpu_mem_usage=True,
-                        trust_remote_code=self.profile.trust_remote_code,
-                    ),
+                    auto_cls.from_pretrained(str(self.model_dir), **model_kwargs),
                 )
             except ValueError as exc:
                 last_error = exc

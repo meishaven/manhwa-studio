@@ -1,0 +1,130 @@
+import { describe, expect, it } from "vitest";
+import {
+  applySourceFontPrediction,
+  contrastPaletteForBackground,
+  rgbToHex,
+} from "./sourceStyle";
+import type { RenderTextStyle } from "./renderStyle";
+
+const style = {
+  fontFamily: "Arial",
+  fontSize: 160,
+  minFontSize: 6,
+  autoFontSize: true,
+  lineSpacing: 1,
+  textOrientation: "horizontal",
+  textPathMode: "normal",
+  circularRadiusScale: 0.78,
+  circularStartAngle: -90,
+  circularLetterSpacing: 1,
+  rotation: 0,
+  skewX: 0,
+  skewY: 0,
+  alignment: "center",
+  bold: false,
+  italic: false,
+  uppercase: false,
+  underline: false,
+  opacity: 1,
+  shadowEnabled: false,
+  shadowColor: "#000000",
+  shadowGradientEnabled: false,
+  shadowGradientStartColor: "#000000",
+  shadowGradientEndColor: "#000000",
+  shadowGradientAngle: 90,
+  shadowOpacity: 1,
+  shadowBlur: 0,
+  shadowOffsetX: 0,
+  shadowOffsetY: 0,
+  color: "#111111",
+  fillCssValue: "#111111",
+  gradientEnabled: false,
+  gradientStartColor: "#111111",
+  gradientEndColor: "#111111",
+  gradientAngle: 90,
+  detectGradient: true,
+  hyphenationEnabled: false,
+  outlineColor: "#ffffff",
+  outlineOpacity: 1,
+  outlineWidth: 2,
+  textEffectPreset: "none",
+  textEffectIntensity: 1,
+} as RenderTextStyle;
+
+describe("source lettering style", () => {
+  it("copies weight, direction, color, outline and a matching installed face", () => {
+    const result = applySourceFontPrediction(style, {
+      text_color: [22, 23, 24],
+      stroke_color: [250, 249, 248],
+      stroke_width_px: 4.5,
+      font_size_px: 72,
+      line_height: 1.18,
+      angle_degrees: -3,
+      direction: "horizontal",
+      font_candidates: [{ name: "Adobe/CJK/SourceHanSans-Bold.otf", probability: 0.7 }],
+    }, ["Arial", "Source Han Sans"]);
+
+    expect(result.fontFamily).toBe("Source Han Sans");
+    expect(result.bold).toBe(true);
+    expect(result.color).toBe("#161718");
+    expect(result.outlineColor).toBe("#faf9f8");
+    expect(result.outlineWidth).toBe(4.5);
+    expect(result.fontSize).toBe(72);
+    expect(result.rotation).toBe(-3);
+  });
+
+  it("matches Korean family names and Korean bold cues", () => {
+    const result = applySourceFontPrediction(style, {
+      font_candidates: [{ name: "Microsoft/맑은 고딕 굵게.otf", probability: 0.9 }],
+    }, ["맑은 고딕", "Arial"]);
+    expect(result.fontFamily).toBe("맑은 고딕");
+    expect(result.bold).toBe(true);
+  });
+
+  it("recognizes compact and combined font-weight labels", () => {
+    const semiBold = applySourceFontPrediction(style, {
+      font_candidates: [{ name: "fonts/SourceHanSansKR-SemiBold.otf", probability: 0.9 }],
+    }, ["Source Han Sans KR"]);
+    expect(semiBold.bold).toBe(true);
+    expect(semiBold.fontFamily).toBe("Source Han Sans KR");
+
+    const boldItalic = applySourceFontPrediction(style, {
+      font_candidates: [{ name: "comic/BobbyJones-BoldItalic.ttf", probability: 0.9 }],
+    }, ["Arial"]);
+    expect(boldItalic.bold).toBe(true);
+    expect(boldItalic.italic).toBe(true);
+  });
+
+  it("uses the next source candidate when the top candidate is not installed", () => {
+    const result = applySourceFontPrediction(style, {
+      font_candidates: [
+        { name: "Unknown/ComicTypeface-Bold.otf", probability: 0.8 },
+        { name: "Adobe/CJK/SourceHanSans.otf", probability: 0.2 },
+      ],
+    }, ["Arial", "Source Han Sans"]);
+    expect(result.fontFamily).toBe("Source Han Sans");
+  });
+
+  it("keeps the selected family when no matching source font is installed", () => {
+    const result = applySourceFontPrediction(style, {
+      font_candidates: [{ name: "Unknown/ComicTypeface-Bold.otf" }],
+    }, ["Arial", "Verdana"]);
+    expect(result.fontFamily).toBe("Arial");
+    expect(result.bold).toBe(true);
+  });
+
+  it("chooses dark text on a light bubble and light text on a dark background", () => {
+    expect(contrastPaletteForBackground([250, 240, 235]).fill).toBe("#17131a");
+    expect(contrastPaletteForBackground([18, 20, 24]).fill).toBe("#ffffff");
+  });
+
+  it("uses the strongest black-or-white contrast on mid-tone backgrounds", () => {
+    expect(contrastPaletteForBackground([128, 128, 128]).fill).toBe("#17131a");
+    expect(contrastPaletteForBackground([96, 96, 96]).fill).toBe("#ffffff");
+  });
+
+  it("normalizes RGB values to hex safely", () => {
+    expect(rgbToHex([255, 12, 0], "#000000")).toBe("#ff0c00");
+    expect(rgbToHex(undefined, "#123456")).toBe("#123456");
+  });
+});
