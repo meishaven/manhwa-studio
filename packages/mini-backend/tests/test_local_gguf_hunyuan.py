@@ -44,7 +44,10 @@ class HunyuanGgufTranslatorTests(unittest.TestCase):
 
             results = translator._infer(request)
 
-        self.assertEqual([result.translated_text for result in results], ["translated-1", "translated-2"])
+        self.assertEqual(
+            [result.translated_text for result in results],
+            ["translated-1", "translated-2"],
+        )
         self.assertEqual([result.id for result in results], ["bubble-1", "bubble-2"])
         self.assertEqual(len(model.calls), 2)
 
@@ -52,7 +55,10 @@ class HunyuanGgufTranslatorTests(unittest.TestCase):
             messages = call["messages"]
             self.assertEqual(len(messages), 1)
             self.assertEqual(messages[0]["role"], "user")
-            self.assertIn("Translate the following segment into English, without additional explanation.", messages[0]["content"])
+            self.assertIn(
+                "Translate the following segment into English, without additional explanation.",
+                messages[0]["content"],
+            )
             self.assertTrue(messages[0]["content"].endswith(source_text))
             self.assertEqual(call["temperature"], 0.7)
             self.assertEqual(call["top_p"], 0.6)
