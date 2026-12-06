@@ -5,6 +5,7 @@ import {
 import { useI18n } from "../../../i18n";
 import { FontFamilySelect } from "../../fonts/FontFamilySelect";
 import type { RenderTextStyle } from "../../../typography/renderStyle";
+import { applyNativeTextEffectPreset, NATIVE_TEXT_EFFECT_PRESETS, type NativeTextEffectPresetId } from "../../../typography/textEffects";
 import type {
   TypographyRegion, TypographyShapeKind, TypographyStyleFolder,
   TypographyStylePreset, TypographySession,
@@ -15,6 +16,13 @@ import { AioSection } from "@/pages/AioSection";
 import { btnGhost, btnPrimary, inputCls, selectCls } from "../../../pages/settings/noir/primitives";
 
 type TypographerSelectionTool = "select" | "draw-square" | "draw-rounded" | "marquee";
+
+const LETTERING_FINISH_PRESET_IDS: readonly NativeTextEffectPresetId[] = [
+  "none", "smiles_outline", "hwa_pastel", "hah_pop", "blam_impact", "neon_woah", "boom_comic",
+];
+const LETTERING_FINISH_PRESETS = NATIVE_TEXT_EFFECT_PRESETS.filter((preset) =>
+  LETTERING_FINISH_PRESET_IDS.includes(preset.id),
+);
 
 interface TypographerToolboxProps {
   activeImageName: string | null;
@@ -57,6 +65,9 @@ interface TypographerToolboxProps {
   onMatchSourceStyle?: () => void;
   matchingSourceStyle?: boolean;
   onAutoContrast?: () => void;
+  onMatchBubblePalette?: () => void;
+  allTextUppercase?: boolean;
+  onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
   fontPackInstalling?: boolean;
@@ -165,11 +176,34 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
                 onChange={(fontFamily) => props.onUpdateActiveStyle?.({ fontFamily })}
               />
             </label>
+            <label className="block space-y-1">
+              <span className="font-mono text-[9px] uppercase tracking-wider text-paper/45">Lettering finish</span>
+              <select
+                className={selectCls + " w-full"}
+                value={activeStyle.textEffectPreset ?? "none"}
+                onChange={(event) => {
+                  const preset = LETTERING_FINISH_PRESETS.find((item) => item.id === event.target.value);
+                  if (preset) props.onUpdateActiveStyle?.(applyNativeTextEffectPreset(activeStyle, preset.id));
+                }}
+              >
+                {LETTERING_FINISH_PRESETS.map((preset) => (
+                  <option key={preset.id} value={preset.id}>{t(preset.label as any)}</option>
+                ))}
+              </select>
+              <span className="font-mono text-[9px] text-paper/35">Apply a dialogue, pastel, glow or impact finish.</span>
+            </label>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className={btnGhost} aria-pressed={activeStyle.bold}
                 onClick={() => props.onUpdateActiveStyle?.({ bold: !activeStyle.bold })}>Bold</button>
               <button type="button" className={btnGhost} aria-pressed={activeStyle.italic}
                 onClick={() => props.onUpdateActiveStyle?.({ italic: !activeStyle.italic })}>Italic</button>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" className={btnGhost} aria-pressed={activeStyle.uppercase}
+                onClick={() => props.onUpdateActiveStyle?.({ uppercase: !activeStyle.uppercase })}>ALL CAPS</button>
+              <Check label="Uppercase all translated bubbles on this page"
+                checked={props.allTextUppercase ?? false}
+                onChange={(value: boolean) => props.onSetAllTextUppercase?.(value)} />
             </div>
             <label className="block space-y-1 font-mono text-[9px] uppercase tracking-wider text-paper/45">
               <span className="flex justify-between"><span>Font size</span><strong>{Math.round(activeStyle.fontSize)} px</strong></span>
@@ -217,6 +251,8 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
                 onClick={props.onMatchSourceStyle}>{props.matchingSourceStyle ? "Matching…" : "Match Page Styles"}</button>
               <button type="button" className={btnGhost} disabled={!props.onAutoContrast}
                 onClick={props.onAutoContrast}>Auto Contrast</button>
+              <button type="button" className={btnGhost + " w-full"} disabled={!props.onMatchBubblePalette}
+                onClick={props.onMatchBubblePalette}>Match Bubble Palette</button>
             </div>
             <p className="font-mono text-[9px] leading-relaxed text-paper/40">Analyzes translated bubbles on the current page and applies the closest installed source font, weight, fill and outline to each overlay. First use downloads an optional 145 MB model; its hosted weight mirror has no explicit license metadata, so this is experimental.</p>
           </div>
