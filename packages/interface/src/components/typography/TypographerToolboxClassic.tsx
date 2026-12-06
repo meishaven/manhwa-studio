@@ -356,7 +356,7 @@ export const TypographerToolboxClassic = ({
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onRefreshFonts}
             onClick={onRefreshFonts}>Refresh Installed Fonts (Bobby Jones Soft)</button>
           <p className="koma-tools-hint mt-2">
-            {availableFonts.some((font) => /bobby\\s*jones\\s*soft/i.test(font))
+            {availableFonts.some((font) => /bobby/i.test(font) && /jones/i.test(font) && /soft/i.test(font))
               ? "Bobby Jones Soft detected. Select it from Font family above."
               : "Bobby Jones Soft is not bundled. Install your licensed copy as a Windows system font, then refresh this list."}
             {" "}AiAN can use the installed family locally, but does not package or redistribute the proprietary font file.{" "}
