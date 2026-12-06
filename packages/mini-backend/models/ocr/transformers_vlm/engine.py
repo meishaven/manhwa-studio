@@ -241,25 +241,30 @@ class TransformersVlmOcrEngine(BaseOCR):
     def _instantiate_model(
         self, transformers: object, dtype: "torch.dtype", *, device: str
     ) -> VlmModel:
+        from packaging.version import Version
+
+        version_text = str(getattr(transformers, "__version__", "0.0.0"))
+        supports_hub_kernels = Version(version_text) >= Version("5.25.0")
         last_error: ValueError | None = None
         for class_name in _AUTO_MODEL_CLASSES:
             auto_cls = getattr(transformers, class_name, None)
             if auto_cls is None:
                 continue
+            model_kwargs: dict[str, object] = {
+                "local_files_only": True,
+                "torch_dtype": dtype,
+                "low_cpu_mem_usage": True,
+                "trust_remote_code": self.profile.trust_remote_code,
+            }
+            # Transformers 5.25+ enables Hub kernels by default. Disable them
+            # on CPU-only/low-RAM systems, while leaving older supported releases
+            # free of an argument they do not recognize.
+            if supports_hub_kernels:
+                model_kwargs["use_kernels"] = device == "cuda"
             try:
                 return cast(
                     VlmModel,
-                    auto_cls.from_pretrained(
-                        str(self.model_dir),
-                        local_files_only=True,
-                        torch_dtype=dtype,
-                        low_cpu_mem_usage=True,
-                        trust_remote_code=self.profile.trust_remote_code,
-                        # Transformers 5.25+ enables Hub kernels by default. Keep
-                        # CPU-only runs on standard PyTorch (our low-RAM Windows
-                        # target has no supported accelerator); retain kernels on CUDA.
-                        use_kernels=(device == "cuda"),
-                    ),
+                    auto_cls.from_pretrained(str(self.model_dir), **model_kwargs),
                 )
             except ValueError as exc:
                 last_error = exc
