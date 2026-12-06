@@ -13,6 +13,7 @@ import {
 import { useI18n } from '../../i18n';
 import { FontFamilySelect } from '../fonts/FontFamilySelect';
 import type { RenderTextStyle } from '../../typography/renderStyle';
+import { applyNativeTextEffectPreset, NATIVE_TEXT_EFFECT_PRESETS, type NativeTextEffectPresetId } from '../../typography/textEffects';
 
 import type {
   TypographyRegion,
@@ -31,6 +32,12 @@ type TypographerSelectionTool = 'select' | 'draw-square' | 'draw-rounded' | 'mar
 const EMPTY_MULTI_BUBBLE_REGIONS: Array<{ id: string; label: string }> = [];
 const EMPTY_FOLDERS: TypographyStyleFolder[] = [];
 const EMPTY_FONTS: string[] = [];
+const LETTERING_FINISH_PRESET_IDS: readonly NativeTextEffectPresetId[] = [
+  "none", "smiles_outline", "hwa_pastel", "hah_pop", "blam_impact", "neon_woah", "boom_comic",
+];
+const LETTERING_FINISH_PRESETS = NATIVE_TEXT_EFFECT_PRESETS.filter((preset) =>
+  LETTERING_FINISH_PRESET_IDS.includes(preset.id),
+);
 
 interface TypographerToolboxProps {
   activeImageName: string | null;
@@ -73,6 +80,9 @@ interface TypographerToolboxProps {
   onMatchSourceStyle?: () => void;
   matchingSourceStyle?: boolean;
   onAutoContrast?: () => void;
+  onMatchBubblePalette?: () => void;
+  allTextUppercase?: boolean;
+  onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
   fontPackInstalling?: boolean;
@@ -119,6 +129,9 @@ export const TypographerToolboxClassic = ({
   onMatchSourceStyle,
   matchingSourceStyle = false,
   onAutoContrast,
+  onMatchBubblePalette,
+  allTextUppercase = false,
+  onSetAllTextUppercase,
   onInstallRecommendedFontPack,
   onRefreshFonts,
   fontPackInstalling = false,
@@ -247,6 +260,22 @@ export const TypographerToolboxClassic = ({
                 onChange={(fontFamily) => onUpdateActiveStyle?.({ fontFamily })}
               />
             </label>
+            <label className="block space-y-1">
+              <span className="koma-tools-hint">Lettering finish</span>
+              <select
+                className="koma-select w-full"
+                value={activeStyle.textEffectPreset ?? "none"}
+                onChange={(event) => {
+                  const preset = LETTERING_FINISH_PRESETS.find((item) => item.id === event.target.value);
+                  if (preset) onUpdateActiveStyle?.(applyNativeTextEffectPreset(activeStyle, preset.id));
+                }}
+              >
+                {LETTERING_FINISH_PRESETS.map((preset) => (
+                  <option key={preset.id} value={preset.id}>{t(preset.label as any)}</option>
+                ))}
+              </select>
+              <span className="koma-tools-hint">Apply a dialogue, pastel, glow or impact finish with coordinated fill, outline and shadow.</span>
+            </label>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className={`koma-btn koma-btn--ghost ${activeStyle.bold ? "is-active" : ""}`}
                 aria-pressed={activeStyle.bold}
@@ -254,6 +283,17 @@ export const TypographerToolboxClassic = ({
               <button type="button" className={`koma-btn koma-btn--ghost ${activeStyle.italic ? "is-active" : ""}`}
                 aria-pressed={activeStyle.italic}
                 onClick={() => onUpdateActiveStyle?.({ italic: !activeStyle.italic })}>Italic</button>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" className={`koma-btn koma-btn--ghost ${activeStyle.uppercase ? "is-active" : ""}`}
+                aria-pressed={activeStyle.uppercase}
+                onClick={() => onUpdateActiveStyle?.({ uppercase: !activeStyle.uppercase })}>ALL CAPS</button>
+              <label className="koma-checklist__item">
+                <input type="checkbox" checked={allTextUppercase}
+                  disabled={!onSetAllTextUppercase}
+                  onChange={(event) => onSetAllTextUppercase?.(event.target.checked)} />
+                <span>Uppercase all translated bubbles on this page</span>
+              </label>
             </div>
             <label className="block space-y-1 text-xs">
               <span className="flex justify-between"><span>Font size</span><strong>{Math.round(activeStyle.fontSize)} px</strong></span>
@@ -302,6 +342,8 @@ export const TypographerToolboxClassic = ({
                 onClick={onMatchSourceStyle}>{matchingSourceStyle ? "Matching…" : "Match Page Styles"}</button>
               <button type="button" className="koma-btn koma-btn--ghost" disabled={!onAutoContrast}
                 onClick={onAutoContrast}>Auto Contrast</button>
+              <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onMatchBubblePalette}
+                onClick={onMatchBubblePalette}>Match Bubble Palette</button>
             </div>
             <p className="koma-tools-hint">Style matching analyzes the current page's translated bubbles and applies the closest installed source font, weight, color and outline to each overlay. It downloads an optional 145 MB model on first use; the hosted weight mirror has no explicit license metadata, so this is experimental.</p>
           </div>
