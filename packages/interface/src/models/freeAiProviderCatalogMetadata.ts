@@ -100,15 +100,6 @@ export const PROVIDER_METADATA: Record<string, FreeProviderMetadata> = {
       ocr: { accessType: "free", rateLimitSummary: "20 req/min and 1000 req/month. The monthly quota is shared across models." },
     },
   },
-  github_models: {
-    accessType: "copilot",
-    accessSummary: "Disponibilidade depende do tier do Copilot/GitHub Models; a free tier e extremamente restritiva em input/output.",
-    sourceUrl: FREE_RESOURCES_SOURCE_URL,
-    stageDefaults: {
-      translation: { accessType: "copilot", rateLimitSummary: "Limites dependem do tier Copilot (Free/Pro/Pro+/Business/Enterprise)." },
-      ocr: { accessType: "copilot", rateLimitSummary: "Limites dependem do tier Copilot (Free/Pro/Pro+/Business/Enterprise)." },
-    },
-  },
   cloudflare_workers_ai: {
     accessType: "free",
     accessSummary: "Workers AI includes a free daily neuron quota, good for experimenting with open and multimodal models.",
