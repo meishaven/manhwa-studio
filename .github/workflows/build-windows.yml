@@ -7,6 +7,7 @@ on:
       - fix/1.0.4-discord-ocr-model-memory
       - work/1.0.5-feature-set
       - work/1.0.6.1-stability-and-control
+      - work/1.0.6.2-lettering-nsfw
   workflow_dispatch:
 
 concurrency:
@@ -148,7 +149,7 @@ jobs:
         # Use the fixed v26 builder with the checksum-pinned NSIS 3.12 executable.
         env:
           DEBUG: electron-builder*
-        run: npx --yes electron-builder@26.18.1 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.buildVersion=1.0.6.1 --config.directories.output=release-desktop/ci
+        run: npx --yes electron-builder@26.18.1 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.buildVersion=1.0.6.2 --config.directories.output=release-desktop/ci
 
       - name: Capture and replay generated NSIS input
         if: always()
@@ -457,20 +458,15 @@ jobs:
           Write-Host "Verified shortcuts:"
           $matchingShortcuts | ForEach-Object { Write-Host $_ }
 
-      - name: Label standalone installer as AiAN Studio 1.0.6.1
-        if: github.ref == 'refs/heads/work/1.0.6.1-stability-and-control'
+      - name: Verify standalone AiAN Studio 1.0.6.2 installer name
+        if: github.ref == 'refs/heads/work/1.0.6.2-lettering-nsfw'
         shell: pwsh
         run: |
-          $installer = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6-win-x64.exe"
+          $installer = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6.2-win-x64.exe"
           if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
-            throw "Expected 1.0.6 Windows installer is missing: $installer"
+            throw "Expected 1.0.6.2 Windows installer is missing: $installer"
           }
-          $versionedInstaller = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6.1-win-x64.exe"
-          if (Test-Path -LiteralPath $versionedInstaller) {
-            Remove-Item -LiteralPath $versionedInstaller -Force
-          }
-          Move-Item -LiteralPath $installer -Destination $versionedInstaller
-          $verified = Get-Item -LiteralPath $versionedInstaller
+          $verified = Get-Item -LiteralPath $installer
           if ($verified.Length -lt 1MB) {
             throw "Versioned installer looks unexpectedly small: $($verified.Length) bytes"
           }
@@ -500,19 +496,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Publish AiAN Studio 1.0.6.1 preview as standalone EXE
-        if: github.ref == 'refs/heads/work/1.0.6.1-stability-and-control'
+      - name: Publish AiAN Studio 1.0.6.2 preview as standalone EXE
+        if: github.ref == 'refs/heads/work/1.0.6.2-lettering-nsfw'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $installer = "apps/electron/release-desktop/ci/AiAN-Studio-1.0.6.1-win-x64.exe"
+          $installer = "apps/electron/release-desktop/ci/AiAN-Studio-1.0.6.2-win-x64.exe"
           if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
-            throw "The standalone AiAN Studio 1.0.6.1 installer is missing."
+            throw "The standalone AiAN Studio 1.0.6.2 installer is missing."
           }
-          $tag = "aian-studio-v1.0.6.1-preview-build-${{ github.run_number }}"
-          $title = "AiAN Studio 1.0.6.1 Preview - Windows x64"
-          $notes = "Preview build for PR #26. This release contains the standalone Windows x64 installer only. Built from commit ${{ github.sha }}."
+          $tag = "aian-studio-v1.0.6.2-preview-build-${{ github.run_number }}"
+          $title = "AiAN Studio 1.0.6.2 Preview - Windows x64"
+          $notes = "Preview build for PR #27. This release contains the standalone Windows x64 installer only. Built from commit ${{ github.sha }}."
           gh release create $tag $installer --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title $title --notes $notes --prerelease
 
       - name: Publish standalone installer as GitHub Release asset
