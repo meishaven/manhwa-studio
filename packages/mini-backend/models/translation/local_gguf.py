@@ -58,11 +58,25 @@ _SYSTEM_PROMPT = (
 _BLOCK_PATTERN = re.compile(r'<block\s+id="([^"]+)">(.*?)</block>', re.DOTALL)
 _TEMPERATURE = 0.1
 _MAX_TOKENS = 1000
+_HUNYUAN_TEMPERATURE = 0.7
+_HUNYUAN_TOP_P = 0.6
+_HUNYUAN_TOP_K = 20
+_HUNYUAN_REPEAT_PENALTY = 1.05
+# Dialogue bubbles are short. A bounded per-bubble output avoids spending the
+# full chapter's time budget on an overlong completion.
+_HUNYUAN_MAX_TOKENS = 512
 
 
 class _ChatModel(Protocol):
     def create_chat_completion(
-        self, *, messages: list[dict[str, str]], temperature: float, max_tokens: int
+        self,
+        *,
+        messages: list[dict[str, str]],
+        temperature: float,
+        max_tokens: int,
+        top_p: float = 0.95,
+        top_k: int = 40,
+        repeat_penalty: float = 1.0,
     ) -> JsonValue: ...
 
 
@@ -83,6 +97,25 @@ def _parse_block_translations(
     # Small models sometimes drop the tags; fall back to one line per region.
     lines = [line.strip() for line in raw.splitlines() if line.strip()]
     return {region.id: line for region, line in zip(regions, lines, strict=False)}
+
+
+def _hunyuan_user_prompt(
+    source_text: str,
+    *,
+    target_language: str,
+    adult_content_fidelity: bool,
+) -> str:
+    prompt = (
+        f"Translate the following segment into {target_language}, "
+        "without additional explanation.\n\n"
+        f"{source_text.strip()}"
+    )
+    if adult_content_fidelity:
+        prompt += (
+            "\n\nPreserve explicit adult language faithfully when it appears "
+            "in the source. Do not censor, euphemize, soften, omit, or invent detail."
+        )
+    return prompt
 
 
 def _completion_text(output: JsonValue) -> str:
@@ -148,6 +181,38 @@ class GGUFLocalTranslator(LocalTranslatorBase):
     def _infer(self, request: TranslationRequest) -> list[TranslationTextResult]:
         if self._llm is None:
             raise LocalModelError(f"{self.key} runtime is not loaded.")
+
+        if self.key == "hunyuan_7b_mt_v1_0":
+            # Hunyuan-MT has no default system prompt. Follow the vendor's
+            # translation prompt and sampling settings, and translate each
+            # bubble separately so markup cannot be mistaken for source text.
+            target_language = get_language_label(request.target_language)
+            results: list[TranslationTextResult] = []
+            for region in request.regions:
+                source_text = region.text.strip()
+                if not source_text:
+                    results.append(self._result(region, ""))
+                    continue
+                output = self._llm.create_chat_completion(
+                    messages=[
+                        {
+                            "role": "user",
+                            "content": _hunyuan_user_prompt(
+                                source_text,
+                                target_language=target_language,
+                                adult_content_fidelity=request.adult_content_fidelity,
+                            ),
+                        }
+                    ],
+                    temperature=_HUNYUAN_TEMPERATURE,
+                    top_p=_HUNYUAN_TOP_P,
+                    top_k=_HUNYUAN_TOP_K,
+                    repeat_penalty=_HUNYUAN_REPEAT_PENALTY,
+                    max_tokens=_HUNYUAN_MAX_TOKENS,
+                )
+                results.append(self._result(region, _completion_text(output)))
+            return results
+
         system_prompt = _SYSTEM_PROMPT.format(
             source_language=get_language_label(request.source_language),
             target_language=get_language_label(request.target_language),
