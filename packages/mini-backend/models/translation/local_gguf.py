@@ -105,17 +105,16 @@ def _hunyuan_user_prompt(
     target_language: str,
     adult_content_fidelity: bool,
 ) -> str:
-    prompt = (
+    instruction = (
         f"Translate the following segment into {target_language}, "
-        "without additional explanation.\n\n"
-        f"{source_text.strip()}"
+        "without additional explanation."
     )
     if adult_content_fidelity:
-        prompt += (
-            "\n\nPreserve explicit adult language faithfully when it appears "
-            "in the source. Do not censor, euphemize, soften, omit, or invent detail."
+        instruction += (
+            " Preserve explicit adult language faithfully when it appears in the source. "
+            "Do not censor, euphemize, soften, omit, or invent detail."
         )
-    return prompt
+    return f"{instruction}\n\n{source_text.strip()}"
 
 
 def _completion_text(output: JsonValue) -> str:
