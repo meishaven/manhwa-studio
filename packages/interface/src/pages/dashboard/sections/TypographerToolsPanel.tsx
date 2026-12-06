@@ -337,7 +337,7 @@ export default function TypographerToolsPanel({
 
   const translatedPageRegions = useMemo(
     () => activeImageDetections.filter((region) =>
-      Boolean((region.translatedText ?? region.renderText ?? "").trim()),
+      Boolean((region.translatedText || region.renderText || "").trim()),
     ),
     [activeImageDetections],
   );
