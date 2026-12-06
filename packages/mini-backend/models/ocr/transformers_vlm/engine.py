@@ -122,7 +122,9 @@ VLM_PROFILES: Final[Mapping[str, VlmProfile]] = {
     ),
     "paddleocr_vl_1_5": VlmProfile(
         prompt=lambda _: "OCR:",
-        trust_remote_code=True,
+        # Transformers 5.2+ ships the native PaddleOCR-VL config/model/processor.
+        # Avoid the upstream custom config, which lacks rope_parameters on newer runtimes.
+        trust_remote_code=False,
     ),
 }
 _DEFAULT_PROFILE: Final = VlmProfile(prompt=_generic_prompt)
