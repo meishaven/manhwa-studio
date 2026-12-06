@@ -56,7 +56,7 @@ interface TranslatorToolsPanelProps {
   translatorSfxAdditionalInstructions: string;
   setTranslatorSfxAdditionalInstructions: (v: string) => void;
   showLlmSettingsPanel: boolean;
-  llmSettings: { extra_context: string; translation_notes_enabled: boolean; image_input_enabled: boolean; temperature: number; top_p: number; max_tokens: number };
+  llmSettings: { extra_context: string; translation_notes_enabled: boolean; image_input_enabled: boolean; adult_content_fidelity: boolean; temperature: number; top_p: number; max_tokens: number };
   setLlmSettings: (updater: (prev: any) => any) => void;
   clampLlmRequestSettings: (next: any) => any;
   translatorTextImportRef: React.RefObject<HTMLInputElement | null>;
@@ -192,7 +192,9 @@ export default function TranslatorToolsPanel(props: TranslatorToolsPanelProps) {
           <div className="space-y-1.5">
             <Check label={t('dashboard.translator.llm.generateNotes')} checked={llmSettings.translation_notes_enabled} onChange={(v: boolean) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, translation_notes_enabled: v }))} />
             <Check label={t('dashboard.translator.llm.multimodalContext')} checked={llmSettings.image_input_enabled} onChange={(v: boolean) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, image_input_enabled: v }))} />
+            <Check label={t('dashboard.aio.translation.adultContentFidelityToggle')} checked={llmSettings.adult_content_fidelity} onChange={(v: boolean) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, adult_content_fidelity: v }))} />
           </div>
+          <p className="font-mono text-[9px] leading-relaxed text-paper/40">{t('dashboard.aio.translation.adultContentFidelityHint')}</p>
           <div className="space-y-2">
             <KlSlider label={t('dashboard.translator.llm.temperature')} value={llmSettings.temperature} min={0} max={2} step={0.05} onChange={(v: number) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, temperature: v }))} resetVal={0.2} />
             <KlSlider label={t('dashboard.translator.llm.topP')} value={llmSettings.top_p} min={0} max={1} step={0.01} onChange={(v: number) => setLlmSettings((prev) => clampLlmRequestSettings({ ...prev, top_p: v }))} resetVal={0.95} />
