@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   applySourceFontPrediction,
   contrastPaletteForBackground,
+  letteringPaletteForBackground,
   rgbToHex,
 } from "./sourceStyle";
 import type { RenderTextStyle } from "./renderStyle";
@@ -121,6 +122,22 @@ describe("source lettering style", () => {
   it("uses the strongest black-or-white contrast on mid-tone backgrounds", () => {
     expect(contrastPaletteForBackground([128, 128, 128]).fill).toBe("#17131a");
     expect(contrastPaletteForBackground([96, 96, 96]).fill).toBe("#ffffff");
+  });
+
+  it("builds a readable hue-matched gradient finish for light and dark bubbles", () => {
+    const light = letteringPaletteForBackground([247, 190, 208]);
+    expect(light.gradientEnabled).toBe(true);
+    expect(light.fillCssValue).toContain("linear-gradient(180deg");
+    expect(light.gradientStartColor).toContain("hsl(");
+    expect(light.outlineOpacity).toBe(1);
+    expect(light.outlineWidth).toBeGreaterThan(2);
+    expect(light.shadowEnabled).toBe(true);
+
+    const dark = letteringPaletteForBackground([24, 35, 58]);
+    expect(dark.gradientEnabled).toBe(true);
+    expect(dark.fillCssValue).toContain("linear-gradient(180deg");
+    expect(dark.outlineColor).toContain("hsl(");
+    expect(dark.shadowEnabled).toBe(true);
   });
 
   it("normalizes RGB values to hex safely", () => {
