@@ -22,7 +22,7 @@ import { EMPTY_SELECTED_REGION_IDS } from '../../../utils/dashboardRenderUtils';
 import { getApiConfig } from '../../../config/api';
 import { desktopBridge } from '@/lib/desktop-bridge';
 import { localApiSessionHeader, desktopCommandChannels } from '@shared/desktop-api';
-import { applySourceFontPrediction, contrastPaletteForBackground } from '../../../typography/sourceStyle';
+import { applySourceFontPrediction, contrastPaletteForBackground, letteringPaletteForBackground } from '../../../typography/sourceStyle';
 import type { SourceFontStylePrediction } from '../../../typography/sourceStyle';
 
 type AioRegionEditingApi = ReturnType<typeof useAioRegionEditing>;
@@ -294,6 +294,87 @@ export default function TypographerToolsPanel({
     }
   }, [activeImage, activeSelectedRegion, setTonedStatus, updateSelectedRegionStyle]);
 
+  const handleMatchBubblePalette = useCallback(async () => {
+    if (!activeImage || !activeSelectedRegion) return;
+    try {
+      const [x1, y1, x2, y2] = activeSelectedRegion.bbox;
+      const left = Math.max(0, Math.floor(Math.min(x1, x2)));
+      const top = Math.max(0, Math.floor(Math.min(y1, y2)));
+      const right = Math.max(left + 1, Math.ceil(Math.max(x1, x2)));
+      const bottom = Math.max(top + 1, Math.ceil(Math.max(y1, y2)));
+      const bitmap = await createImageBitmap(await activeImage.file.toBlob());
+      try {
+        const sample = document.createElement("canvas");
+        sample.width = 32;
+        sample.height = 32;
+        const context = sample.getContext("2d", { willReadFrequently: true });
+        if (!context) throw new Error("Could not read the bubble background.");
+        context.drawImage(bitmap, left, top, right - left, bottom - top, 0, 0, 32, 32);
+        const pixels = context.getImageData(0, 0, 32, 32).data;
+        const channels: number[][] = [[], [], []];
+        for (let y = 0; y < 32; y += 1) {
+          for (let x = 0; x < 32; x += 1) {
+            if (x > 5 && x < 26 && y > 5 && y < 26) continue;
+            const index = (y * 32 + x) * 4;
+            if (pixels[index + 3] < 96) continue;
+            channels[0].push(pixels[index]);
+            channels[1].push(pixels[index + 1]);
+            channels[2].push(pixels[index + 2]);
+          }
+        }
+        const average = channels.map((values) => values.length
+          ? values.reduce((sum, value) => sum + value, 0) / values.length
+          : 128) as [number, number, number];
+        updateSelectedRegionStyle(letteringPaletteForBackground(average));
+        setTonedStatus("Letter fill, gradient, outline and soft shadow adapted to the bubble palette.", "success");
+      } finally {
+        bitmap.close();
+      }
+    } catch (error) {
+      setTonedStatus(error instanceof Error ? error.message : "Could not match the bubble palette.", "error");
+    }
+  }, [activeImage, activeSelectedRegion, setTonedStatus, updateSelectedRegionStyle]);
+
+  const translatedPageRegions = useMemo(
+    () => activeImageDetections.filter((region) =>
+      Boolean((region.translatedText || region.renderText || "").trim()),
+    ),
+    [activeImageDetections],
+  );
+  const resolvePageRegionStyle = useCallback((region: (typeof activeImageDetections)[number]) => {
+    if (region.renderStyle) return region.renderStyle;
+    const mode = resolveRenderTextMode({
+      renderMode: region.renderMode ?? "auto",
+      detectedRenderMode: region.detectedRenderMode ?? "text_bubble",
+    });
+    return resolveTypographyPresetForMode(mode, typographyPresetState)?.style ?? null;
+  }, [typographyPresetState]);
+  const allTextUppercase = translatedPageRegions.length > 0 && translatedPageRegions.every((region) =>
+    resolvePageRegionStyle(region)?.uppercase === true,
+  );
+  const handleSetAllTextUppercase = useCallback((uppercase: boolean) => {
+    if (!activeImage || translatedPageRegions.length === 0) return;
+    const editableRegions = translatedPageRegions.filter((region) =>
+      !region.locked && !region.lockedFields?.style,
+    );
+    if (editableRegions.length === 0) {
+      setTonedStatus("All translated bubbles on this page have their lettering style locked.", "warning");
+      return;
+    }
+    const translatedIds = new Set(editableRegions.map((region) => region.id));
+    const nextRegions = activeImageDetections.map((region) => {
+      if (!translatedIds.has(region.id)) return region;
+      const baseStyle = resolvePageRegionStyle(region);
+      return baseStyle ? { ...region, renderStyle: { ...baseStyle, uppercase } } : region;
+    });
+    updateAioRegionsForImage(activeImage.id, nextRegions, activeSelectedRegion?.id ?? null);
+    const lockedCount = translatedPageRegions.length - editableRegions.length;
+    setTonedStatus(
+      `${uppercase ? "Uppercase applied" : "Original letter casing restored"} to ${editableRegions.length} translated bubbles${lockedCount ? `; skipped ${lockedCount} locked` : ""}.`,
+      lockedCount ? "warning" : "success",
+    );
+  }, [activeImage, activeImageDetections, activeSelectedRegion?.id, resolvePageRegionStyle, setTonedStatus, translatedPageRegions, updateAioRegionsForImage]);
+
   const handleRefreshInstalledFonts = useCallback(async () => {
     if (!loadRenderFontCatalog) {
       setTonedStatus("Font catalog refresh is unavailable in this panel.", "warning");
@@ -476,6 +557,9 @@ export default function TypographerToolsPanel({
       onMatchSourceStyle={() => void handleMatchSourceStyle()}
       matchingSourceStyle={matchingSourceStyle}
       onAutoContrast={() => void handleAutoContrast()}
+      onMatchBubblePalette={() => void handleMatchBubblePalette()}
+      allTextUppercase={allTextUppercase}
+      onSetAllTextUppercase={translatedPageRegions.length > 0 ? handleSetAllTextUppercase : undefined}
       onInstallRecommendedFontPack={() => void handleInstallRecommendedFontPack()}
       onRefreshFonts={() => void handleRefreshInstalledFonts()}
       fontPackInstalling={fontPackInstalling}

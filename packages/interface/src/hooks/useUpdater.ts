@@ -17,8 +17,9 @@ import type {
 const GITHUB_OWNER = "meishaven";
 const GITHUB_REPO = "manhwa-studio";
 
-const BETA_TAG_PATTERN = /^aian-studio-v\d+\.\d+\.\d+-beta\.\d+(?:-build-\d+)?$/i;
-const STABLE_TAG_PATTERN = /^aian-studio-v\d+\.\d+\.\d+(?:-build-\d+)?$/i;
+const APP_VERSION_PATTERN = String.raw`\d+\.\d+\.\d+(?:\.\d+)?`;
+const BETA_TAG_PATTERN = new RegExp(`^aian-studio-v${APP_VERSION_PATTERN}-beta\\.\\d+(?:-build-\\d+)?$`, "i");
+const STABLE_TAG_PATTERN = new RegExp(`^aian-studio-v${APP_VERSION_PATTERN}(?:-build-\\d+)?$`, "i");
 
 const UPDATER_BRIDGE_UNAVAILABLE = "Installer updater bridge is unavailable.";
 
@@ -127,7 +128,7 @@ const normalizeVersion = (value: string | null | undefined): string => {
   const trimmed = value.trim();
   // AiAN release tags include a build suffix, e.g.
   // aian-studio-v1.0.1-build-41. Compare the app version, not the build label.
-  const taggedVersion = trimmed.match(/(?:^|-)v?(\d+\.\d+\.\d+(?:-beta\.\d+)?)(?:-build-\d+)?$/i);
+  const taggedVersion = trimmed.match(/(?:^|-)v?(\d+\.\d+\.\d+(?:\.\d+)?(?:-beta\.\d+)?)(?:-build-\d+)?$/i);
   return taggedVersion?.[1] ?? trimmed.replace(/^v/i, "");
 };
 
@@ -200,7 +201,7 @@ export const compareVersions = (a: string, b: string): number => {
   const left = parseVersion(normalizeVersion(a));
   const right = parseVersion(normalizeVersion(b));
 
-  for (let index = 0; index < 3; index += 1) {
+  for (let index = 0; index < Math.max(left.numbers.length, right.numbers.length); index += 1) {
     const leftValue = left.numbers[index] ?? 0;
     const rightValue = right.numbers[index] ?? 0;
     if (leftValue > rightValue) {

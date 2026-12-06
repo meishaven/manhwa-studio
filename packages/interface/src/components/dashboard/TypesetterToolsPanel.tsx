@@ -43,6 +43,9 @@ interface TypesetterToolsPanelProps {
   onMatchSourceStyle?: () => void;
   matchingSourceStyle?: boolean;
   onAutoContrast?: () => void;
+  onMatchBubblePalette?: () => void;
+  allTextUppercase?: boolean;
+  onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
   fontPackInstalling?: boolean;

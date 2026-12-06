@@ -600,6 +600,29 @@ describe("useUpdater", () => {
     expect(compareVersions("aian-studio-v1.0.0-build-40", "1.0.1")).toBeLessThan(0);
   });
 
+  it("compares four-part AiAN versions as a real fourth version component", () => {
+    expect(compareVersions("1.0.6.2", "1.0.6.1")).toBeGreaterThan(0);
+    expect(compareVersions("1.0.6.3", "1.0.6.2")).toBeGreaterThan(0);
+    expect(compareVersions("1.0.6.2", "1.0.6")).toBeGreaterThan(0);
+    expect(compareVersions("aian-studio-v1.0.6.2-build-42", "1.0.6.1")).toBeGreaterThan(0);
+  });
+
+  it("offers a newer four-part stable release over an older four-part install", async () => {
+    getAppVersionMock.mockReturnValue("1.0.6.2");
+    fetchReleaseMock.mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        ...LATEST_RELEASE,
+        tag_name: "aian-studio-v1.0.6.3-build-43",
+        name: "AiAN Studio 1.0.6.3",
+      }),
+    });
+
+    const result = await checkForUpdate();
+    expect(result.current.api.status).toBe("available");
+    expect(result.current.api.newVersion).toBe("1.0.6.3");
+  });
+
   it("ranks beta.10 above beta.9 with numeric prerelease identifiers", () => {
     expect(compareVersions("1.3.2-beta.10", "1.3.2-beta.9")).toBeGreaterThan(0);
   });
