@@ -64,6 +64,8 @@ jobs:
 
       - name: Build AiAN Studio application
         working-directory: apps/electron
+        env:
+          AIAN_APP_VERSION_OVERRIDE: "1.0.6.2"
         run: bun run build:app
 
       - name: Prepare direct NSIS 3.12 executable
