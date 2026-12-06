@@ -17,6 +17,15 @@ export function readShellVersion(shellUrl, manifestName = "package.json") {
   return version;
 }
 
-export function appVersionDefine(shellUrl, manifestName = "package.json") {
-  return { [APP_VERSION_DEFINE_KEY]: JSON.stringify(readShellVersion(shellUrl, manifestName)) };
+export function appVersionDefine(
+  shellUrl,
+  manifestName = "package.json",
+  versionOverride = process.env.AIAN_APP_VERSION_OVERRIDE,
+) {
+  const override = typeof versionOverride === "string" ? versionOverride.trim() : "";
+  const version = override || readShellVersion(shellUrl, manifestName);
+  if (!version || /\\s/.test(version)) {
+    throw new Error("AIAN_APP_VERSION_OVERRIDE must be a non-empty version string without whitespace.");
+  }
+  return { [APP_VERSION_DEFINE_KEY]: JSON.stringify(version) };
 }
