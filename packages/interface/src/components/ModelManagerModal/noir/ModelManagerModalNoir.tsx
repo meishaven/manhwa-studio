@@ -394,14 +394,14 @@ export const ModelManagerModalNoir = ({
             {/* ═══ LOCAL HARDWARE PROFILE ═══ */}
             <section
               aria-label={t('modelHardware.title')}
-              className={`mx-5 border border-paper/10 bg-ink/55 transition-[margin,padding] sm:mx-6 ${
-                hardwarePanelExpanded ? 'mt-4 p-4' : 'mt-2 px-3 py-2'
-              }`}
+              className={hardwarePanelExpanded
+                ? 'mx-5 mt-4 border border-paper/10 bg-ink/55 p-4 sm:mx-6'
+                : 'mx-5 mt-1 flex justify-end sm:mx-6'}
             >
-              <div className={`flex items-center justify-between ${
-                hardwarePanelExpanded ? 'flex-wrap gap-3' : 'gap-2'
-              }`}>
-                <div className="flex min-w-0 items-center gap-2">
+              <div className={hardwarePanelExpanded
+                ? 'flex items-center justify-between flex-wrap gap-3'
+                : 'flex justify-end'}>
+                <div className={hardwarePanelExpanded ? 'flex min-w-0 items-center gap-2' : 'hidden'}>
                   <span className={`flex shrink-0 items-center justify-center border border-mint/30 bg-mint/10 text-mint ${hardwarePanelExpanded ? "h-8 w-8" : "h-6 w-6"}`}>
                     <Cpu size={hardwarePanelExpanded ? 15 : 12} />
                   </span>
@@ -424,12 +424,17 @@ export const ModelManagerModalNoir = ({
                     onClick={() => setHardwarePanelExpanded((value) => !value)}
                     aria-expanded={hardwarePanelExpanded}
                     aria-label={t(hardwarePanelExpanded ? 'modelHardware.hideDetails' : 'modelHardware.showDetails')}
-                    className="inline-flex items-center gap-1 border border-paper/15 px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-wider text-paper/65 transition-colors hover:border-mint/40 hover:text-paper"
+                    title={t(hardwarePanelExpanded ? 'modelHardware.hideDetails' : 'modelHardware.showDetails')}
+                    className={hardwarePanelExpanded
+                      ? 'inline-flex items-center gap-1 border border-paper/15 px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-wider text-paper/65 transition-colors hover:border-mint/40 hover:text-paper'
+                      : 'inline-flex h-6 w-6 items-center justify-center border border-paper/15 text-paper/65 transition-colors hover:border-mint/40 hover:text-paper'}
                   >
-                    {t(hardwarePanelExpanded ? 'modelHardware.hideDetails' : 'modelHardware.showDetails')}
+                    {hardwarePanelExpanded
+                      ? t('modelHardware.hideDetails')
+                      : <span className="sr-only">{t('modelHardware.showDetails')}</span>}
                     {hardwarePanelExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
                   </button>
-                  <button
+                  {hardwarePanelExpanded && (<button
                     type="button"
                     onClick={() => void refreshHardware()}
                     disabled={hardwareLoading}
@@ -437,7 +442,7 @@ export const ModelManagerModalNoir = ({
                   >
                     <RefreshCw size={11} className={hardwareLoading ? 'animate-spin' : ''} />
                     {t(hardwareLoading ? 'modelHardware.status.refreshing' : 'modelHardware.refresh')}
-                  </button>
+                  </button>)}
                 </div>
               </div>
 
