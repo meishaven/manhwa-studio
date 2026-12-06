@@ -27,6 +27,18 @@ test("the define value is a quoted literal, not the bare version", () => {
   assert.equal(JSON.parse(injected), shellPackageJson.version);
 });
 
+test("an explicit preview version override is injected without changing package semver", () => {
+  const prior = process.env.AIAN_APP_VERSION_OVERRIDE;
+  process.env.AIAN_APP_VERSION_OVERRIDE = "1.0.6.2";
+  try {
+    const injected = appVersionDefine(new URL("../", import.meta.url).href)[APP_VERSION_DEFINE_KEY];
+    assert.equal(JSON.parse(injected), "1.0.6.2");
+  } finally {
+    if (prior === undefined) delete process.env.AIAN_APP_VERSION_OVERRIDE;
+    else process.env.AIAN_APP_VERSION_OVERRIDE = prior;
+  }
+});
+
 test("a shell manifest without a version fails the build instead of injecting a placeholder", () => {
   const dir = mkdtempSync(join(tmpdir(), "koma-shell-version-"));
 
