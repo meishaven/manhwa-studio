@@ -458,15 +458,23 @@ jobs:
           Write-Host "Verified shortcuts:"
           $matchingShortcuts | ForEach-Object { Write-Host $_ }
 
-      - name: Verify standalone AiAN Studio 1.0.6.2 installer name
+      - name: Label standalone installer as AiAN Studio 1.0.6.2
         if: github.ref == 'refs/heads/work/1.0.6.2-lettering-nsfw'
         shell: pwsh
         run: |
-          $installer = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6.2-win-x64.exe"
+          # electron-builder uses the package's valid SemVer version (1.0.6)
+          # for the artifactName. Keep the four-part 1.0.6.2 build version
+          # in installer metadata and rename the standalone preview artifact.
+          $installer = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6-win-x64.exe"
           if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
-            throw "Expected 1.0.6.2 Windows installer is missing: $installer"
+            throw "Expected base Windows installer is missing: $installer"
           }
-          $verified = Get-Item -LiteralPath $installer
+          $versionedInstaller = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6.2-win-x64.exe"
+          if (Test-Path -LiteralPath $versionedInstaller) {
+            Remove-Item -LiteralPath $versionedInstaller -Force
+          }
+          Move-Item -LiteralPath $installer -Destination $versionedInstaller
+          $verified = Get-Item -LiteralPath $versionedInstaller
           if ($verified.Length -lt 1MB) {
             throw "Versioned installer looks unexpectedly small: $($verified.Length) bytes"
           }
