@@ -346,16 +346,24 @@ export default function TypographerToolsPanel({
   );
   const handleSetAllTextUppercase = useCallback((uppercase: boolean) => {
     if (!activeImage || translatedPageRegions.length === 0) return;
-    const translatedIds = new Set(translatedPageRegions.map((region) => region.id));
+    const editableRegions = translatedPageRegions.filter((region) =>
+      !region.locked && !region.lockedFields?.style,
+    );
+    if (editableRegions.length === 0) {
+      setTonedStatus("All translated bubbles on this page have their lettering style locked.", "warning");
+      return;
+    }
+    const translatedIds = new Set(editableRegions.map((region) => region.id));
     const nextRegions = activeImageDetections.map((region) => {
       if (!translatedIds.has(region.id)) return region;
       const baseStyle = region.renderStyle ?? activeTypographerPreset?.style;
       return baseStyle ? { ...region, renderStyle: { ...baseStyle, uppercase } } : region;
     });
     updateAioRegionsForImage(activeImage.id, nextRegions, activeSelectedRegion?.id ?? null);
+    const lockedCount = translatedPageRegions.length - editableRegions.length;
     setTonedStatus(
-      uppercase ? "All translated bubbles on this page are now uppercase." : "Original letter casing restored for this page.",
-      "success",
+      `${uppercase ? "Uppercase applied" : "Original letter casing restored"} to ${editableRegions.length} translated bubbles${lockedCount ? `; skipped ${lockedCount} locked` : ""}.`,
+      lockedCount ? "warning" : "success",
     );
   }, [activeImage, activeImageDetections, activeSelectedRegion?.id, activeTypographerPreset?.style, setTonedStatus, translatedPageRegions, updateAioRegionsForImage]);
 
@@ -543,7 +551,7 @@ export default function TypographerToolsPanel({
       onAutoContrast={() => void handleAutoContrast()}
       onMatchBubblePalette={() => void handleMatchBubblePalette()}
       allTextUppercase={allTextUppercase}
-      onSetAllTextUppercase={handleSetAllTextUppercase}
+      onSetAllTextUppercase={translatedPageRegions.length > 0 ? handleSetAllTextUppercase : undefined}
       onInstallRecommendedFontPack={() => void handleInstallRecommendedFontPack()}
       onRefreshFonts={() => void handleRefreshInstalledFonts()}
       fontPackInstalling={fontPackInstalling}
