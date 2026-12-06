@@ -201,9 +201,12 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className={btnGhost} aria-pressed={activeStyle.uppercase}
                 onClick={() => props.onUpdateActiveStyle?.({ uppercase: !activeStyle.uppercase })}>ALL CAPS</button>
-              <Check label="Uppercase all translated bubbles on this page"
-                checked={props.allTextUppercase ?? false}
-                onChange={(value: boolean) => props.onSetAllTextUppercase?.(value)} />
+              <label className={`${inputCls} flex items-center gap-2 text-[10px]`}>
+                <input type="checkbox" checked={props.allTextUppercase ?? false}
+                  disabled={!props.onSetAllTextUppercase}
+                  onChange={(event) => props.onSetAllTextUppercase?.(event.target.checked)} />
+                <span>Uppercase all translated bubbles on this page</span>
+              </label>
             </div>
             <label className="block space-y-1 font-mono text-[9px] uppercase tracking-wider text-paper/45">
               <span className="flex justify-between"><span>Font size</span><strong>{Math.round(activeStyle.fontSize)} px</strong></span>
