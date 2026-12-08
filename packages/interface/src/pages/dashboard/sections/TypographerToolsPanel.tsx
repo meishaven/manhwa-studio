@@ -132,6 +132,8 @@ interface TypographerToolsPanelProps {
   retranslateTranslatorRegions: TranslatorRetranslateApi;
   updateAioRegionsForImage: AioSnapshotSyncApi['updateAioRegionsForImage'];
   loadRenderFontCatalog?: RenderFontCatalogApi['loadRenderFontCatalog'];
+  handleRenderFontImport?: RenderFontCatalogApi['handleRenderFontImport'];
+  fontCatalogImporting?: boolean;
 }
 
 /**
@@ -163,6 +165,8 @@ export default function TypographerToolsPanel({
   retranslateTranslatorRegions,
   updateAioRegionsForImage,
   loadRenderFontCatalog,
+  handleRenderFontImport,
+  fontCatalogImporting = false,
 }: TypographerToolsPanelProps) {
   const images = useImageCollectionStore((s) => s.images);
   const activeId = useImageCollectionStore((s) => s.activeId);
@@ -718,6 +722,8 @@ export default function TypographerToolsPanel({
       onSetAllTextUppercase={translatedPageRegions.length > 0 ? handleSetAllTextUppercase : undefined}
       onInstallRecommendedFontPack={() => void handleInstallRecommendedFontPack()}
       onRefreshFonts={() => void handleRefreshInstalledFonts()}
+      onImportFont={handleRenderFontImport}
+      fontImporting={fontCatalogImporting}
       fontPackInstalling={fontPackInstalling}
       regionsCount={activeImageDetections.length}
       session={activeTypographerSession}
