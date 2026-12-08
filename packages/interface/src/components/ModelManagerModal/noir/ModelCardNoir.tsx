@@ -52,11 +52,14 @@ interface ModelCardProps {
   onCancel: (modelId: string) => Promise<void>;
   onSelect?: (modelId: string) => void;
   onTest?: (modelId: string) => Promise<{ ok: boolean; message: string }>;
+  isFavorite?: boolean;
+  onToggleFavorite?: (modelId: string) => void;
 }
 
 export const ModelCardNoir = ({
   entry, focused = false, selected = false, selectable = true,
   onInstall, onUpdate, onUninstall, onRetry, onCancel, onSelect, onTest,
+  isFavorite = false, onToggleFavorite,
 }: ModelCardProps) => {
   const { t } = useI18n();
   const { model } = entry;
@@ -211,6 +214,16 @@ export const ModelCardNoir = ({
             </span>
           </p>
         </div>
+        <button
+          type="button"
+          className={btnGhost + " shrink-0"}
+          aria-pressed={isFavorite}
+          aria-label={isFavorite ? `Unpin ${model.name}` : `Pin ${model.name}`}
+          title={isFavorite ? "Unpin model" : "Pin model to top"}
+          onClick={() => onToggleFavorite?.(model.id)}
+        >
+          <Star size={13} fill={isFavorite ? "currentColor" : "none"} />
+        </button>
       </header>
 
       <p className="line-clamp-2 text-xs leading-relaxed text-paper/55">
