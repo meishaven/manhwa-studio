@@ -55,6 +55,7 @@ function Harness({
       onConvertShape={vi.fn()}
       onToggleRegionLock={onToggleRegionLock}
       onRemoveRegion={vi.fn()}
+      onMove={vi.fn()}
     />
   );
 }
