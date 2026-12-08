@@ -439,7 +439,7 @@ export default function TypographerToolsPanel({
       const nextRegions = activeImageDetections.map((region) => {
         const prediction = predictions.get(region.id);
         if (!prediction || region.locked || region.lockedFields?.style) return region;
-        const baseStyle = region.renderStyle ?? activeTypographerPreset?.style;
+        const baseStyle = resolvePageRegionStyle(region);
         if (!baseStyle) return region;
         applied += 1;
         return {
@@ -449,7 +449,7 @@ export default function TypographerToolsPanel({
       });
       if (applied > 0) {
         updateAioRegionsForImage(activeImage.id, nextRegions, activeSelectedRegionId);
-        setTonedStatus(`Source lettering suggestions applied to ${applied} translated bubble(s). Review font matches where needed.`, "success");
+        setTonedStatus(`Korean lettering fill, outline, weight and glow matched on ${applied} translated bubble(s). Review font matches where needed.`, "success");
       } else {
         setTonedStatus("No editable translated bubbles were matched. Locked styles were left unchanged.", "warning");
       }
@@ -462,7 +462,7 @@ export default function TypographerToolsPanel({
     activeImage,
     activeImageDetections,
     activeSelectedRegionId,
-    activeTypographerPreset?.style,
+    resolvePageRegionStyle,
     availableRenderFonts,
     setTonedStatus,
     updateAioRegionsForImage,
