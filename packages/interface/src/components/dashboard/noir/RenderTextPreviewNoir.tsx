@@ -886,6 +886,7 @@ const RenderTextPreviewNoir = ({
                 onConvertShape={handleContextConvertShape}
                 onToggleRegionLock={toggleRegionLockField}
                 onRemoveRegion={handleContextRemoveRegion}
+                onMove={(x, y) => setContextMenu((current) => current ? { ...current, x, y } : current)}
               />
               <RegionPickerMount picker={regionPicker} image={image} onSelectRegion={onSelectRegion} onClose={closeRegionPicker} />
 
