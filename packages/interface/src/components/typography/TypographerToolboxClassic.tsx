@@ -339,13 +339,13 @@ export const TypographerToolboxClassic = ({
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className="koma-btn koma-btn--ghost" disabled={!onMatchSourceStyle || matchingSourceStyle}
-                onClick={onMatchSourceStyle}>{matchingSourceStyle ? "Matching…" : "Match Page Styles"}</button>
+                onClick={onMatchSourceStyle}>{matchingSourceStyle ? "Matching…" : "Match Korean Lettering"}</button>
               <button type="button" className="koma-btn koma-btn--ghost" disabled={!onAutoContrast}
                 onClick={onAutoContrast}>Auto Contrast</button>
               <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onMatchBubblePalette}
-                onClick={onMatchBubblePalette}>Match Bubble Palette</button>
+                onClick={onMatchBubblePalette}>Match Bubble Background</button>
             </div>
-            <p className="koma-tools-hint">Style matching analyzes the current page's translated bubbles and applies the closest installed source font, weight, color and outline to each overlay. It downloads an optional 145 MB model on first use; the hosted weight mirror has no explicit license metadata, so this is experimental.</p>
+            <p className="koma-tools-hint">Match Korean Lettering analyzes the source text and applies its closest installed font, weight, fill, outline and soft glow to each translated overlay. It downloads an optional 145 MB model only when you click it; your other page styles remain unchanged.</p>
           </div>
         ) : (
           <p className="koma-tools-hint">Select a translated bubble in the preview to edit its lettering style.</p>
