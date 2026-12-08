@@ -55,6 +55,7 @@ function Harness({
       onConvertShape={vi.fn()}
       onToggleRegionLock={onToggleRegionLock}
       onRemoveRegion={vi.fn()}
+      onMove={vi.fn()}
     />
   );
 }
@@ -80,6 +81,51 @@ describe('noir region context menu', () => {
     // Portaled to <body>: the clipped menu root is no longer an ancestor.
     expect(picker?.closest('.panel-cut.absolute')).toBeNull();
     expect(picker?.className).toContain('fixed');
+  });
+
+  it('moves the popup when its drag handle is dragged', async () => {
+    const onMove = vi.fn();
+    const user = userEvent.setup();
+    const view = render(
+      <I18nProvider>
+        <RenderTextPreviewContextMenuNoir
+          contextMenu={{ regionId: 'r1', x: 24, y: 24 }}
+          targetRegion={{ id: 'r1', renderText: 'hello' } as never}
+          editable
+          contextSubmenu={null}
+          presetSearch=""
+          presetFolderFilter={null}
+          availableTypographyPresets={[]}
+          availableTypographyFolders={[]}
+          filteredTypographyPresets={[]}
+          groupedTypographyPresets={[]}
+          typographyFolderNameById={new Map()}
+          canApplyPreset
+          canConvertShape
+          onContextSubmenuChange={vi.fn()}
+          onPresetSearchChange={vi.fn()}
+          onPresetFolderFilterChange={vi.fn()}
+          onCopyRecognized={vi.fn()}
+          onCopyTranslated={vi.fn()}
+          onEditRendered={vi.fn()}
+          onApplyPresetById={vi.fn()}
+          onConvertShape={vi.fn()}
+          onToggleRegionLock={vi.fn()}
+          onRemoveRegion={vi.fn()}
+          onMove={onMove}
+        />
+      </I18nProvider>,
+    );
+
+    const handle = view.container.querySelector('[title="Drag to move this menu"]');
+    expect(handle).not.toBeNull();
+    if (!handle) return;
+    await user.pointer([
+      { keys: '[MouseLeft>]', target: handle, coords: { clientX: 30, clientY: 30 } },
+      { target: handle, coords: { clientX: 65, clientY: 80 } },
+      { keys: '[/MouseLeft]', target: handle, coords: { clientX: 65, clientY: 80 } },
+    ]);
+    expect(onMove).toHaveBeenCalled();
   });
 
   it('lists the three region lock fields and dispatches their toggles', async () => {
