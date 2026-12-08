@@ -122,6 +122,13 @@ const RenderTextPreviewContextMenuNoir = ({
   // The menu root is clipped by its panel-cut shape, so the preset submenu is
   // portaled to <body> and anchored to the row it hangs off.
   const presetRowRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef<{
+    pointerId: number;
+    startClientX: number;
+    startClientY: number;
+    startX: number;
+    startY: number;
+  } | null>(null);
   const [presetPanelPos, setPresetPanelPos] = useState<{
     left: number;
     top: number;
@@ -154,13 +161,6 @@ const RenderTextPreviewContextMenuNoir = ({
 
   if (!contextMenu || !targetRegion) return null;
 
-  const dragRef = useRef<{
-    pointerId: number;
-    startClientX: number;
-    startClientY: number;
-    startX: number;
-    startY: number;
-  } | null>(null);
   const handleDragStart = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
     event.preventDefault();
