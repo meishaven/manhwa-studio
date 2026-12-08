@@ -48,6 +48,9 @@ interface TypesetterToolsPanelProps {
   onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
+  onImportFont?: (event: React.ChangeEvent<HTMLInputElement>, familyOverride?: string) => Promise<void>;
+  fontImporting?: boolean;
+  fontImportError?: string | null;
   fontPackInstalling?: boolean;
 }
 
