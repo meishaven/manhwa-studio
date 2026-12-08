@@ -85,13 +85,6 @@ const RenderTextPreviewContextMenu = ({
     key: string,
     vars?: Record<string, string | number | null | undefined>,
   ) => string;
-
-  if (!contextMenu || !targetRegion) return null;
-
-  const hasOcr = (targetRegion.recognizedText ?? '').trim().length > 0;
-  const hasTl = (targetRegion.translatedText ?? '').trim().length > 0;
-
-  const regionLockFields: RegionLockField[] = ['geometry', 'text', 'style'];
   const dragRef = useRef<{
     pointerId: number;
     startClientX: number;
@@ -99,6 +92,13 @@ const RenderTextPreviewContextMenu = ({
     startX: number;
     startY: number;
   } | null>(null);
+
+  if (!contextMenu || !targetRegion) return null;
+
+  const hasOcr = (targetRegion.recognizedText ?? '').trim().length > 0;
+  const hasTl = (targetRegion.translatedText ?? '').trim().length > 0;
+
+  const regionLockFields: RegionLockField[] = ['geometry', 'text', 'style'];
   const handleDragStart = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
     event.preventDefault();
