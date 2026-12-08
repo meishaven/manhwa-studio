@@ -876,6 +876,7 @@ const RenderTextPreviewClassic = ({
                 onConvertShape={handleContextConvertShape}
                 onToggleRegionLock={toggleRegionLockField}
                 onRemoveRegion={handleContextRemoveRegion}
+                onMove={(x, y) => setContextMenu((current) => current ? { ...current, x, y } : current)}
               />
 
               <RegionPickerMount
