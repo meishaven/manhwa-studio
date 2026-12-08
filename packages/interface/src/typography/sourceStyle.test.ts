@@ -71,6 +71,8 @@ describe("source lettering style", () => {
     expect(result.color).toBe("#161718");
     expect(result.outlineColor).toBe("#faf9f8");
     expect(result.outlineWidth).toBe(4.5);
+    expect(result.shadowEnabled).toBe(true);
+    expect(result.shadowColor).toBe("#faf9f8");
     expect(result.fontSize).toBe(72);
     expect(result.rotation).toBe(-3);
   });
