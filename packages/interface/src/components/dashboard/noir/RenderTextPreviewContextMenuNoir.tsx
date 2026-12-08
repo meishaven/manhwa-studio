@@ -11,6 +11,7 @@ import {
   Square,
   Trash2,
   Type,
+  GripHorizontal,
 } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -50,6 +51,7 @@ interface RenderTextPreviewContextMenuNoirProps {
   onConvertShape: (kind: 'auto' | TypographyShapeKind) => void;
   onToggleRegionLock: (field: RegionLockField) => void;
   onRemoveRegion: () => void;
+  onMove: (x: number, y: number) => void;
 }
 
 function CtxItem({ icon: Icon, label, onClick, disabled, danger, title }: {
@@ -109,6 +111,7 @@ const RenderTextPreviewContextMenuNoir = ({
   onConvertShape,
   onToggleRegionLock,
   onRemoveRegion,
+  onMove,
 }: RenderTextPreviewContextMenuNoirProps) => {
   const { t } = useI18n();
   const tLoose = t as (
@@ -118,6 +121,39 @@ const RenderTextPreviewContextMenuNoir = ({
 
   // The menu root is clipped by its panel-cut shape, so the preset submenu is
   // portaled to <body> and anchored to the row it hangs off.
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  const dragRef = useRef<{ pointerId: number; pointerX: number; pointerY: number; menuX: number; menuY: number } | null>(null);
+  const handleDragStart = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0 || !contextMenu) return;
+    event.preventDefault();
+    event.stopPropagation();
+    dragRef.current = {
+      pointerId: event.pointerId,
+      pointerX: event.clientX,
+      pointerY: event.clientY,
+      menuX: contextMenu.x,
+      menuY: contextMenu.y,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const handleDragMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const menu = menuRef.current;
+    const parent = menu?.parentElement;
+    if (!drag || drag.pointerId !== event.pointerId || !menu || !parent) return;
+    const bounds = menu.getBoundingClientRect();
+    onMove(
+      Math.min(Math.max(6, parent.clientWidth - bounds.width - 6), Math.max(6, drag.menuX + event.clientX - drag.pointerX)),
+      Math.min(Math.max(6, parent.clientHeight - bounds.height - 6), Math.max(6, drag.menuY + event.clientY - drag.pointerY)),
+    );
+  };
+  const handleDragEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (dragRef.current?.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
   const presetRowRef = useRef<HTMLDivElement | null>(null);
   const [presetPanelPos, setPresetPanelPos] = useState<{
     left: number;
@@ -157,14 +193,27 @@ const RenderTextPreviewContextMenuNoir = ({
 
   return (
     <div
-      className="glass panel-cut absolute z-50 w-56 border-crimson/30 p-1.5 shadow-hard-crimson"
+      ref={menuRef}
+      className="glass panel-cut absolute z-50 max-h-[min(72vh,560px)] w-56 overflow-y-auto overscroll-contain border-crimson/30 p-1.5 shadow-hard-crimson"
       style={{ left: `${contextMenu.x}px`, top: `${contextMenu.y}px` }}
       onPointerDown={(e) => e.stopPropagation()}
       onContextMenu={(e) => e.preventDefault()}
+      onWheel={(e) => e.stopPropagation()}
       role="menu"
       aria-label={t('dashboard.renderText.regionActions.aria')}
     >
       <div className="halftone-red pointer-events-none absolute inset-0 opacity-15" aria-hidden="true" />
+      <div
+        className="relative z-10 -mx-1.5 mb-1 flex cursor-grab touch-none select-none items-center gap-1 border-b border-paper/10 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-paper/45 active:cursor-grabbing"
+        onPointerDown={handleDragStart}
+        onPointerMove={handleDragMove}
+        onPointerUp={handleDragEnd}
+        onPointerCancel={handleDragEnd}
+        title="Drag to move this menu"
+      >
+        <GripHorizontal size={12} aria-hidden="true" />
+        <span>Drag menu</span>
+      </div>
       <span className="kicker relative mb-1 block px-1.5 !text-[9px]">// {tLoose('renderPreview.textLabel')}</span>
 
       <CtxItem icon={ClipboardCopy} label={t('renderPreview.context.copyRecognized')} onClick={onCopyRecognized} disabled={!hasOcr} />
