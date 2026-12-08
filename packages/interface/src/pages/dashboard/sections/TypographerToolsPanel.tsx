@@ -110,7 +110,7 @@ const sampleKoreanLetterPalette = (
     medianChannel(background.map((sample) => sample[1])),
     medianChannel(background.map((sample) => sample[2])),
   ];
-  return inferSourceLetterPalette(foreground, Array.from({ length: 1 }, () => backgroundMedian));
+  return inferSourceLetterPalette(foreground, background);
 };
 
 
