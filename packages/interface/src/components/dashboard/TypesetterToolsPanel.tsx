@@ -44,10 +44,13 @@ interface TypesetterToolsPanelProps {
   matchingSourceStyle?: boolean;
   onAutoContrast?: () => void;
   onMatchBubblePalette?: () => void;
+  onMatchKoreanLettering?: () => void;
   allTextUppercase?: boolean;
   onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
+  onImportFont?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  fontImporting?: boolean;
   fontPackInstalling?: boolean;
 }
 
