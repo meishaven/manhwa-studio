@@ -34,6 +34,8 @@ export interface ModelCardProps {
   onCancel: (modelId: string) => Promise<void>;
   onSelect?: (modelId: string) => void;
   onTest?: (modelId: string) => Promise<{ ok: boolean; message: string }>;
+  isFavorite?: boolean;
+  onToggleFavorite?: (modelId: string) => void;
 }
 
 const SPEED_CONFIG: Record<string, { label: string; class: string }> = {
@@ -56,6 +58,8 @@ export const ModelCardClassic = ({
   onCancel,
   onSelect,
   onTest,
+  isFavorite = false,
+  onToggleFavorite,
 }: ModelCardProps) => {
   const [testRunning, setTestRunning] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null);
@@ -265,6 +269,16 @@ export const ModelCardClassic = ({
             </span>
           </p>
         </div>
+        <button
+          type="button"
+          className={styles.ghostButton}
+          aria-pressed={isFavorite}
+          aria-label={isFavorite ? `Unpin ${model.name}` : `Pin ${model.name}`}
+          title={isFavorite ? "Unpin model" : "Pin model to top"}
+          onClick={() => onToggleFavorite?.(model.id)}
+        >
+          <Star size={14} fill={isFavorite ? "currentColor" : "none"} />
+        </button>
       </header>
 
       <p className={styles.modelCardDescription}>{t(model.description as any)}</p>
