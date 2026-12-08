@@ -149,15 +149,19 @@ export const useRenderTextPreviewContextMenu = ({
       const node = overlayRef.current;
       if (!node) return;
       const rect = node.getBoundingClientRect();
+      // Keep the full context panel inside the preview viewport. The menu
+      // itself scrolls when it is taller than the available space.
+      const menuMaxWidth = 260;
+      const menuMaxHeight = Math.min(560, Math.floor(rect.height * 0.72));
       const x = clamp(
         event.clientX - rect.left,
         6,
-        Math.max(6, rect.width - 6),
+        Math.max(6, rect.width - menuMaxWidth - 6),
       );
       const y = clamp(
         event.clientY - rect.top,
         6,
-        Math.max(6, rect.height - 6),
+        Math.max(6, rect.height - menuMaxHeight - 6),
       );
       setContextMenu({ regionId: region.id, x, y });
       setContextSubmenu(null);

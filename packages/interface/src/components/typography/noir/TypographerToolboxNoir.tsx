@@ -1,3 +1,4 @@
+import type { ChangeEvent } from "react";
 import { m } from "framer-motion";
 import {
   Circle, Square, SquareDashed, ScanSearch, Copy, Trash2, Save, Library, Paintbrush, RotateCcw,
@@ -66,10 +67,13 @@ interface TypographerToolboxProps {
   matchingSourceStyle?: boolean;
   onAutoContrast?: () => void;
   onMatchBubblePalette?: () => void;
+  onMatchKoreanLettering?: () => void;
   allTextUppercase?: boolean;
   onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
+  onImportFont?: (event: ChangeEvent<HTMLInputElement>) => void;
+  fontImporting?: boolean;
   fontPackInstalling?: boolean;
 }
 
@@ -256,6 +260,8 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
                 onClick={props.onAutoContrast}>Auto Contrast</button>
               <button type="button" className={btnGhost + " w-full"} disabled={!props.onMatchBubblePalette}
                 onClick={props.onMatchBubblePalette}>Match Bubble Palette</button>
+              <button type="button" className={btnGhost + " w-full"} disabled={!props.onMatchKoreanLettering}
+                onClick={props.onMatchKoreanLettering}>Match Korean Letter Colors</button>
             </div>
             <p className="font-mono text-[9px] leading-relaxed text-paper/40">Analyzes translated bubbles on the current page and applies the closest installed source font, weight, fill and outline to each overlay. First use downloads an optional 145 MB model; its hosted weight mirror has no explicit license metadata, so this is experimental.</p>
           </div>
@@ -266,12 +272,23 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
           <button type="button" className={btnGhost + " w-full"} disabled={!props.onInstallRecommendedFontPack || props.fontPackInstalling}
             onClick={props.onInstallRecommendedFontPack}>{props.fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
           <button type="button" className={btnGhost + " w-full"} disabled={!props.onRefreshFonts}
-            onClick={props.onRefreshFonts}>Refresh Installed Fonts (Bobby Jones Soft)</button>
+            onClick={props.onRefreshFonts}>Refresh Installed Fonts</button>
+          <label className={btnGhost + " w-full cursor-pointer text-center"}>
+            {props.fontImporting ? "Importing font…" : "Import Bobby Jones Soft Font File"}
+            <input
+              type="file"
+              accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
+              data-font-family="Bobby Jones Soft"
+              className="sr-only"
+              disabled={!props.onImportFont || props.fontImporting}
+              onChange={props.onImportFont}
+            />
+          </label>
           <p className="mt-2 font-mono text-[9px] leading-relaxed text-paper/40">
             {props.availableFonts?.some((font) => /bobby/i.test(font) && /jones/i.test(font) && /soft/i.test(font))
-              ? "Bobby Jones Soft detected. Select it from Font family above."
-              : "Bobby Jones Soft is not bundled. Install your licensed copy as a Windows system font, then refresh this list."}
-            {" "}AiAN can use the installed family locally, but does not package or redistribute the proprietary font file.{" "}
+              ? "Bobby Jones Soft is available. Select it from Font family above."
+              : "Bobby Jones Soft is not built into AiAN. Import your own licensed .ttf, .otf, .woff or .woff2 file above; it will be stored locally in this app."}
+            {" "}The imported font is stored only in your local AiAN user data and is not included in the installer or shared with other users.{" "}
             <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="text-gold underline">View licence options</a>.
           </p>
         </div>

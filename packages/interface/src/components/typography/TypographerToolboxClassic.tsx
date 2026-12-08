@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import {
   Circle,
   Square,
@@ -81,10 +82,13 @@ interface TypographerToolboxProps {
   matchingSourceStyle?: boolean;
   onAutoContrast?: () => void;
   onMatchBubblePalette?: () => void;
+  onMatchKoreanLettering?: () => void;
   allTextUppercase?: boolean;
   onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
+  onImportFont?: (event: ChangeEvent<HTMLInputElement>) => void;
+  fontImporting?: boolean;
   fontPackInstalling?: boolean;
 }
 
@@ -130,10 +134,13 @@ export const TypographerToolboxClassic = ({
   matchingSourceStyle = false,
   onAutoContrast,
   onMatchBubblePalette,
+  onMatchKoreanLettering,
   allTextUppercase = false,
   onSetAllTextUppercase,
   onInstallRecommendedFontPack,
   onRefreshFonts,
+  onImportFont,
+  fontImporting = false,
   fontPackInstalling = false,
 }: TypographerToolboxProps) => {
   const { t } = useI18n();
@@ -344,6 +351,8 @@ export const TypographerToolboxClassic = ({
                 onClick={onAutoContrast}>Auto Contrast</button>
               <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onMatchBubblePalette}
                 onClick={onMatchBubblePalette}>Match Bubble Palette</button>
+              <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onMatchKoreanLettering}
+                onClick={onMatchKoreanLettering}>Match Korean Letter Colors</button>
             </div>
             <p className="koma-tools-hint">Style matching analyzes the current page's translated bubbles and applies the closest installed source font, weight, color and outline to each overlay. It downloads an optional 145 MB model on first use; the hosted weight mirror has no explicit license metadata, so this is experimental.</p>
           </div>
@@ -354,12 +363,23 @@ export const TypographerToolboxClassic = ({
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onInstallRecommendedFontPack || fontPackInstalling}
             onClick={onInstallRecommendedFontPack}>{fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onRefreshFonts}
-            onClick={onRefreshFonts}>Refresh Installed Fonts (Bobby Jones Soft)</button>
+            onClick={onRefreshFonts}>Refresh Installed Fonts</button>
+          <label className="koma-btn koma-btn--ghost w-full cursor-pointer text-center">
+            {fontImporting ? "Importing font…" : "Import Bobby Jones Soft Font File"}
+            <input
+              type="file"
+              accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
+              data-font-family="Bobby Jones Soft"
+              className="sr-only"
+              disabled={!onImportFont || fontImporting}
+              onChange={onImportFont}
+            />
+          </label>
           <p className="koma-tools-hint mt-2">
             {availableFonts.some((font) => /bobby/i.test(font) && /jones/i.test(font) && /soft/i.test(font))
-              ? "Bobby Jones Soft detected. Select it from Font family above."
-              : "Bobby Jones Soft is not bundled. Install your licensed copy as a Windows system font, then refresh this list."}
-            {" "}AiAN can use the installed family locally, but does not package or redistribute the proprietary font file.{" "}
+              ? "Bobby Jones Soft is available. Select it from Font family above."
+              : "Bobby Jones Soft is not built into AiAN. Import your own licensed .ttf, .otf, .woff or .woff2 file above; it will be stored locally in this app."}
+            {" "}The imported font is stored only in your local AiAN user data and is not included in the installer or shared with other users.{" "}
             <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View licence options</a>.
           </p>
         </div>

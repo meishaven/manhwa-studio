@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import { sortModelsWithFavoritesFirst, useModelFavorites } from '../../hooks/useModelFavorites';
 import { Layers, X, CheckCircle2, AlertTriangle, Sparkles, Plus } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import { useMiniBackendRuntimeStatus } from '../../hooks/useMiniBackendRuntimeStatus';
@@ -148,6 +149,7 @@ export const ModelManagerModalClassic = ({
   const [statusFilter, setStatusFilter] =
     useState<ModelFilterState['status']>('all');
   const [showCustom, setShowCustom] = useState(false);
+  const { favorites, isFavorite, toggleFavorite } = useModelFavorites();
 
   const languageFilter = defaultLanguageFilter || 'all';
   const effectiveSource = enableCloudCatalog ? sourceFilter : 'local';
@@ -168,18 +170,20 @@ export const ModelManagerModalClassic = ({
 
   const filteredLocal = useMemo(() => {
     if (effectiveSource === 'cloud') return [];
-    return Object.values(entries).filter((e) => {
+    const filtered = Object.values(entries).filter((e) => {
       if (localStageFilter && e.model.stage !== localStageFilter) return false;
       if (!statusMatchesFilter(e, statusFilter)) return false;
       if (!languageMatchesFilter(e, languageFilter)) return false;
       return true;
     });
+    return sortModelsWithFavoritesFirst(filtered, (entry) => entry.model.id, favorites);
   }, [
     effectiveSource,
     entries,
     languageFilter,
     localStageFilter,
     statusFilter,
+    favorites,
   ]);
 
   const hasLocal = filteredLocal.length > 0;
@@ -330,6 +334,8 @@ export const ModelManagerModalClassic = ({
                     onCancel={onCancelModel}
                     onTest={(selectionStage === 'translation' || selectionStage === 'recognizeText') ? onTestModel : undefined}
                     onSelect={onSelectModel}
+                    isFavorite={isFavorite(entry.model.id)}
+                    onToggleFavorite={toggleFavorite}
                   />
                 ))}
               </div>

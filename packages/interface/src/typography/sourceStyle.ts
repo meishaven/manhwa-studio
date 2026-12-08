@@ -132,6 +132,14 @@ export const applySourceFontPrediction = (
     ...(Number.isFinite(strokeWidth)
       ? { outlineWidth: Math.max(0, Math.min(20, strokeWidth)) }
       : {}),
+    shadowEnabled: Number.isFinite(strokeWidth) && strokeWidth > 0.5,
+    shadowColor: outlineColor,
+    shadowFillCssValue: outlineColor,
+    shadowGradientEnabled: false,
+    shadowOpacity: Number.isFinite(strokeWidth) && strokeWidth > 0.5 ? 0.32 : 0,
+    shadowBlur: Number.isFinite(strokeWidth) && strokeWidth > 0.5 ? Math.max(1.5, Math.min(4, strokeWidth * 0.55)) : 0,
+    shadowOffsetX: 0,
+    shadowOffsetY: 0,
   };
 };
 
@@ -199,6 +207,95 @@ export const letteringPaletteForBackground = (
     shadowBlur: 2,
     shadowOffsetX: 0,
     shadowOffsetY: 1,
+  };
+};
+
+export interface SourceLetterPalette {
+  fill: string;
+  outline: string;
+  outlineWidth: number;
+}
+
+type RgbSample = readonly [number, number, number];
+
+const rgbDistance = (left: RgbSample, right: RgbSample): number =>
+  Math.sqrt(
+    (left[0] - right[0]) ** 2 +
+    (left[1] - right[1]) ** 2 +
+    (left[2] - right[2]) ** 2,
+  );
+
+const rgbSaturation = (rgb: RgbSample): number => {
+  const max = Math.max(...rgb);
+  const min = Math.min(...rgb);
+  return max === 0 ? 0 : (max - min) / max;
+};
+
+const rgbSamplesToHex = (rgb: RgbSample): string => rgbToHex(rgb, "#ffffff");
+
+/**
+ * Pick the source glyph fill and its secondary outline/glow from pixels inside
+ * an OCR text crop. The surrounding ring is used as the local bubble backdrop,
+ * so the background pattern is not mistaken for the actual letter colour.
+ */
+export const inferSourceLetterPalette = (
+  foregroundSamples: readonly RgbSample[],
+  backgroundSamples: readonly RgbSample[],
+): SourceLetterPalette | null => {
+  if (foregroundSamples.length < 8 || backgroundSamples.length < 4) return null;
+
+  const channelMedian = (samples: readonly RgbSample[], channel: number): number => {
+    const values = samples.map((sample) => sample[channel]).sort((a, b) => a - b);
+    return values[Math.floor(values.length / 2)] ?? 0;
+  };
+  const background: RgbSample = [
+    channelMedian(backgroundSamples, 0),
+    channelMedian(backgroundSamples, 1),
+    channelMedian(backgroundSamples, 2),
+  ];
+
+  const clusters = new Map<string, { count: number; red: number; green: number; blue: number }>();
+  for (const sample of foregroundSamples) {
+    if (rgbDistance(sample, background) < 34) continue;
+    const key = sample.map((channel) => Math.round(channel / 16)).join(":");
+    const cluster = clusters.get(key) ?? { count: 0, red: 0, green: 0, blue: 0 };
+    cluster.count += 1;
+    cluster.red += sample[0];
+    cluster.green += sample[1];
+    cluster.blue += sample[2];
+    clusters.set(key, cluster);
+  }
+
+  const ranked = Array.from(clusters.values())
+    .filter((cluster) => cluster.count >= 2)
+    .map((cluster) => {
+      const color: RgbSample = [
+        cluster.red / cluster.count,
+        cluster.green / cluster.count,
+        cluster.blue / cluster.count,
+      ];
+      const contrast = rgbDistance(color, background);
+      const saturation = rgbSaturation(color);
+      // Dialogue fill is normally the densest, relatively neutral glyph core;
+      // coloured outline/glow pixels are retained as a separate second layer.
+      const fillScore = cluster.count * (1.25 - Math.min(1, saturation) * 0.62);
+      const outlineScore = cluster.count * (0.82 + Math.min(1, saturation) * 0.48);
+      return { color, count: cluster.count, contrast, saturation, fillScore, outlineScore };
+    })
+    .sort((left, right) => right.fillScore - left.fillScore);
+
+  const fill = ranked[0];
+  if (!fill) return null;
+
+  const outline = ranked
+    .slice(1)
+    .filter((candidate) => rgbDistance(candidate.color, fill.color) >= 28)
+    .sort((left, right) => right.outlineScore - left.outlineScore)[0];
+
+  return {
+    fill: rgbSamplesToHex(fill.color),
+    outline: outline ? rgbSamplesToHex(outline.color) : rgbSamplesToHex(fill.color),
+    outlineWidth: outline ? 2.4 : 0,
   };
 };
 

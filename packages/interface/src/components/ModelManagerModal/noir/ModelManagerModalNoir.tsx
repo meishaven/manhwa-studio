@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { sortModelsWithFavoritesFirst, useModelFavorites } from '../../../hooks/useModelFavorites';
 import { m, AnimatePresence } from 'framer-motion';
 import { Layers, X, CheckCircle2, AlertTriangle, Sparkles, Plus, Cpu, MemoryStick, Monitor, RefreshCw, ChevronDown, ChevronUp } from 'lucide-react';
 import { useI18n } from '../../../i18n';
@@ -178,6 +179,7 @@ export const ModelManagerModalNoir = ({
   const [statusFilter, setStatusFilter] =
     useState<ModelFilterState['status']>('all');
   const [showCustom, setShowCustom] = useState(false);
+  const { favorites, isFavorite, toggleFavorite } = useModelFavorites();
 
   const languageFilter = defaultLanguageFilter || 'all';
   const effectiveSource = enableCloudCatalog ? sourceFilter : 'local';
@@ -196,7 +198,7 @@ export const ModelManagerModalNoir = ({
 
   const filteredLocal = useMemo(() => {
     if (effectiveSource === 'cloud') return [];
-    return Object.values(entries).filter((e) => {
+    const filtered = Object.values(entries).filter((e) => {
       if (localStageFilter && e.model.stage !== localStageFilter) return false;
       if (!statusMatchesFilter(e, statusFilter)) return false;
       if (!languageMatchesFilter(e, languageFilter)) return false;
@@ -206,6 +208,7 @@ export const ModelManagerModalNoir = ({
       ) return false;
       return true;
     });
+    return sortModelsWithFavoritesFirst(filtered, (entry) => entry.model.id, favorites);
   }, [
     effectiveSource,
     entries,
@@ -214,6 +217,7 @@ export const ModelManagerModalNoir = ({
     statusFilter,
     deviceInfo,
     showRecommendedOnly,
+    favorites,
   ]);
 
   const hasLocal = filteredLocal.length > 0;
@@ -556,7 +560,9 @@ export const ModelManagerModalNoir = ({
                         focused={focusedModelId === entry.model.id || selectedModelId === entry.model.id}
                         selected={selectedModelId === entry.model.id}
                         selectable={entry.model.stage === selectionStage}
-                        {...cardProps} />
+                        {...cardProps}
+                        isFavorite={isFavorite(entry.model.id)}
+                        onToggleFavorite={toggleFavorite} />
                     ))}
                   </m.div>
 

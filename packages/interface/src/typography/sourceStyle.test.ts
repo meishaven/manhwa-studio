@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   applySourceFontPrediction,
   contrastPaletteForBackground,
+  inferSourceLetterPalette,
   letteringPaletteForBackground,
   rgbToHex,
 } from "./sourceStyle";
@@ -70,6 +71,8 @@ describe("source lettering style", () => {
     expect(result.color).toBe("#161718");
     expect(result.outlineColor).toBe("#faf9f8");
     expect(result.outlineWidth).toBe(4.5);
+    expect(result.shadowEnabled).toBe(true);
+    expect(result.shadowColor).toBe("#faf9f8");
     expect(result.fontSize).toBe(72);
     expect(result.rotation).toBe(-3);
   });
@@ -138,6 +141,25 @@ describe("source lettering style", () => {
     expect(dark.fillCssValue).toContain("linear-gradient(180deg");
     expect(dark.outlineColor).toContain("hsl(");
     expect(dark.shadowEnabled).toBe(true);
+  });
+
+  it("recovers a pale source-letter fill and coloured outline from the glyph pixels", () => {
+    const foreground = [
+      ...Array.from({ length: 40 }, () => [250, 245, 248] as const),
+      ...Array.from({ length: 24 }, () => [222, 112, 150] as const),
+    ];
+    const background = Array.from({ length: 40 }, () => [247, 211, 224] as const);
+    const palette = inferSourceLetterPalette(foreground, background);
+
+    expect(palette).not.toBeNull();
+    expect(palette?.fill).toBe("#faf5f8");
+    expect(palette?.outline).toBe("#de7096");
+    expect(palette?.outlineWidth).toBeGreaterThan(0);
+  });
+
+  it("returns no source palette when the crop has no useful foreground contrast", () => {
+    const sameColour = Array.from({ length: 30 }, () => [242, 220, 228] as const);
+    expect(inferSourceLetterPalette(sameColour, sameColour)).toBeNull();
   });
 
   it("normalizes RGB values to hex safely", () => {
