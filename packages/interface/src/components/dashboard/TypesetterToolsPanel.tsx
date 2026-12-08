@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 
 import { TypographerToolbox } from '../typography/TypographerToolbox';
 import type { RenderTextStyle } from '../../typography/renderStyle';
@@ -48,7 +49,7 @@ interface TypesetterToolsPanelProps {
   onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
-  onImportFont?: (event: React.ChangeEvent<HTMLInputElement>, familyOverride?: string) => Promise<void>;
+  onImportFont?: (event: ChangeEvent<HTMLInputElement>, familyOverride?: string) => Promise<void>;
   fontImporting?: boolean;
   fontImportError?: string | null;
   fontPackInstalling?: boolean;
