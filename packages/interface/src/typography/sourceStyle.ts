@@ -132,6 +132,14 @@ export const applySourceFontPrediction = (
     ...(Number.isFinite(strokeWidth)
       ? { outlineWidth: Math.max(0, Math.min(20, strokeWidth)) }
       : {}),
+    shadowEnabled: Number.isFinite(strokeWidth) && strokeWidth > 0.5,
+    shadowColor: outlineColor,
+    shadowFillCssValue: outlineColor,
+    shadowGradientEnabled: false,
+    shadowOpacity: Number.isFinite(strokeWidth) && strokeWidth > 0.5 ? 0.32 : 0,
+    shadowBlur: Number.isFinite(strokeWidth) && strokeWidth > 0.5 ? Math.max(1.5, Math.min(4, strokeWidth * 0.55)) : 0,
+    shadowOffsetX: 0,
+    shadowOffsetY: 0,
   };
 };
 
