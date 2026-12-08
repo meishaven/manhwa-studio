@@ -9,6 +9,12 @@
   z-index: 50;
   min-width: 200px;
   max-width: 260px;
+  max-height: min(72vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.2) transparent;
+  box-sizing: border-box;
   padding: 5px;
   border-radius: 14px;
   border: 1px solid rgba(168, 85, 247, 0.1);
@@ -50,6 +56,39 @@
   );
   border-radius: 1px;
   pointer-events: none;
+}
+
+/* ── Drag handle ──────────────────────────────────────────────── */
+.koma-ctx__drag-handle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -1px -1px 5px;
+  padding: 5px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(186, 199, 247, 0.42);
+  font-family: var(--auth-font-heading);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.koma-ctx__drag-handle:active {
+  cursor: grabbing;
+  color: var(--auth-text);
+}
+.koma-ctx::-webkit-scrollbar {
+  width: 5px;
+}
+.koma-ctx::-webkit-scrollbar-track {
+  background: transparent;
+}
+.koma-ctx::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.18);
 }
 
 /* ── Menu Item ────────────────────────────────────────────────── */
@@ -398,6 +437,11 @@
     0 20px 60px rgba(0, 0, 0, 0.1),
     0 0 40px rgba(168, 85, 247, 0.03),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .koma-ctx__drag-handle {
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+  color: rgba(51, 65, 85, 0.45);
 }
 
 [data-theme="light"] .koma-ctx__item {
