@@ -10,6 +10,7 @@ import {
   Paintbrush,
   RotateCcw,
 } from 'lucide-react';
+import { useRef, type ChangeEvent } from 'react';
 import { useI18n } from '../../i18n';
 import { FontFamilySelect } from '../fonts/FontFamilySelect';
 import type { RenderTextStyle } from '../../typography/renderStyle';
@@ -85,6 +86,9 @@ interface TypographerToolboxProps {
   onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
+  onImportFont?: (event: ChangeEvent<HTMLInputElement>, familyOverride?: string) => Promise<void>;
+  fontImporting?: boolean;
+  fontImportError?: string | null;
   fontPackInstalling?: boolean;
 }
 
@@ -134,9 +138,13 @@ export const TypographerToolboxClassic = ({
   onSetAllTextUppercase,
   onInstallRecommendedFontPack,
   onRefreshFonts,
+  onImportFont,
+  fontImporting = false,
+  fontImportError = null,
   fontPackInstalling = false,
 }: TypographerToolboxProps) => {
   const { t } = useI18n();
+  const bobbyFontInputRef = useRef<HTMLInputElement | null>(null);
 
   return (
     <div className="koma-mode-tools">
@@ -339,13 +347,13 @@ export const TypographerToolboxClassic = ({
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className="koma-btn koma-btn--ghost" disabled={!onMatchSourceStyle || matchingSourceStyle}
-                onClick={onMatchSourceStyle}>{matchingSourceStyle ? "Matching…" : "Match Page Styles"}</button>
+                onClick={onMatchSourceStyle}>{matchingSourceStyle ? "Matching…" : "Match Korean Lettering"}</button>
               <button type="button" className="koma-btn koma-btn--ghost" disabled={!onAutoContrast}
                 onClick={onAutoContrast}>Auto Contrast</button>
               <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onMatchBubblePalette}
-                onClick={onMatchBubblePalette}>Match Bubble Palette</button>
+                onClick={onMatchBubblePalette}>Match Bubble Background</button>
             </div>
-            <p className="koma-tools-hint">Style matching analyzes the current page's translated bubbles and applies the closest installed source font, weight, color and outline to each overlay. It downloads an optional 145 MB model on first use; the hosted weight mirror has no explicit license metadata, so this is experimental.</p>
+            <p className="koma-tools-hint">Match Korean Lettering analyzes the source text and applies its closest installed font, weight, fill, outline and soft glow to each translated overlay. It downloads an optional 145 MB model only when you click it; your other page styles remain unchanged.</p>
           </div>
         ) : (
           <p className="koma-tools-hint">Select a translated bubble in the preview to edit its lettering style.</p>
@@ -354,12 +362,26 @@ export const TypographerToolboxClassic = ({
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onInstallRecommendedFontPack || fontPackInstalling}
             onClick={onInstallRecommendedFontPack}>{fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onRefreshFonts}
-            onClick={onRefreshFonts}>Refresh Installed Fonts (Bobby Jones Soft)</button>
+            onClick={onRefreshFonts}>Refresh Installed Fonts</button>
+          <input
+            ref={bobbyFontInputRef}
+            type="file"
+            accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
+            className="sr-only"
+            aria-label="Choose Bobby Jones Soft font file"
+            onChange={(event) => { if (onImportFont) void onImportFont(event, "Bobby Jones Soft"); }}
+          />
+          <button type="button" className="koma-btn koma-btn--ghost w-full"
+            disabled={!onImportFont || fontImporting}
+            onClick={() => bobbyFontInputRef.current?.click()}>
+            {fontImporting ? "Importing Bobby Jones Soft…" : "Import Bobby Jones Soft Font File"}
+          </button>
+          {fontImportError && <p className="koma-tools-hint text-rose-400" role="alert">{fontImportError}</p>}
           <p className="koma-tools-hint mt-2">
             {availableFonts.some((font) => /bobby/i.test(font) && /jones/i.test(font) && /soft/i.test(font))
               ? "Bobby Jones Soft detected. Select it from Font family above."
-              : "Bobby Jones Soft is not bundled. Install your licensed copy as a Windows system font, then refresh this list."}
-            {" "}AiAN can use the installed family locally, but does not package or redistribute the proprietary font file.{" "}
+              : "Bobby Jones Soft is not installed yet. Use Import Bobby Jones Soft Font File to load a copy you already have into this PC's local AiAN font library."}
+            {" "}The imported file stays in your local AiAN user data and is not included in the installer or uploaded.{" "}
             <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View licence options</a>.
           </p>
         </div>

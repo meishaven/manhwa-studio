@@ -20,6 +20,7 @@ import type {
 import { DiskSpaceIndicator } from './DiskSpaceIndicator';
 import { InstallAllConfirmation } from './InstallAllConfirmation';
 import { ModelCard } from './ModelCard';
+import { useModelFavorites } from '../../models/useModelFavorites';
 import { ModelFilters } from './ModelFilters';
 import { ALL_AIO_LOCAL_STAGES, buildMultiStageInstallSummary } from './recommendedInstall';
 import styles from './styles.module.css';
@@ -136,6 +137,7 @@ export const ModelManagerModalClassic = ({
   onCheckUpdatesNow,
 }: ModelManagerModalProps) => {
   const { t } = useI18n();
+  const { isFavorite, toggleFavorite, favoriteModelIds } = useModelFavorites();
   const runtimeState = useMiniBackendRuntimeStatus();
   const runtimeOffline =
     runtimeState !== null && !isMiniBackendRuntimeServing(runtimeState.status);
@@ -181,6 +183,13 @@ export const ModelManagerModalClassic = ({
     localStageFilter,
     statusFilter,
   ]);
+
+  const orderedLocal = useMemo(() => {
+    const favoriteSet = new Set(favoriteModelIds);
+    return [...filteredLocal].sort((left, right) =>
+      Number(favoriteSet.has(right.model.id)) - Number(favoriteSet.has(left.model.id)),
+    );
+  }, [favoriteModelIds, filteredLocal]);
 
   const hasLocal = filteredLocal.length > 0;
 
@@ -313,7 +322,7 @@ export const ModelManagerModalClassic = ({
               </header>
 
               <div className={styles.modelGrid}>
-                {filteredLocal.map((entry) => (
+                {orderedLocal.map((entry) => (
                   <ModelCard
                     key={entry.model.id}
                     entry={entry}
@@ -330,6 +339,8 @@ export const ModelManagerModalClassic = ({
                     onCancel={onCancelModel}
                     onTest={(selectionStage === 'translation' || selectionStage === 'recognizeText') ? onTestModel : undefined}
                     onSelect={onSelectModel}
+                    isFavorite={isFavorite(entry.model.id)}
+                    onToggleFavorite={() => toggleFavorite(entry.model.id)}
                   />
                 ))}
               </div>

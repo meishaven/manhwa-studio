@@ -59,6 +59,9 @@ interface TypographerToolsPanelProps {
   retranslateTranslatorRegions: TranslatorRetranslateApi;
   updateAioRegionsForImage: AioSnapshotSyncApi['updateAioRegionsForImage'];
   loadRenderFontCatalog?: RenderFontCatalogApi['loadRenderFontCatalog'];
+  handleRenderFontImport?: RenderFontCatalogApi['handleRenderFontImport'];
+  fontCatalogImporting?: RenderFontCatalogApi['fontCatalogImporting'];
+  fontCatalogError?: RenderFontCatalogApi['fontCatalogError'];
 }
 
 /**
@@ -90,6 +93,9 @@ export default function TypographerToolsPanel({
   retranslateTranslatorRegions,
   updateAioRegionsForImage,
   loadRenderFontCatalog,
+  handleRenderFontImport,
+  fontCatalogImporting = false,
+  fontCatalogError = null,
 }: TypographerToolsPanelProps) {
   const images = useImageCollectionStore((s) => s.images);
   const activeId = useImageCollectionStore((s) => s.activeId);
@@ -439,7 +445,7 @@ export default function TypographerToolsPanel({
       const nextRegions = activeImageDetections.map((region) => {
         const prediction = predictions.get(region.id);
         if (!prediction || region.locked || region.lockedFields?.style) return region;
-        const baseStyle = region.renderStyle ?? activeTypographerPreset?.style;
+        const baseStyle = resolvePageRegionStyle(region);
         if (!baseStyle) return region;
         applied += 1;
         return {
@@ -449,7 +455,7 @@ export default function TypographerToolsPanel({
       });
       if (applied > 0) {
         updateAioRegionsForImage(activeImage.id, nextRegions, activeSelectedRegionId);
-        setTonedStatus(`Source lettering suggestions applied to ${applied} translated bubble(s). Review font matches where needed.`, "success");
+        setTonedStatus(`Korean lettering fill, outline, weight and glow matched on ${applied} translated bubble(s). Review font matches where needed.`, "success");
       } else {
         setTonedStatus("No editable translated bubbles were matched. Locked styles were left unchanged.", "warning");
       }
@@ -462,7 +468,7 @@ export default function TypographerToolsPanel({
     activeImage,
     activeImageDetections,
     activeSelectedRegionId,
-    activeTypographerPreset?.style,
+    resolvePageRegionStyle,
     availableRenderFonts,
     setTonedStatus,
     updateAioRegionsForImage,
@@ -562,6 +568,9 @@ export default function TypographerToolsPanel({
       onSetAllTextUppercase={translatedPageRegions.length > 0 ? handleSetAllTextUppercase : undefined}
       onInstallRecommendedFontPack={() => void handleInstallRecommendedFontPack()}
       onRefreshFonts={() => void handleRefreshInstalledFonts()}
+      onImportFont={handleRenderFontImport}
+      fontImporting={fontCatalogImporting}
+      fontImportError={fontCatalogError}
       fontPackInstalling={fontPackInstalling}
       regionsCount={activeImageDetections.length}
       session={activeTypographerSession}

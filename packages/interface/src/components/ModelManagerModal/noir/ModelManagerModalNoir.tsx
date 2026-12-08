@@ -27,6 +27,7 @@ import { ModelFilters } from '../ModelFilters';
 import { ALL_AIO_LOCAL_STAGES, buildMultiStageInstallSummary } from '../recommendedInstall';
 import { assessModelHardwareFit } from '../../../models/model-hardware-fit';
 import { useModelHardwareProfile } from '../useModelHardwareProfile';
+import { useModelFavorites } from '../../../models/useModelFavorites';
 
 export interface ModelManagerModalProps {
   open: boolean;
@@ -162,6 +163,7 @@ export const ModelManagerModalNoir = ({
   onCheckUpdatesNow,
 }: ModelManagerModalProps) => {
   const { t } = useI18n();
+  const { isFavorite, toggleFavorite, favoriteModelIds } = useModelFavorites();
   const {
     deviceInfo,
     loading: hardwareLoading,
@@ -215,6 +217,13 @@ export const ModelManagerModalNoir = ({
     deviceInfo,
     showRecommendedOnly,
   ]);
+
+  const orderedLocal = useMemo(() => {
+    const favoriteSet = new Set(favoriteModelIds);
+    return [...filteredLocal].sort((left, right) =>
+      Number(favoriteSet.has(right.model.id)) - Number(favoriteSet.has(left.model.id)),
+    );
+  }, [favoriteModelIds, filteredLocal]);
 
   const hasLocal = filteredLocal.length > 0;
 
@@ -551,12 +560,14 @@ export const ModelManagerModalNoir = ({
 
                   <m.div variants={stagger} initial="hidden" animate="show"
                     className="grid gap-3 md:grid-cols-2">
-                    {filteredLocal.map((entry) => (
+                    {orderedLocal.map((entry) => (
                       <ModelCard key={entry.model.id} entry={entry}
                         focused={focusedModelId === entry.model.id || selectedModelId === entry.model.id}
                         selected={selectedModelId === entry.model.id}
                         selectable={entry.model.stage === selectionStage}
-                        {...cardProps} />
+                        {...cardProps}
+                        isFavorite={isFavorite(entry.model.id)}
+                        onToggleFavorite={() => toggleFavorite(entry.model.id)} />
                     ))}
                   </m.div>
 

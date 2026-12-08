@@ -70,8 +70,25 @@ describe("source lettering style", () => {
     expect(result.color).toBe("#161718");
     expect(result.outlineColor).toBe("#faf9f8");
     expect(result.outlineWidth).toBe(4.5);
+    expect(result.shadowEnabled).toBe(true);
+    expect(result.shadowColor).toBe("#faf9f8");
+    expect(result.shadowFillCssValue).toBe("#faf9f8");
+    expect(result.shadowOffsetX).toBe(0);
+    expect(result.shadowOffsetY).toBe(0);
+    expect(result.shadowBlur).toBeGreaterThan(2);
     expect(result.fontSize).toBe(72);
     expect(result.rotation).toBe(-3);
+  });
+
+  it("does not invent a glow when the source has no distinct stroke", () => {
+    const result = applySourceFontPrediction(style, {
+      text_color: [245, 245, 245],
+      stroke_color: [245, 245, 245],
+      stroke_width_px: 0,
+    }, ["Arial"]);
+
+    expect(result.shadowEnabled).toBe(false);
+    expect(result.shadowBlur).toBe(0);
   });
 
   it("matches Korean family names and Korean bold cues", () => {

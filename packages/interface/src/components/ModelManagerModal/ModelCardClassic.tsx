@@ -34,6 +34,8 @@ export interface ModelCardProps {
   onCancel: (modelId: string) => Promise<void>;
   onSelect?: (modelId: string) => void;
   onTest?: (modelId: string) => Promise<{ ok: boolean; message: string }>;
+  isFavorite?: boolean;
+  onToggleFavorite?: () => void;
 }
 
 const SPEED_CONFIG: Record<string, { label: string; class: string }> = {
@@ -56,6 +58,8 @@ export const ModelCardClassic = ({
   onCancel,
   onSelect,
   onTest,
+  isFavorite = false,
+  onToggleFavorite,
 }: ModelCardProps) => {
   const [testRunning, setTestRunning] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; message: string } | null>(null);
@@ -215,7 +219,7 @@ export const ModelCardClassic = ({
         .join(' ')}
     >
       <header className={styles.modelCardHeader}>
-        <div>
+        <div className="min-w-0 flex-1">
           <h4 className={styles.modelCardTitle}>
             <span className={styles.modelCardEmoji} aria-hidden="true">
               📦
@@ -265,6 +269,16 @@ export const ModelCardClassic = ({
             </span>
           </p>
         </div>
+        <button
+          type="button"
+          className="ml-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] text-amber-400 transition hover:bg-amber-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
+          aria-pressed={isFavorite}
+          aria-label={isFavorite ? `Remove ${model.name} from favorites` : `Add ${model.name} to favorites`}
+          title={isFavorite ? "Remove from favorites" : "Pin to favorites"}
+          onClick={(event) => { event.stopPropagation(); onToggleFavorite?.(); }}
+        >
+          <Star size={15} fill={isFavorite ? "currentColor" : "none"} />
+        </button>
       </header>
 
       <p className={styles.modelCardDescription}>{t(model.description as any)}</p>

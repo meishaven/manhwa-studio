@@ -52,11 +52,14 @@ interface ModelCardProps {
   onCancel: (modelId: string) => Promise<void>;
   onSelect?: (modelId: string) => void;
   onTest?: (modelId: string) => Promise<{ ok: boolean; message: string }>;
+  isFavorite?: boolean;
+  onToggleFavorite?: () => void;
 }
 
 export const ModelCardNoir = ({
   entry, focused = false, selected = false, selectable = true,
   onInstall, onUpdate, onUninstall, onRetry, onCancel, onSelect, onTest,
+  isFavorite = false, onToggleFavorite,
 }: ModelCardProps) => {
   const { t } = useI18n();
   const { model } = entry;
@@ -156,7 +159,7 @@ export const ModelCardNoir = ({
 
       {/* Header */}
       <header className="flex items-start justify-between gap-2 pr-3">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h4 className="flex flex-wrap items-center gap-2 font-display text-sm font-extrabold uppercase tracking-tight text-paper">
             {model.name}
             {model.recommended && (
@@ -211,6 +214,16 @@ export const ModelCardNoir = ({
             </span>
           </p>
         </div>
+        <button
+          type="button"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-paper/15 text-gold transition hover:bg-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          aria-pressed={isFavorite}
+          aria-label={isFavorite ? `Remove ${model.name} from favorites` : `Add ${model.name} to favorites`}
+          title={isFavorite ? "Remove from favorites" : "Pin to favorites"}
+          onClick={(event) => { event.stopPropagation(); onToggleFavorite?.(); }}
+        >
+          <Star size={14} fill={isFavorite ? "currentColor" : "none"} />
+        </button>
       </header>
 
       <p className="line-clamp-2 text-xs leading-relaxed text-paper/55">

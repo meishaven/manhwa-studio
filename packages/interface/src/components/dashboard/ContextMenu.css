@@ -20,6 +20,56 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.025);
   animation: koma-ctx-in 0.14s ease forwards;
   pointer-events: auto;
+  max-height: min(72vh, 480px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.28) transparent;
+}
+
+
+/* ── Draggable context-menu handle ─────────────────────────────── */
+.koma-ctx__drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 9px 7px;
+  margin-bottom: 3px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: rgba(186, 199, 247, 0.48);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.koma-ctx__drag-handle:hover {
+  color: var(--auth-text);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.koma-ctx__drag-handle:active {
+  cursor: grabbing;
+}
+
+.koma-ctx::-webkit-scrollbar {
+  width: 6px;
+}
+
+.koma-ctx::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.koma-ctx::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.25);
 }
 
 @keyframes koma-ctx-in {
@@ -398,6 +448,20 @@
     0 20px 60px rgba(0, 0, 0, 0.1),
     0 0 40px rgba(168, 85, 247, 0.03),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .koma-ctx__drag-handle {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+  color: rgba(51, 65, 85, 0.48);
+}
+
+[data-theme="light"] .koma-ctx__drag-handle:hover {
+  color: var(--auth-text);
+  background: rgba(0, 0, 0, 0.035);
+}
+
+[data-theme="light"] .koma-ctx::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.2);
 }
 
 [data-theme="light"] .koma-ctx__item {

@@ -364,7 +364,7 @@ const RenderTextPreviewClassic = ({
 
   const {
     getTooltipContent,
-    handleRegionContextMenu,
+    handleRegionContextMenu, handleContextMenuMove,
     handleContextCopyRecognized,
     handleContextCopyTranslated,
     handleContextEditRendered,
@@ -875,7 +875,7 @@ const RenderTextPreviewClassic = ({
                 onApplyPresetById={handleContextApplyPresetById}
                 onConvertShape={handleContextConvertShape}
                 onToggleRegionLock={toggleRegionLockField}
-                onRemoveRegion={handleContextRemoveRegion}
+                onRemoveRegion={handleContextRemoveRegion} onMove={handleContextMenuMove}
               />
 
               <RegionPickerMount

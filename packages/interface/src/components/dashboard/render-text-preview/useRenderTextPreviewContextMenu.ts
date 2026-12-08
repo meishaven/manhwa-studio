@@ -149,22 +149,43 @@ export const useRenderTextPreviewContextMenu = ({
       const node = overlayRef.current;
       if (!node) return;
       const rect = node.getBoundingClientRect();
+      // Keep the menu's left/top inside the overlay rather than clamping
+      // only its anchor point; this prevents the popup opening off the edge.
       const x = clamp(
         event.clientX - rect.left,
         6,
-        Math.max(6, rect.width - 6),
+        Math.max(6, rect.width - 220),
       );
       const y = clamp(
         event.clientY - rect.top,
         6,
-        Math.max(6, rect.height - 6),
+        Math.max(6, rect.height - 160),
       );
       setContextMenu({ regionId: region.id, x, y });
       setContextSubmenu(null);
       setHoveredRegionId(region.id);
     },
-    [areaSelectionEnabled, onCardSelect, onSelectRegion],
+    [
+      areaSelectionEnabled,
+      onCardSelect,
+      onSelectRegion,
+      overlayRef,
+      setContextMenu,
+      setContextSubmenu,
+      setHoveredRegionId,
+    ],
   );
+
+  const handleContextMenuMove = useCallback((x: number, y: number) => {
+    const node = overlayRef.current;
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    setContextMenu((current) => current ? {
+      ...current,
+      x: clamp(x, 6, Math.max(6, rect.width - 220)),
+      y: clamp(y, 6, Math.max(6, rect.height - 120)),
+    } : current);
+  }, [overlayRef, setContextMenu]);
 
   const handleContextCopyRecognized = useCallback(() => {
     if (!contextMenu) return;
@@ -287,6 +308,7 @@ export const useRenderTextPreviewContextMenu = ({
   return {
     getTooltipContent,
     handleRegionContextMenu,
+    handleContextMenuMove,
     handleContextCopyRecognized,
     handleContextCopyTranslated,
     handleContextEditRendered,

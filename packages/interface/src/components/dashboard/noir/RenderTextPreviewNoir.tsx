@@ -357,7 +357,7 @@ const RenderTextPreviewNoir = ({
 
   const {
     getTooltipContent,
-    handleRegionContextMenu,
+    handleRegionContextMenu, handleContextMenuMove,
     handleContextCopyRecognized,
     handleContextCopyTranslated,
     handleContextEditRendered,
@@ -885,7 +885,7 @@ const RenderTextPreviewNoir = ({
                 onApplyPresetById={handleContextApplyPresetById}
                 onConvertShape={handleContextConvertShape}
                 onToggleRegionLock={toggleRegionLockField}
-                onRemoveRegion={handleContextRemoveRegion}
+                onRemoveRegion={handleContextRemoveRegion} onMove={handleContextMenuMove}
               />
               <RegionPickerMount picker={regionPicker} image={image} onSelectRegion={onSelectRegion} onClose={closeRegionPicker} />
 
