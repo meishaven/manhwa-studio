@@ -308,9 +308,9 @@ export default function SupabaseLibraryDialog({
       const folderToken = chapterLabel;
       const folders = new Map<File, string>(files.map((file) => [file, folderToken]));
 
-      setProgress("Adding " + files.length + " pages to the KŌMA workspace…");
+      setProgress("Importing " + files.length + " pages into AiAN Studio…");
       await onImport(files, folders);
-      setNotice("Imported " + files.length + " pages from " + chapterLabel + ".");
+      setNotice("Imported " + files.length + " pages from " + chapterLabel + " into AiAN Studio.");
       onClose();
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Chapter import failed.");
