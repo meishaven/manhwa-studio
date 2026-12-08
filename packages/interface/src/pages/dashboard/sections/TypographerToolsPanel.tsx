@@ -33,12 +33,6 @@ type RenderFontCatalogApi = ReturnType<typeof useRenderFontCatalog>;
 
 type SourceSampleBox = readonly [number, number, number, number];
 
-const medianChannel = (values: number[]): number => {
-  if (values.length === 0) return 128;
-  values.sort((left, right) => left - right);
-  return values[Math.floor(values.length / 2)] ?? 128;
-};
-
 /**
  * Sample the Korean glyph cores and their local edge/halo from the original
  * page. Segment boxes are preferred; otherwise sample the inner text area of
@@ -105,11 +99,6 @@ const sampleKoreanLetterPalette = (
   }
 
   if (background.length === 0 || foreground.length === 0) return null;
-  const backgroundMedian: [number, number, number] = [
-    medianChannel(background.map((sample) => sample[0])),
-    medianChannel(background.map((sample) => sample[1])),
-    medianChannel(background.map((sample) => sample[2])),
-  ];
   return inferSourceLetterPalette(foreground, background);
 };
 
@@ -436,6 +425,73 @@ export default function TypographerToolsPanel({
   const allTextUppercase = translatedPageRegions.length > 0 && translatedPageRegions.every((region) =>
     resolvePageRegionStyle(region)?.uppercase === true,
   );
+  const handleMatchKoreanLettering = useCallback(async () => {
+    if (!activeImage || translatedPageRegions.length === 0) return;
+    const editableRegions = translatedPageRegions.filter((region) =>
+      !region.locked && !region.lockedFields?.style,
+    );
+    if (editableRegions.length === 0) {
+      setTonedStatus("All translated bubbles on this page have their lettering style locked.", "warning");
+      return;
+    }
+
+    setTonedStatus("Sampling Korean letter fill, outline and glow from the original page…", "info");
+    try {
+      const bitmap = await createImageBitmap(await activeImage.file.toBlob());
+      try {
+        let applied = 0;
+        const translatedIds = new Set(editableRegions.map((region) => region.id));
+        const nextRegions = activeImageDetections.map((region) => {
+          if (!translatedIds.has(region.id)) return region;
+          const palette = sampleKoreanLetterPalette(bitmap, region);
+          const baseStyle = resolvePageRegionStyle(region);
+          if (!palette || !baseStyle) return region;
+          applied += 1;
+          return {
+            ...region,
+            renderStyle: {
+              ...baseStyle,
+              color: palette.fill,
+              fillCssValue: palette.fill,
+              gradientEnabled: false,
+              detectGradient: false,
+              gradientStartColor: palette.fill,
+              gradientEndColor: palette.fill,
+              outlineColor: palette.outline,
+              outlineOpacity: 1,
+              outlineWidth: palette.outlineWidth,
+              shadowEnabled: palette.outlineWidth > 0,
+              shadowColor: palette.outline,
+              shadowFillCssValue: palette.outline,
+              shadowGradientEnabled: false,
+              shadowOpacity: palette.outlineWidth > 0 ? 0.34 : 0,
+              shadowBlur: palette.outlineWidth > 0 ? 2.5 : 0,
+              shadowOffsetX: 0,
+              shadowOffsetY: 0,
+            },
+          };
+        });
+        if (applied > 0) {
+          updateAioRegionsForImage(activeImage.id, nextRegions, activeSelectedRegion?.id ?? null);
+          setTonedStatus(
+            `Matched Korean letter colours on ${applied} bubble(s), including the source fill, outline and soft edge.`,
+            "success",
+          );
+        } else {
+          setTonedStatus(
+            "Could not isolate source lettering pixels. Make sure the original Korean page is loaded and OCR text boxes are available.",
+            "warning",
+          );
+        }
+      } finally {
+        bitmap.close();
+      }
+    } catch (error) {
+      setTonedStatus(error instanceof Error ? error.message : "Could not sample Korean lettering.", "error");
+    }
+  }, [activeImage, activeImageDetections, activeSelectedRegion?.id, resolvePageRegionStyle, setTonedStatus, translatedPageRegions, updateAioRegionsForImage]);
+
+
   const handleSetAllTextUppercase = useCallback((uppercase: boolean) => {
     if (!activeImage || translatedPageRegions.length === 0) return;
     const editableRegions = translatedPageRegions.filter((region) =>
@@ -496,14 +552,29 @@ export default function TypographerToolsPanel({
       form.append("top_k", "5");
       form.append("regions_json", JSON.stringify(regionsToMatch.map((region) => {
         const [x1, y1, x2, y2] = region.bbox;
-        const left = Math.min(x1, x2);
-        const top = Math.min(y1, y2);
+        const textBoxes = region.segmentBoxes?.length
+          ? region.segmentBoxes
+          : region.mergedSegmentBoxes ?? [];
+        const crop = textBoxes.length > 0
+          ? [
+              Math.min(...textBoxes.map((box) => Math.min(box[0], box[2]))),
+              Math.min(...textBoxes.map((box) => Math.min(box[1], box[3]))),
+              Math.max(...textBoxes.map((box) => Math.max(box[0], box[2]))),
+              Math.max(...textBoxes.map((box) => Math.max(box[1], box[3]))),
+            ] as const
+          : [
+              Math.min(x1, x2) + Math.abs(x2 - x1) * 0.14,
+              Math.min(y1, y2) + Math.abs(y2 - y1) * 0.2,
+              Math.max(x1, x2) - Math.abs(x2 - x1) * 0.14,
+              Math.max(y1, y2) - Math.abs(y2 - y1) * 0.2,
+            ] as const;
+        const [left, top, right, bottom] = crop;
         return {
           id: region.id,
-          x: Math.round(left),
-          y: Math.round(top),
-          w: Math.max(1, Math.round(Math.abs(x2 - x1))),
-          h: Math.max(1, Math.round(Math.abs(y2 - y1))),
+          x: Math.max(0, Math.round(left)),
+          y: Math.max(0, Math.round(top)),
+          w: Math.max(1, Math.round(right - left)),
+          h: Math.max(1, Math.round(bottom - top)),
         };
       })));
       const response = await fetch(`${getApiConfig().localUrl}/font-style/detect`, {
@@ -523,7 +594,7 @@ export default function TypographerToolsPanel({
       const nextRegions = activeImageDetections.map((region) => {
         const prediction = predictions.get(region.id);
         if (!prediction || region.locked || region.lockedFields?.style) return region;
-        const baseStyle = region.renderStyle ?? activeTypographerPreset?.style;
+        const baseStyle = resolvePageRegionStyle(region);
         if (!baseStyle) return region;
         applied += 1;
         return {
@@ -546,7 +617,7 @@ export default function TypographerToolsPanel({
     activeImage,
     activeImageDetections,
     activeSelectedRegionId,
-    activeTypographerPreset?.style,
+    resolvePageRegionStyle,
     availableRenderFonts,
     setTonedStatus,
     updateAioRegionsForImage,
@@ -642,6 +713,7 @@ export default function TypographerToolsPanel({
       matchingSourceStyle={matchingSourceStyle}
       onAutoContrast={() => void handleAutoContrast()}
       onMatchBubblePalette={() => void handleMatchBubblePalette()}
+      onMatchKoreanLettering={() => void handleMatchKoreanLettering()}
       allTextUppercase={allTextUppercase}
       onSetAllTextUppercase={translatedPageRegions.length > 0 ? handleSetAllTextUppercase : undefined}
       onInstallRecommendedFontPack={() => void handleInstallRecommendedFontPack()}
