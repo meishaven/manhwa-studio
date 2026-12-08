@@ -165,7 +165,15 @@ export const useRenderTextPreviewContextMenu = ({
       setContextSubmenu(null);
       setHoveredRegionId(region.id);
     },
-    [areaSelectionEnabled, onCardSelect, onSelectRegion],
+    [
+      areaSelectionEnabled,
+      onCardSelect,
+      onSelectRegion,
+      overlayRef,
+      setContextMenu,
+      setContextSubmenu,
+      setHoveredRegionId,
+    ],
   );
 
   const handleContextMenuMove = useCallback((x: number, y: number) => {
