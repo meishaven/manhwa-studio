@@ -105,6 +105,32 @@ export const applySourceFontPrediction = (
   const strokeWidth = Number(prediction.stroke_width_px);
   const lineHeight = Number(prediction.line_height);
   const rotation = Number(prediction.angle_degrees);
+  const hasDistinctStroke =
+    Number.isFinite(strokeWidth) &&
+    strokeWidth > 0.6 &&
+    outlineColor.toLowerCase() !== textColor.toLowerCase();
+  // Many webtoon faces (including the pink/white lettering in the supplied
+  // example) use a soft halo around the hard outline. The classifier returns
+  // the source stroke colour and width, so reuse that as a subtle zero-offset
+  // glow rather than leaving the translated text with a plain dark outline.
+  const sourceGlow = hasDistinctStroke
+    ? {
+        shadowEnabled: true,
+        shadowColor: outlineColor,
+        shadowFillCssValue: outlineColor,
+        shadowGradientEnabled: false,
+        shadowOpacity: 0.58,
+        shadowBlur: Math.max(2, Math.min(12, strokeWidth * 1.35)),
+        shadowOffsetX: 0,
+        shadowOffsetY: 0,
+      }
+    : {
+        shadowEnabled: false,
+        shadowOpacity: 0,
+        shadowBlur: 0,
+        shadowOffsetX: 0,
+        shadowOffsetY: 0,
+      };
 
   return {
     ...current,
@@ -132,6 +158,7 @@ export const applySourceFontPrediction = (
     ...(Number.isFinite(strokeWidth)
       ? { outlineWidth: Math.max(0, Math.min(20, strokeWidth)) }
       : {}),
+    ...sourceGlow,
   };
 };
 
