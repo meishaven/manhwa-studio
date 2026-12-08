@@ -142,8 +142,13 @@ async def detect_font_style(
     if not crops:
         return FontStyleDetectResponse(predictions=[])
 
+    # The detector scales font/stroke dimensions relative to each crop.
+    # Passing the full page width here inflated lettering size on wide pages.
     predictions = await asyncio.to_thread(
-        _detect_blocking, crops, original_widths=[page_w] * len(crops), top_k=top_k
+        _detect_blocking,
+        crops,
+        original_widths=[crop.width for crop in crops],
+        top_k=top_k,
     )
     return FontStyleDetectResponse(
         predictions=[
