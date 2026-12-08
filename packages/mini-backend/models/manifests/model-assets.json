@@ -974,7 +974,7 @@
         {
           "path": "config.json",
           "sha256": "ce7f4565f8b1db78532ad5d1b9ebe55c2139d49bd4cb04778b580a08a598f171",
-          "size": 2059
+          "size": 2155
         },
         {
           "path": "configuration_paddleocr_vl.py",
@@ -1037,7 +1037,7 @@
           "size": 186947
         }
       ],
-      "totalBytes": 1930433660
+      "totalBytes": 1930433756
     },
     "paddleocr_vl_manga": {
       "assets": [
