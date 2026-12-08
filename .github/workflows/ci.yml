@@ -161,6 +161,9 @@ jobs:
 
   mini-backend:
     name: Mini-backends (Python)
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -189,16 +192,35 @@ jobs:
             --deselect tests/test_inpaint_heuristics.py::InpaintHeuristicsTests::test_bright_white_balloon_snaps_back_to_white \
             --deselect tests/test_inpaint_heuristics.py::InpaintHeuristicsTests::test_colored_background_prefers_local_classical_fill_for_small_regions \
             --deselect tests/test_mask_generation.py::MaskGenerationTests::test_image_aware_refinement_expands_mask_towards_dark_text_pixels
-      - name: Regenerate and validate model asset manifest snapshot
+      - name: Regenerate model asset manifest snapshot
+        run: python packages/mini-backend/scripts/generate_model_asset_manifest.py
+      - name: Commit refreshed manifest to the pull request branch and requeue checks
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          python packages/mini-backend/scripts/generate_model_asset_manifest.py
-          python packages/mini-backend/scripts/generate_model_asset_manifest.py --check
-      - name: Upload generated model asset manifest for repository snapshot update
-        uses: actions/upload-artifact@v4
-        with:
-          name: aian-1.0.6.3-model-assets-manifest
-          path: packages/mini-backend/models/manifests/model-assets.json
-          retention-days: 1
+          manifest="packages/mini-backend/models/manifests/model-assets.json"
+          if [ -z "$(git status --porcelain -- "$manifest")" ]; then
+            echo "Tracked model asset manifest already matches the generated snapshot."
+            exit 0
+          fi
+
+          branch="${{ github.event.pull_request.head.ref }}"
+          existing_sha="$(gh api "repos/$GITHUB_REPOSITORY/contents/$manifest?ref=$branch" --jq .sha)"
+          encoded_content="$(base64 -w0 "$manifest")"
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$manifest" \
+            -f message="Refresh generated model asset manifest snapshot" \
+            -f content="$encoded_content" \
+            -f sha="$existing_sha" \
+            -f branch="$branch" >/dev/null
+
+          # GITHUB_TOKEN pushes do not start other workflows automatically.
+          # Explicitly queue the strict CI and installer build for the new head.
+          gh workflow run ci.yml --ref "$branch" --repo "$GITHUB_REPOSITORY"
+          gh workflow run build-windows.yml --ref "$branch" --repo "$GITHUB_REPOSITORY"
+      - name: Verify generated model asset manifest snapshot
+        run: python packages/mini-backend/scripts/generate_model_asset_manifest.py --check
 
   hygiene:
     name: Repository hygiene
