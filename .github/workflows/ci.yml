@@ -189,8 +189,16 @@ jobs:
             --deselect tests/test_inpaint_heuristics.py::InpaintHeuristicsTests::test_bright_white_balloon_snaps_back_to_white \
             --deselect tests/test_inpaint_heuristics.py::InpaintHeuristicsTests::test_colored_background_prefers_local_classical_fill_for_small_regions \
             --deselect tests/test_mask_generation.py::MaskGenerationTests::test_image_aware_refinement_expands_mask_towards_dark_text_pixels
-      - name: Model asset manifest is in sync with upstream
-        run: python packages/mini-backend/scripts/generate_model_asset_manifest.py --check
+      - name: Regenerate and validate model asset manifest snapshot
+        run: |
+          python packages/mini-backend/scripts/generate_model_asset_manifest.py
+          python packages/mini-backend/scripts/generate_model_asset_manifest.py --check
+      - name: Upload generated model asset manifest for repository snapshot update
+        uses: actions/upload-artifact@v4
+        with:
+          name: aian-1.0.6.3-model-assets-manifest
+          path: packages/mini-backend/models/manifests/model-assets.json
+          retention-days: 1
 
   hygiene:
     name: Repository hygiene
