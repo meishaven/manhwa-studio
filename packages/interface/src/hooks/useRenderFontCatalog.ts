@@ -137,8 +137,9 @@ export function useRenderFontCatalog({ onImportSuccess }: UseRenderFontCatalogAr
 
   const handleRenderFontImport = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
     const desktopFontsApi = desktopBridge.desktop?.api?.fonts;
-    const file = event.target.files?.[0];
-    event.target.value = '';
+    const file = event.currentTarget.files?.[0];
+    const requestedFamily = event.currentTarget.dataset.fontFamily?.trim() ?? "";
+    event.currentTarget.value = '';
     if (!file || !desktopFontsApi) return;
 
     setFontCatalogImporting(true);
@@ -149,7 +150,7 @@ export function useRenderFontCatalog({ onImportSuccess }: UseRenderFontCatalogAr
       await desktopFontsApi.import({
         fileName: file.name,
         contentBase64: base64,
-        family: file.name.replace(/\.[^.]+$/, ''),
+        family: requestedFamily || file.name.replace(/\.[^.]+$/, ''),
       });
       await loadRenderFontCatalog();
       onImportSuccess(`Font "${file.name}" imported successfully.`);
