@@ -1,5 +1,7 @@
+import { useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import {
   Circle,
+  GripVertical,
   ClipboardCopy,
   Languages,
   Lock,
@@ -49,6 +51,7 @@ interface RenderTextPreviewContextMenuProps {
   onConvertShape: (kind: 'auto' | TypographyShapeKind) => void;
   onToggleRegionLock: (field: RegionLockField) => void;
   onRemoveRegion: () => void;
+  onMove: (x: number, y: number) => void;
 }
 
 const RenderTextPreviewContextMenu = ({
@@ -75,6 +78,7 @@ const RenderTextPreviewContextMenu = ({
   onConvertShape,
   onToggleRegionLock,
   onRemoveRegion,
+  onMove,
 }: RenderTextPreviewContextMenuProps) => {
   const { t } = useI18n();
   const tLoose = t as (
@@ -88,6 +92,41 @@ const RenderTextPreviewContextMenu = ({
   const hasTl = (targetRegion.translatedText ?? '').trim().length > 0;
 
   const regionLockFields: RegionLockField[] = ['geometry', 'text', 'style'];
+  const dragRef = useRef<{
+    pointerId: number;
+    startClientX: number;
+    startClientY: number;
+    startX: number;
+    startY: number;
+  } | null>(null);
+  const handleDragStart = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startClientX: event.clientX,
+      startClientY: event.clientY,
+      startX: contextMenu.x,
+      startY: contextMenu.y,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const handleDragMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onMove(
+      drag.startX + event.clientX - drag.startClientX,
+      drag.startY + event.clientY - drag.startClientY,
+    );
+  };
+  const handleDragEnd = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (dragRef.current?.pointerId !== event.pointerId) return;
+    event.stopPropagation();
+    dragRef.current = null;
+  };
 
   return (
     <div
@@ -97,10 +136,24 @@ const RenderTextPreviewContextMenu = ({
         top: `${contextMenu.y}px`,
       }}
       onPointerDown={(event) => event.stopPropagation()}
+      onWheelCapture={(event) => event.stopPropagation()}
       onContextMenu={(event) => event.preventDefault()}
       role="menu"
       aria-label={t('dashboard.renderText.regionActions.aria')}
     >
+      <button
+        type="button"
+        className="koma-ctx__drag-handle"
+        aria-label="Move context menu"
+        title="Drag to move this menu"
+        onPointerDown={handleDragStart}
+        onPointerMove={handleDragMove}
+        onPointerUp={handleDragEnd}
+        onPointerCancel={handleDragEnd}
+      >
+        <GripVertical size={12} />
+        <span>MOVE MENU</span>
+      </button>
       <span className="koma-ctx__label">{tLoose('renderPreview.textLabel')}</span>
 
       <button
