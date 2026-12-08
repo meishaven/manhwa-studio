@@ -1,3 +1,4 @@
+import { useRef, type ChangeEvent } from "react";
 import { m } from "framer-motion";
 import {
   Circle, Square, SquareDashed, ScanSearch, Copy, Trash2, Save, Library, Paintbrush, RotateCcw,
@@ -70,6 +71,9 @@ interface TypographerToolboxProps {
   onSetAllTextUppercase?: (uppercase: boolean) => void;
   onInstallRecommendedFontPack?: () => void;
   onRefreshFonts?: () => void;
+  onImportFont?: (event: ChangeEvent<HTMLInputElement>, familyOverride?: string) => Promise<void>;
+  fontImporting?: boolean;
+  fontImportError?: string | null;
   fontPackInstalling?: boolean;
 }
 
@@ -82,6 +86,7 @@ const TOOLS = [
 
 export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
   const { t } = useI18n();
+  const bobbyFontInputRef = useRef<HTMLInputElement | null>(null);
   const {
     activeImageName, activeRegion, regionsCount, session, selectedTool,
     snapshotName, selectedSnapshotId,
@@ -266,12 +271,26 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
           <button type="button" className={btnGhost + " w-full"} disabled={!props.onInstallRecommendedFontPack || props.fontPackInstalling}
             onClick={props.onInstallRecommendedFontPack}>{props.fontPackInstalling ? "Installing font pack…" : "Install Webtoon / Manhwa Font Pack"}</button>
           <button type="button" className={btnGhost + " w-full"} disabled={!props.onRefreshFonts}
-            onClick={props.onRefreshFonts}>Refresh Installed Fonts (Bobby Jones Soft)</button>
+            onClick={props.onRefreshFonts}>Refresh Installed Fonts</button>
+          <input
+            ref={bobbyFontInputRef}
+            type="file"
+            accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
+            className="sr-only"
+            aria-label="Choose Bobby Jones Soft font file"
+            onChange={(event) => { if (props.onImportFont) void props.onImportFont(event, "Bobby Jones Soft"); }}
+          />
+          <button type="button" className={btnGhost + " w-full"}
+            disabled={!props.onImportFont || props.fontImporting}
+            onClick={() => bobbyFontInputRef.current?.click()}>
+            {props.fontImporting ? "Importing Bobby Jones Soft…" : "Import Bobby Jones Soft Font File"}
+          </button>
+          {props.fontImportError && <p className="font-mono text-[9px] text-crimson" role="alert">{props.fontImportError}</p>}
           <p className="mt-2 font-mono text-[9px] leading-relaxed text-paper/40">
             {props.availableFonts?.some((font) => /bobby/i.test(font) && /jones/i.test(font) && /soft/i.test(font))
               ? "Bobby Jones Soft detected. Select it from Font family above."
-              : "Bobby Jones Soft is not bundled. Install your licensed copy as a Windows system font, then refresh this list."}
-            {" "}AiAN can use the installed family locally, but does not package or redistribute the proprietary font file.{" "}
+              : "Bobby Jones Soft is not installed yet. Use Import Bobby Jones Soft Font File to load a copy you already have into this PC's local AiAN font library."}
+            {" "}The imported file stays in your local AiAN user data and is not included in the installer or uploaded.{" "}
             <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="text-gold underline">View licence options</a>.
           </p>
         </div>
