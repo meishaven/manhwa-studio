@@ -251,11 +251,11 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className={btnPrimary} disabled={!props.onMatchSourceStyle || props.matchingSourceStyle}
-                onClick={props.onMatchSourceStyle}>{props.matchingSourceStyle ? "Matching…" : "Match Page Styles"}</button>
+                onClick={props.onMatchSourceStyle}>{props.matchingSourceStyle ? "Matching…" : "Match Korean Lettering"}</button>
               <button type="button" className={btnGhost} disabled={!props.onAutoContrast}
                 onClick={props.onAutoContrast}>Auto Contrast</button>
               <button type="button" className={btnGhost + " w-full"} disabled={!props.onMatchBubblePalette}
-                onClick={props.onMatchBubblePalette}>Match Bubble Palette</button>
+                onClick={props.onMatchBubblePalette}>Match Bubble Background</button>
             </div>
             <p className="font-mono text-[9px] leading-relaxed text-paper/40">Analyzes translated bubbles on the current page and applies the closest installed source font, weight, fill and outline to each overlay. First use downloads an optional 145 MB model; its hosted weight mirror has no explicit license metadata, so this is experimental.</p>
           </div>
