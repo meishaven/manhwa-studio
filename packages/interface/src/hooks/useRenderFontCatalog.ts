@@ -137,25 +137,60 @@ export function useRenderFontCatalog({ onImportSuccess }: UseRenderFontCatalogAr
 
   const handleRenderFontImport = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
     const desktopFontsApi = desktopBridge.desktop?.api?.fonts;
-    const file = event.currentTarget.files?.[0];
+    const files = Array.from(event.currentTarget.files ?? []);
     const requestedFamily = event.currentTarget.dataset.fontFamily?.trim() ?? "";
     event.currentTarget.value = '';
-    if (!file || !desktopFontsApi) return;
+    if (files.length === 0 || !desktopFontsApi) return;
 
     setFontCatalogImporting(true);
     setFontCatalogError(null);
     try {
-      const arrayBuffer = await file.arrayBuffer();
-      const base64 = arrayBufferToBase64(arrayBuffer);
-      await desktopFontsApi.import({
-        fileName: file.name,
-        contentBase64: base64,
-        family: requestedFamily || file.name.replace(/\.[^.]+$/, ''),
-      });
-      await loadRenderFontCatalog();
-      onImportSuccess(`Font "${file.name}" imported successfully.`);
-    } catch (error) {
-      setFontCatalogError(error instanceof Error ? error.message : 'Failed to import the font.');
+      const supportedExtensions = new Set([".ttf", ".otf", ".woff", ".woff2"]);
+      const importedNames: string[] = [];
+      const failures: string[] = [];
+
+      for (const file of files) {
+        const extension = file.name.match(/\\.[^.]+$/)?.[0]?.toLowerCase() ?? "";
+        if (!supportedExtensions.has(extension)) {
+          failures.push(`${file.name}: unsupported format.`);
+          continue;
+        }
+        if (file.size < 256 || file.size > 12 * 1024 * 1024) {
+          failures.push(`${file.name}: file size must be between 256 bytes and 12 MB.`);
+          continue;
+        }
+
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const base64 = arrayBufferToBase64(arrayBuffer);
+          await desktopFontsApi.import({
+            fileName: file.name,
+            contentBase64: base64,
+            // When importing a pack, preserve each filename as its own picker family
+            // so Regular, Outline and Rough variants do not overwrite one another.
+            family: requestedFamily || file.name.replace(/\\.[^.]+$/, ''),
+          });
+          importedNames.push(file.name);
+        } catch (error) {
+          failures.push(`${file.name}: ${error instanceof Error ? error.message : "import failed"}`);
+        }
+      }
+
+      if (importedNames.length > 0) {
+        await loadRenderFontCatalog();
+        onImportSuccess(
+          importedNames.length === 1
+            ? `Font "${importedNames[0]}" imported successfully.`
+            : `${importedNames.length} font files imported successfully.`,
+        );
+      }
+
+      if (failures.length > 0) {
+        const summary = importedNames.length > 0
+          ? `Imported ${importedNames.length} font file(s); some files could not be imported. `
+          : "No font files were imported. ";
+        setFontCatalogError(summary + failures.join(" "));
+      }
     } finally {
       setFontCatalogImporting(false);
     }
