@@ -365,11 +365,11 @@ export const TypographerToolboxClassic = ({
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onRefreshFonts}
             onClick={onRefreshFonts}>Refresh Installed Fonts</button>
           <label className="koma-btn koma-btn--ghost w-full cursor-pointer text-center">
-            {fontImporting ? "Importing font…" : "Import Bobby Jones Soft Font File"}
+            {fontImporting ? "Importing font…" : "Import Bobby Jones Font Files"}
             <input
               type="file"
               accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
-              data-font-family="Bobby Jones Soft"
+              multiple
               className="sr-only"
               disabled={!onImportFont || fontImporting}
               onChange={onImportFont}
@@ -377,9 +377,9 @@ export const TypographerToolboxClassic = ({
           </label>
           <p className="koma-tools-hint mt-2">
             {availableFonts.some((font) => /bobby/i.test(font) && /jones/i.test(font) && /soft/i.test(font))
-              ? "Bobby Jones Soft is available. Select it from Font family above."
-              : "Bobby Jones Soft is not built into AiAN. Import your own licensed .ttf, .otf, .woff or .woff2 file above; it will be stored locally in this app."}
-            {" "}The imported font is stored only in your local AiAN user data and is not included in the installer or shared with other users.{" "}
+              ? "Bobby Jones font styles are available. Select the exact style from Font family above."
+              : "The Bobby Jones pack is not built into AiAN. Extract the ZIP, select one or more licensed .ttf, .otf, .woff or .woff2 files above, and import them. Original filenames become the font picker names."}
+            {" "}Imported font files are stored only in your local AiAN user data; they are not included in the installer or shared with other users.{" "}
             <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View licence options</a>.
           </p>
         </div>

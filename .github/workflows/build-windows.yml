@@ -9,6 +9,7 @@ on:
       - work/1.0.6.1-stability-and-control
       - work/1.0.6.2-lettering-nsfw
       - work/1.0.6.3-lettering-controls-model-favorites
+      - work/1.0.6.4-bobby-jones-font-import
   workflow_dispatch:
 
 concurrency:
@@ -66,7 +67,7 @@ jobs:
       - name: Build AiAN Studio application
         working-directory: apps/electron
         env:
-          AIAN_APP_VERSION_OVERRIDE: "1.0.6.3"
+          AIAN_APP_VERSION_OVERRIDE: "1.0.6.4"
         run: bun run build:app
 
       - name: Prepare direct NSIS 3.12 executable
@@ -152,7 +153,7 @@ jobs:
         # Use the fixed v26 builder with the checksum-pinned NSIS 3.12 executable.
         env:
           DEBUG: electron-builder*
-        run: npx --yes electron-builder@26.18.1 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.buildVersion=1.0.6.3 --config.directories.output=release-desktop/ci
+        run: npx --yes electron-builder@26.18.1 --win nsis --x64 --publish never --config.forceCodeSigning=false --config.buildVersion=1.0.6.4 --config.directories.output=release-desktop/ci
 
       - name: Capture and replay generated NSIS input
         if: always()
@@ -461,18 +462,18 @@ jobs:
           Write-Host "Verified shortcuts:"
           $matchingShortcuts | ForEach-Object { Write-Host $_ }
 
-      - name: Label standalone installer as AiAN Studio 1.0.6.3
-        if: github.ref == 'refs/heads/work/1.0.6.3-lettering-controls-model-favorites'
+      - name: Label standalone installer as AiAN Studio 1.0.6.4
+        if: github.ref == 'refs/heads/work/1.0.6.4-bobby-jones-font-import'
         shell: pwsh
         run: |
           # electron-builder uses the package's valid SemVer version (1.0.6)
-          # for the artifactName. Keep the four-part 1.0.6.3 build version
+          # for the artifactName. Keep the four-part 1.0.6.4 build version
           # in installer metadata and rename the standalone preview artifact.
           $installer = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6-win-x64.exe"
           if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
             throw "Expected base Windows installer is missing: $installer"
           }
-          $versionedInstaller = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6.3-win-x64.exe"
+          $versionedInstaller = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6.4-win-x64.exe"
           if (Test-Path -LiteralPath $versionedInstaller) {
             Remove-Item -LiteralPath $versionedInstaller -Force
           }
@@ -507,20 +508,20 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Publish AiAN Studio 1.0.6.3 preview as standalone EXE
+      - name: Publish AiAN Studio 1.0.6.4 preview as standalone EXE
         continue-on-error: true
-        if: github.ref == 'refs/heads/work/1.0.6.3-lettering-controls-model-favorites'
+        if: github.ref == 'refs/heads/work/1.0.6.4-bobby-jones-font-import'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $installer = "apps/electron/release-desktop/ci/AiAN-Studio-1.0.6.3-win-x64.exe"
+          $installer = "apps/electron/release-desktop/ci/AiAN-Studio-1.0.6.4-win-x64.exe"
           if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
-            throw "The standalone AiAN Studio 1.0.6.3 installer is missing."
+            throw "The standalone AiAN Studio 1.0.6.4 installer is missing."
           }
-          $tag = "aian-studio-v1.0.6.3-preview-build-${{ github.run_number }}"
-          $title = "AiAN Studio 1.0.6.3 Preview - Windows x64"
-          $notes = "Preview build for PR #29. This release contains the standalone Windows x64 installer only. Built from commit ${{ github.sha }}."
+          $tag = "aian-studio-v1.0.6.4-preview-build-${{ github.run_number }}"
+          $title = "AiAN Studio 1.0.6.4 Preview - Windows x64"
+          $notes = "Preview build for PR #30. This release contains the standalone Windows x64 installer only. Built from commit ${{ github.sha }}."
           gh release create $tag $installer --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title $title --notes $notes --prerelease
 
       - name: Publish standalone installer as GitHub Release asset

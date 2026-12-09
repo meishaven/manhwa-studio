@@ -274,11 +274,11 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
           <button type="button" className={btnGhost + " w-full"} disabled={!props.onRefreshFonts}
             onClick={props.onRefreshFonts}>Refresh Installed Fonts</button>
           <label className={btnGhost + " w-full cursor-pointer text-center"}>
-            {props.fontImporting ? "Importing font…" : "Import Bobby Jones Soft Font File"}
+            {props.fontImporting ? "Importing font…" : "Import Bobby Jones Font Files"}
             <input
               type="file"
               accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
-              data-font-family="Bobby Jones Soft"
+              multiple
               className="sr-only"
               disabled={!props.onImportFont || props.fontImporting}
               onChange={props.onImportFont}
@@ -286,9 +286,9 @@ export const TypographerToolboxNoir = (props: TypographerToolboxProps) => {
           </label>
           <p className="mt-2 font-mono text-[9px] leading-relaxed text-paper/40">
             {props.availableFonts?.some((font) => /bobby/i.test(font) && /jones/i.test(font) && /soft/i.test(font))
-              ? "Bobby Jones Soft is available. Select it from Font family above."
-              : "Bobby Jones Soft is not built into AiAN. Import your own licensed .ttf, .otf, .woff or .woff2 file above; it will be stored locally in this app."}
-            {" "}The imported font is stored only in your local AiAN user data and is not included in the installer or shared with other users.{" "}
+              ? "Bobby Jones font styles are available. Select the exact style from Font family above."
+              : "The Bobby Jones pack is not built into AiAN. Extract the ZIP, select one or more licensed .ttf, .otf, .woff or .woff2 files above, and import them. Original filenames become the font picker names."}
+            {" "}Imported font files are stored only in your local AiAN user data; they are not included in the installer or shared with other users.{" "}
             <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="text-gold underline">View licence options</a>.
           </p>
         </div>
