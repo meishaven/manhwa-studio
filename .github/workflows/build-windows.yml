@@ -467,7 +467,7 @@ jobs:
         shell: pwsh
         run: |
           # electron-builder uses the package's valid SemVer version (1.0.6)
-          # for the artifactName. Keep the four-part 1.0.6.3 build version
+          # for the artifactName. Keep the four-part 1.0.6.4 build version
           # in installer metadata and rename the standalone preview artifact.
           $installer = Join-Path "apps/electron/release-desktop/ci" "AiAN-Studio-1.0.6-win-x64.exe"
           if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
@@ -508,7 +508,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Publish AiAN Studio 1.0.6.3 preview as standalone EXE
+      - name: Publish AiAN Studio 1.0.6.4 preview as standalone EXE
         continue-on-error: true
         if: github.ref == 'refs/heads/work/1.0.6.4-bobby-jones-font-import'
         shell: pwsh
@@ -517,7 +517,7 @@ jobs:
         run: |
           $installer = "apps/electron/release-desktop/ci/AiAN-Studio-1.0.6.4-win-x64.exe"
           if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) {
-            throw "The standalone AiAN Studio 1.0.6.3 installer is missing."
+            throw "The standalone AiAN Studio 1.0.6.4 installer is missing."
           }
           $tag = "aian-studio-v1.0.6.4-preview-build-${{ github.run_number }}"
           $title = "AiAN Studio 1.0.6.4 Preview - Windows x64"
