@@ -150,7 +150,7 @@ export function useRenderFontCatalog({ onImportSuccess }: UseRenderFontCatalogAr
       const failures: string[] = [];
 
       for (const file of files) {
-        const extension = file.name.match(/\\.[^.]+$/)?.[0]?.toLowerCase() ?? "";
+        const extension = file.name.match(/\.[^.]+$/)?.[0]?.toLowerCase() ?? "";
         if (!supportedExtensions.has(extension)) {
           failures.push(`${file.name}: unsupported format.`);
           continue;
@@ -168,7 +168,7 @@ export function useRenderFontCatalog({ onImportSuccess }: UseRenderFontCatalogAr
             contentBase64: base64,
             // When importing a pack, preserve each filename as its own picker family
             // so Regular, Outline and Rough variants do not overwrite one another.
-            family: requestedFamily || file.name.replace(/\\.[^.]+$/, ''),
+            family: requestedFamily || file.name.replace(/\.[^.]+$/, ''),
           });
           importedNames.push(file.name);
         } catch (error) {
