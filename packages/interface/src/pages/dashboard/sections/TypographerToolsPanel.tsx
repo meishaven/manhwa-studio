@@ -46,7 +46,7 @@ const sampleKoreanLetterPalette = (
     segmentBoxes?: SourceSampleBox[];
     mergedSegmentBoxes?: SourceSampleBox[];
   },
-): ReturnType<typeof inferSourceLetterPalette> => {
+): { palette: NonNullable<ReturnType<typeof inferSourceLetterPalette>> | ReturnType<typeof contrastPaletteForBackground>; sourceMatched: boolean } | null => {
   const [rx1, ry1, rx2, ry2] = region.bbox;
   const regionWidth = Math.max(1, rx2 - rx1);
   const regionHeight = Math.max(1, ry2 - ry1);
@@ -99,7 +99,29 @@ const sampleKoreanLetterPalette = (
   }
 
   if (background.length === 0 || foreground.length === 0) return null;
-  return inferSourceLetterPalette(foreground, background);
+
+  const sourcePalette = inferSourceLetterPalette(foreground, background);
+  if (sourcePalette) {
+    return { palette: sourcePalette, sourceMatched: true };
+  }
+
+  // Some pages have very thin glyphs, noisy OCR boxes or low-resolution text.
+  // When the source glyph colour cannot be isolated safely, use the local
+  // bubble ring to choose a high-contrast fill/outline instead of leaving the
+  // old/default lettering colour unchanged.
+  const channelMedian = (channel: number): number => {
+    const values = background.map((sample) => sample[channel]).sort((a, b) => a - b);
+    return values[Math.floor(values.length / 2)] ?? 128;
+  };
+  const averageBackground: [number, number, number] = [
+    channelMedian(0),
+    channelMedian(1),
+    channelMedian(2),
+  ];
+  return {
+    palette: contrastPaletteForBackground(averageBackground),
+    sourceMatched: false,
+  };
 };
 
 
@@ -444,13 +466,18 @@ export default function TypographerToolsPanel({
       const bitmap = await createImageBitmap(await activeImage.file.toBlob());
       try {
         let applied = 0;
+        let sourceMatched = 0;
+        let contrastFallback = 0;
         const translatedIds = new Set(editableRegions.map((region) => region.id));
         const nextRegions = activeImageDetections.map((region) => {
           if (!translatedIds.has(region.id)) return region;
-          const palette = sampleKoreanLetterPalette(bitmap, region);
+          const sampled = sampleKoreanLetterPalette(bitmap, region);
           const baseStyle = resolvePageRegionStyle(region);
-          if (!palette || !baseStyle) return region;
+          if (!sampled || !baseStyle) return region;
+          const palette = sampled.palette;
           applied += 1;
+          if (sampled.sourceMatched) sourceMatched += 1;
+          else contrastFallback += 1;
           return {
             ...region,
             renderStyle: {
@@ -477,8 +504,12 @@ export default function TypographerToolsPanel({
         });
         if (applied > 0) {
           updateAioRegionsForImage(activeImage.id, nextRegions, activeSelectedRegion?.id ?? null);
+          const details = [
+            sourceMatched > 0 ? `source colours on ${sourceMatched}` : "",
+            contrastFallback > 0 ? `contrast-safe colours on ${contrastFallback}` : "",
+          ].filter(Boolean).join(" and ");
           setTonedStatus(
-            `Matched Korean letter colours on ${applied} bubble(s), including the source fill, outline and soft edge.`,
+            `Applied readable lettering to ${applied} bubble(s): ${details}.`,
             "success",
           );
         } else {
