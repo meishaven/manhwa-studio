@@ -194,6 +194,27 @@ describe('useAioPipelineStore', () => {
     expect(storageMap.has(AIO_CLEAN_VIA_AI_STORAGE_KEY)).toBe(false);
   });
 
+  it('restores valid model choices from a partial older selection record', async () => {
+    const partialSelection = {
+      recognizeText: 'paddleocr_ko_v5',
+      getTranslations: 'gemini_2_5_flash',
+    };
+    storageMap.set(AIO_STAGE_SELECTION_STORAGE_KEY, JSON.stringify(partialSelection));
+
+    vi.resetModules();
+    const { useAioPipelineStore: freshStore } = await import(
+      '@/pages/dashboard/stores/aio-pipeline-store'
+    );
+
+    expect(freshStore.getState().aioStageSelection).toEqual({
+      detectText: 'font_rtdetr_v2',
+      recognizeText: 'paddleocr_ko_v5',
+      getTranslations: 'gemini_2_5_flash',
+      segmentText: 'baka_content_cc',
+      cleanImage: 'aot',
+    });
+  });
+
   it('persists the ai clean model key and instructions', () => {
     useAioPipelineStore.getState().setAioCleanAiModelKey('custom_clean:abc');
     useAioPipelineStore.getState().setAioCleanAiInstructions('Keep linework');
