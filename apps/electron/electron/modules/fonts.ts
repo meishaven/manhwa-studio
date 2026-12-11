@@ -123,6 +123,31 @@ const listDesktopSystemFonts = async (): Promise<string[]> => {
   return families.length > 0 ? families : DEFAULT_SYSTEM_FONTS;
 };
 
+const BUILT_IN_BOBBY_JONES_FONTS: readonly { family: string; fileName: string }[] = [
+  { family: "Bobby Jones Soft", fileName: "bobby-jones-soft.woff2" },
+  { family: "Bobby Jones Soft Outline", fileName: "bobby-jones-soft-outline.woff2" },
+  { family: "Bobby Rough Soft", fileName: "bobby-rough-soft.woff2" },
+  { family: "Bobby Rough Soft Outline", fileName: "bobby-rough-soft-outline.woff2" },
+];
+
+const listDesktopBundledFonts = (): DesktopFontEntry[] => {
+  // These licensed families ship inside the application resources; they are
+  // read-only built-ins and never copied into the user's custom-font folder.
+  const fontsDir = path.join(app.getAppPath(), "resources", "fonts", "bobby-jones");
+  return BUILT_IN_BOBBY_JONES_FONTS.flatMap(({ family, fileName }) => {
+    const fullPath = path.join(fontsDir, fileName);
+    if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) return [];
+    const extension = path.extname(fileName).toLowerCase();
+    const buffer = fs.readFileSync(fullPath);
+    return [{
+      id: `builtin-bobby-jones:${fileName}`,
+      family,
+      fileName,
+      dataUrl: buildDesktopFontDataUrl(extension, buffer),
+    }];
+  });
+};
+
 const listDesktopCustomFonts = (): DesktopFontEntry[] => {
   const fontsDir = ensureDesktopFontsDir();
   const manifest = readDesktopFontsManifest();
@@ -154,7 +179,7 @@ const listDesktopCustomFonts = (): DesktopFontEntry[] => {
   }
 
   writeDesktopFontsManifest(nextManifest);
-  return entries.sort((a, b) => a.family.localeCompare(b.family, "pt-BR"));
+  return [...listDesktopBundledFonts(), ...entries].sort((a, b) => a.family.localeCompare(b.family, "pt-BR"));
 };
 
 // ---------------------------------------------------------------------------
@@ -454,6 +479,8 @@ export {
   buildDesktopFontDataUrl,
   listDesktopSystemFonts,
   listDesktopCustomFonts,
+  listDesktopBundledFonts,
+  BUILT_IN_BOBBY_JONES_FONTS,
   setupDesktopFontIpcHandlers,
   installRecommendedLetteringPack,
   getLatinWoff2Url,
