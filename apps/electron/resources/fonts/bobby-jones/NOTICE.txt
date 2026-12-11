@@ -1,0 +1,13 @@
+Bobby Jones font family — third-party font notice
+
+Font family: Bobby Jones (including Bobby Jones Soft and Bobby Rough Soft styles)
+Foundry / copyright holder: Tom Chalky — An Inspiration Hut Ltd
+License: Custom unlimited license, perpetual and worldwide, confirmed in writing by the foundry on 10 December 2026.
+
+The foundry confirmed that the supplied license covers bundling these font files inside AiAN Studio as a desktop application, allowing users to select a face, edit text and render output. The foundry confirmed there is no additional license tier, per-user fee or per-install fee for this application embedding use.
+
+The foundry identified an incorrect Preview & Print embedding flag (OS/2 fsType 0x0004) in the reissued font files and expressly authorized patching that flag under the license. The bundled files set OS/2 fsType to 0x0008 (Editable). Only the embedding-permission flag and the normal font-file checksums were changed; the font outlines were preserved.
+
+These fonts are embedded as part of AiAN Studio's application resources. They are not offered as a standalone font product or as a separately sublicensed font library.
+
+The user-provided license certificate and correspondence are retained by the licensee and are not included in this public repository.
