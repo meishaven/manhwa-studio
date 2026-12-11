@@ -157,6 +157,39 @@ describe("source lettering style", () => {
     expect(palette?.outlineWidth).toBeGreaterThan(0);
   });
 
+  it("rejects colours already present in a patterned bubble background", () => {
+    const background = [
+      ...Array.from({ length: 18 }, () => [247, 211, 224] as const),
+      ...Array.from({ length: 18 }, () => [238, 196, 211] as const),
+      ...Array.from({ length: 18 }, () => [225, 180, 200] as const),
+      ...Array.from({ length: 18 }, () => [210, 160, 185] as const),
+    ];
+    const foreground = [
+      ...Array.from({ length: 80 }, () => [210, 160, 185] as const),
+      ...Array.from({ length: 46 }, () => [250, 245, 248] as const),
+      ...Array.from({ length: 26 }, () => [222, 112, 150] as const),
+    ];
+
+    const palette = inferSourceLetterPalette(foreground, background);
+
+    expect(palette?.fill).toBe("#faf5f8");
+    expect(palette?.outline).toBe("#de7096");
+    expect(palette?.outlineWidth).toBeGreaterThan(0);
+  });
+
+  it("does not mistake sparse high-contrast noise for a letter outline", () => {
+    const foreground = [
+      ...Array.from({ length: 60 }, () => [250, 245, 248] as const),
+      ...Array.from({ length: 2 }, () => [20, 220, 30] as const),
+    ];
+    const background = Array.from({ length: 24 }, () => [247, 211, 224] as const);
+
+    const palette = inferSourceLetterPalette(foreground, background);
+
+    expect(palette?.fill).toBe("#faf5f8");
+    expect(palette?.outlineWidth).toBe(0);
+  });
+
   it("returns no source palette when the crop has no useful foreground contrast", () => {
     const sameColour = Array.from({ length: 30 }, () => [242, 220, 228] as const);
     expect(inferSourceLetterPalette(sameColour, sameColour)).toBeNull();
