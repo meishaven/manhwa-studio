@@ -365,7 +365,7 @@ export const TypographerToolboxClassic = ({
           <button type="button" className="koma-btn koma-btn--ghost w-full" disabled={!onRefreshFonts}
             onClick={onRefreshFonts}>Refresh Installed Fonts</button>
           <label className="koma-btn koma-btn--ghost w-full cursor-pointer text-center">
-            {fontImporting ? "Importing font…" : "Import Bobby Jones Font Files"}
+            {fontImporting ? "Importing font…" : "Import Additional Font Files"}
             <input
               type="file"
               accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
@@ -377,9 +377,9 @@ export const TypographerToolboxClassic = ({
           </label>
           <p className="koma-tools-hint mt-2">
             {availableFonts.some((font) => /bobby/i.test(font) && /jones/i.test(font) && /soft/i.test(font))
-              ? "Bobby Jones font styles are available. Select the exact style from Font family above."
-              : "The Bobby Jones pack is not built into AiAN. Extract the ZIP, select one or more licensed .ttf, .otf, .woff or .woff2 files above, and import them. Original filenames become the font picker names."}
-            {" "}Imported font files are stored only in your local AiAN user data; they are not included in the installer or shared with other users.{" "}
+              ? "Bobby Jones Soft, Bobby Jones Soft Outline, Bobby Rough Soft and Bobby Rough Soft Outline are included automatically. Select a style from Font family above."
+              : "The four licensed Bobby Jones styles are built into AiAN and ready to use. Import Additional Font Files is only for other custom fonts."}
+            {" "}The bundled Bobby Jones fonts are part of AiAN. Additional custom fonts are stored only in your local user data.{" "}
             <a href="https://www.myfonts.com/products/soft-regular-bobby-jones-618905/licenses" target="_blank" rel="noreferrer" className="underline">View licence options</a>.
           </p>
         </div>
