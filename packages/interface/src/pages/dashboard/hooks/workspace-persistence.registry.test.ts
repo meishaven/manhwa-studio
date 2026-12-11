@@ -46,6 +46,7 @@ import { useTypographerStore } from '../stores/typographer-store';
 import { useEnhanceStore } from '../stores/enhance-store';
 import { useUtilityStore } from '../stores/utility-store';
 import { useWorkspacePersistenceStore } from '../stores/workspace-persistence-store';
+import { AIO_STAGE_SELECTION_STORAGE_KEY } from '../stores/aio-pipeline-storage';
 
 // jsdom lacks Blob.prototype.arrayBuffer (lib.dom declares it; this runtime
 // does not ship it). The capture codecs read binaries through arrayBuffer();
@@ -520,6 +521,7 @@ const applyRestored = (
 describe('workspace persistence registry', () => {
   beforeEach(() => {
     vi.spyOn(Date, 'now').mockReturnValue(FROZEN_NOW_MS);
+    window.localStorage.removeItem(AIO_STAGE_SELECTION_STORAGE_KEY);
     seedWorkspaceStores();
   });
 
@@ -539,6 +541,33 @@ describe('workspace persistence registry', () => {
     );
     expect(buildWorkspaceAutosaveSignature(rebuiltState)).toBe(
       buildWorkspaceAutosaveSignature(liveState),
+    );
+  });
+
+  it('keeps the latest local model selection when restoring an older workspace snapshot', async () => {
+    const workspaceSelection = {
+      ...useAioPipelineStore.getState().aioStageSelection,
+      recognizeText: 'manga_ocr',
+      getTranslations: 'google_translate',
+    };
+    useAioPipelineStore.setState({ aioStageSelection: workspaceSelection });
+
+    // Capture a workspace that predates the user's most recent model choices.
+    const payload = await captureWorkspaceDocument(buildWorkspaceCaptureState(null));
+    const restored = await restoreWorkspaceDocument(payload);
+
+    const lastUsedSelection = {
+      ...workspaceSelection,
+      recognizeText: 'paddleocr_ko_v5',
+      getTranslations: 'gemini_2_5_flash',
+    };
+    useAioPipelineStore.getState().setAioStageSelection(lastUsedSelection);
+
+    applyRestored(restored);
+
+    expect(useAioPipelineStore.getState().aioStageSelection).toEqual(lastUsedSelection);
+    expect(window.localStorage.getItem(AIO_STAGE_SELECTION_STORAGE_KEY)).toBe(
+      JSON.stringify(lastUsedSelection),
     );
   });
 
