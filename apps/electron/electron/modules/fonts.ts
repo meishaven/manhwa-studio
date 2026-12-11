@@ -140,7 +140,6 @@ const listDesktopBundledFonts = (): DesktopFontEntry[] => {
   const archivePath = path.join(
     app.getAppPath(),
     "resources",
-    "fonts",
     "AiAN-Studio-Bobby-Jones-Assets.zip",
   );
   if (!fs.existsSync(archivePath)) return [];
