@@ -10,7 +10,6 @@ on:
       - work/1.0.6.2-lettering-nsfw
       - work/1.0.6.3-lettering-controls-model-favorites
       - work/1.0.6.5-bobby-jones-font-import
-      - work/1.0.6.5-bundled-bobby-jones-fonts
   workflow_dispatch:
 
 concurrency:
