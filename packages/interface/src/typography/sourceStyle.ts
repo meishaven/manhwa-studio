@@ -254,15 +254,55 @@ export const inferSourceLetterPalette = (
     channelMedian(backgroundSamples, 2),
   ];
 
-  const clusters = new Map<string, { count: number; red: number; green: number; blue: number }>();
+  // A single median is not enough for patterned or gradient bubbles: a
+  // background colour in the centre of the text crop may differ substantially
+  // from that median. Compare each candidate pixel against a small, evenly
+  // sampled palette from the surrounding ring as well. This stays inexpensive
+  // on older PCs while preventing common bubble textures from winning as
+  // "letter fill".
+  const referenceStep = Math.max(1, Math.ceil(backgroundSamples.length / 48));
+  const backgroundReferences = backgroundSamples.filter(
+    (_sample, index) => index % referenceStep === 0,
+  ).slice(0, 48);
+
+  const nearestBackgroundDistance = (sample: RgbSample): number => {
+    let nearest = Number.POSITIVE_INFINITY;
+    for (const reference of backgroundReferences) {
+      nearest = Math.min(nearest, rgbDistance(sample, reference));
+      if (nearest <= 12) return nearest;
+    }
+    return nearest;
+  };
+
+  const clusters = new Map<string, {
+    count: number;
+    red: number;
+    green: number;
+    blue: number;
+    nearestBackgroundDistance: number;
+  }>();
   for (const sample of foregroundSamples) {
-    if (rgbDistance(sample, background) < 34) continue;
+    const medianDistance = rgbDistance(sample, background);
+    const localDistance = nearestBackgroundDistance(sample);
+    // Pixels similar to any colour already present in the surrounding bubble
+    // ring are background, even when the bubble has a non-uniform fill.
+    if (medianDistance < 30 || localDistance < 24) continue;
     const key = sample.map((channel) => Math.round(channel / 16)).join(":");
-    const cluster = clusters.get(key) ?? { count: 0, red: 0, green: 0, blue: 0 };
+    const cluster = clusters.get(key) ?? {
+      count: 0,
+      red: 0,
+      green: 0,
+      blue: 0,
+      nearestBackgroundDistance: Number.POSITIVE_INFINITY,
+    };
     cluster.count += 1;
     cluster.red += sample[0];
     cluster.green += sample[1];
     cluster.blue += sample[2];
+    cluster.nearestBackgroundDistance = Math.min(
+      cluster.nearestBackgroundDistance,
+      localDistance,
+    );
     clusters.set(key, cluster);
   }
 
@@ -274,13 +314,19 @@ export const inferSourceLetterPalette = (
         cluster.green / cluster.count,
         cluster.blue / cluster.count,
       ];
-      const contrast = rgbDistance(color, background);
       const saturation = rgbSaturation(color);
       // Dialogue fill is normally the densest, relatively neutral glyph core;
       // coloured outline/glow pixels are retained as a separate second layer.
       const fillScore = cluster.count * (1.25 - Math.min(1, saturation) * 0.62);
       const outlineScore = cluster.count * (0.82 + Math.min(1, saturation) * 0.48);
-      return { color, count: cluster.count, contrast, saturation, fillScore, outlineScore };
+      return {
+        color,
+        count: cluster.count,
+        nearestBackgroundDistance: cluster.nearestBackgroundDistance,
+        saturation,
+        fillScore,
+        outlineScore,
+      };
     })
     .sort((left, right) => right.fillScore - left.fillScore);
 
@@ -289,7 +335,11 @@ export const inferSourceLetterPalette = (
 
   const outline = ranked
     .slice(1)
-    .filter((candidate) => rgbDistance(candidate.color, fill.color) >= 28)
+    .filter((candidate) =>
+      candidate.count >= Math.max(2, Math.ceil(fill.count * 0.06)) &&
+      candidate.nearestBackgroundDistance >= 24 &&
+      rgbDistance(candidate.color, fill.color) >= 28,
+    )
     .sort((left, right) => right.outlineScore - left.outlineScore)[0];
 
   return {

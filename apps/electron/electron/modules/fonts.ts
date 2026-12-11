@@ -3,6 +3,7 @@
  * Extracted from electron/main.ts during God File decomposition.
  */
 import { app, net } from "electron";
+import { unzipSync } from "fflate";
 import path from "node:path";
 import fs from "node:fs";
 import { registerSecureIpcHandler } from "./shared.ts";
@@ -123,6 +124,42 @@ const listDesktopSystemFonts = async (): Promise<string[]> => {
   return families.length > 0 ? families : DEFAULT_SYSTEM_FONTS;
 };
 
+const BUILT_IN_BOBBY_JONES_FONTS: readonly { family: string; fileName: string }[] = [
+  { family: "Bobby Jones Soft", fileName: "Bobby Jones Soft.otf" },
+  { family: "Bobby Jones Soft Outline", fileName: "Bobby Jones Soft Outline.otf" },
+  { family: "Bobby Rough Soft", fileName: "Bobby Rough Soft.ttf" },
+  { family: "Bobby Rough Soft Outline", fileName: "Bobby Rough Soft Outline.ttf" },
+];
+
+let bundledBobbyJonesFontsCache: DesktopFontEntry[] | null = null;
+
+const listDesktopBundledFonts = (): DesktopFontEntry[] => {
+  if (bundledBobbyJonesFontsCache) return bundledBobbyJonesFontsCache;
+  // The licensed font archive is bundled as one resource file. It is not
+  // extracted to disk or exposed as a standalone font download.
+  const archivePath = path.join(
+    app.getAppPath(),
+    "resources",
+    "AiAN-Studio-Bobby-Jones-Assets.zip",
+  );
+  if (!fs.existsSync(archivePath)) return [];
+
+  const archive = unzipSync(fs.readFileSync(archivePath));
+  bundledBobbyJonesFontsCache = BUILT_IN_BOBBY_JONES_FONTS.flatMap(({ family, fileName }) => {
+    const archiveEntry = archive[`fonts/bobby-jones/${fileName}`];
+    if (!archiveEntry) return [];
+    const extension = path.extname(fileName).toLowerCase();
+    const buffer = Buffer.from(archiveEntry);
+    return [{
+      id: `builtin-bobby-jones:${fileName}`,
+      family,
+      fileName,
+      dataUrl: buildDesktopFontDataUrl(extension, buffer),
+    }];
+  });
+  return bundledBobbyJonesFontsCache;
+};
+
 const listDesktopCustomFonts = (): DesktopFontEntry[] => {
   const fontsDir = ensureDesktopFontsDir();
   const manifest = readDesktopFontsManifest();
@@ -154,7 +191,7 @@ const listDesktopCustomFonts = (): DesktopFontEntry[] => {
   }
 
   writeDesktopFontsManifest(nextManifest);
-  return entries.sort((a, b) => a.family.localeCompare(b.family, "pt-BR"));
+  return [...listDesktopBundledFonts(), ...entries].sort((a, b) => a.family.localeCompare(b.family, "pt-BR"));
 };
 
 // ---------------------------------------------------------------------------
@@ -454,6 +491,8 @@ export {
   buildDesktopFontDataUrl,
   listDesktopSystemFonts,
   listDesktopCustomFonts,
+  listDesktopBundledFonts,
+  BUILT_IN_BOBBY_JONES_FONTS,
   setupDesktopFontIpcHandlers,
   installRecommendedLetteringPack,
   getLatinWoff2Url,

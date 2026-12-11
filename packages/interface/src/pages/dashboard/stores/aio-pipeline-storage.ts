@@ -79,13 +79,17 @@ function parseStoredAioStageSelection(value: unknown): Partial<AioStageSelection
 
   for (const key of AIO_STAGE_SELECTION_KEYS) {
     const modelKey = record[key];
+    // Older app versions may have written only the stages that were
+    // configured at the time. Ignore absent/invalid entries and retain every
+    // valid saved choice; loadAioStageSelection fills missing stages from the
+    // current defaults instead of discarding the whole preference record.
     if (typeof modelKey !== 'string' || modelKey.trim().length === 0) {
-      return null;
+      continue;
     }
     selection[key] = modelKey.trim();
   }
 
-  return selection;
+  return Object.keys(selection).length > 0 ? selection : null;
 }
 
 export function hasSavedAioStageSelection(): boolean {
