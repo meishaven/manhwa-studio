@@ -3,6 +3,7 @@
  * Extracted from electron/main.ts during God File decomposition.
  */
 import { app, net } from "electron";
+import { unzipSync } from "fflate";
 import path from "node:path";
 import fs from "node:fs";
 import { registerSecureIpcHandler } from "./shared.ts";
@@ -124,21 +125,32 @@ const listDesktopSystemFonts = async (): Promise<string[]> => {
 };
 
 const BUILT_IN_BOBBY_JONES_FONTS: readonly { family: string; fileName: string }[] = [
-  { family: "Bobby Jones Soft", fileName: "bobby-jones-soft.woff2" },
-  { family: "Bobby Jones Soft Outline", fileName: "bobby-jones-soft-outline.woff2" },
-  { family: "Bobby Rough Soft", fileName: "bobby-rough-soft.woff2" },
-  { family: "Bobby Rough Soft Outline", fileName: "bobby-rough-soft-outline.woff2" },
+  { family: "Bobby Jones Soft", fileName: "Bobby Jones Soft.otf" },
+  { family: "Bobby Jones Soft Outline", fileName: "Bobby Jones Soft Outline.otf" },
+  { family: "Bobby Rough Soft", fileName: "Bobby Rough Soft.ttf" },
+  { family: "Bobby Rough Soft Outline", fileName: "Bobby Rough Soft Outline.ttf" },
 ];
 
+let bundledBobbyJonesFontsCache: DesktopFontEntry[] | null = null;
+
 const listDesktopBundledFonts = (): DesktopFontEntry[] => {
-  // These licensed families ship inside the application resources; they are
-  // read-only built-ins and never copied into the user's custom-font folder.
-  const fontsDir = path.join(app.getAppPath(), "resources", "fonts", "bobby-jones");
-  return BUILT_IN_BOBBY_JONES_FONTS.flatMap(({ family, fileName }) => {
-    const fullPath = path.join(fontsDir, fileName);
-    if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) return [];
+  if (bundledBobbyJonesFontsCache) return bundledBobbyJonesFontsCache;
+  // The licensed font archive is bundled as one resource file. It is not
+  // extracted to disk or exposed as a standalone font download.
+  const archivePath = path.join(
+    app.getAppPath(),
+    "resources",
+    "fonts",
+    "AiAN-Studio-Bobby-Jones-Assets.zip",
+  );
+  if (!fs.existsSync(archivePath)) return [];
+
+  const archive = unzipSync(fs.readFileSync(archivePath));
+  bundledBobbyJonesFontsCache = BUILT_IN_BOBBY_JONES_FONTS.flatMap(({ family, fileName }) => {
+    const archiveEntry = archive[`fonts/bobby-jones/${fileName}`];
+    if (!archiveEntry) return [];
     const extension = path.extname(fileName).toLowerCase();
-    const buffer = fs.readFileSync(fullPath);
+    const buffer = Buffer.from(archiveEntry);
     return [{
       id: `builtin-bobby-jones:${fileName}`,
       family,
@@ -146,6 +158,7 @@ const listDesktopBundledFonts = (): DesktopFontEntry[] => {
       dataUrl: buildDesktopFontDataUrl(extension, buffer),
     }];
   });
+  return bundledBobbyJonesFontsCache;
 };
 
 const listDesktopCustomFonts = (): DesktopFontEntry[] => {
