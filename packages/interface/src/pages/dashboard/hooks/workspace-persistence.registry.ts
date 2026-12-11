@@ -61,6 +61,7 @@ import { useTypographerStore } from '../stores/typographer-store';
 import { useEnhanceStore } from '../stores/enhance-store';
 import { useUtilityStore } from '../stores/utility-store';
 import { useWorkspacePersistenceStore } from '../stores/workspace-persistence-store';
+import { hasSavedAioStageSelection } from '../stores/aio-pipeline-storage';
 import { resolveUtilityWorkspaceSnapshots } from './utility-workspaces';
 import {
   buildRestoredCustomLlmDrafts,
@@ -336,9 +337,15 @@ export const WORKSPACE_RESTORE_STEPS: ReadonlyArray<WorkspaceRestoreStep> = [
       const regionEditor = useRegionEditorStore.getState();
       const manualTools = useManualToolsStore.getState();
       aio.setAioSteps(restored.document.aio.steps as AioPipelineStoreState['aioSteps']);
-      aio.setAioStageSelection(
-        restored.document.aio.stageSelection as AioStageSelection,
-      );
+      // Model choices are app-wide "last used" preferences, written
+      // immediately to localStorage when the user changes a stage model.
+      // A stale workspace snapshot must not roll those newer choices back
+      // during startup restore. When no local preference exists (first run
+      // or cleared settings), restore the workspace's saved selection.
+      const stageSelection = hasSavedAioStageSelection()
+        ? aio.aioStageSelection
+        : (restored.document.aio.stageSelection as AioStageSelection);
+      aio.setAioStageSelection(stageSelection);
       aio.setAioPresetState(
         restored.document.aio.presetState as AioModelPresetStateV2,
       );
