@@ -86,6 +86,10 @@ export const useSettingsTranslationProviders = ({ t }: UseSettingsTranslationPro
           libretranslateApiKey: asString(data.providerConfig.libretranslate_api_key),
           deeplApiKey: asString(data.providerConfig.deepl_api_key),
         });
+        // Provider credentials are restored from the backend on startup. Refresh
+        // availability only after that restore completes so a slow mini-backend
+        // cannot leave DeepL marked unavailable for the entire app session.
+        await refreshTranslationServiceAvailability();
       } catch {
         if (!cancelled) {
           setProvidersFeedback({
