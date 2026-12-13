@@ -213,6 +213,8 @@ export const letteringPaletteForBackground = (
 export interface SourceLetterPalette {
   fill: string;
   outline: string;
+  /** A separately detected soft shadow/glow colour, when the crop supports it. */
+  shadow?: string;
   outlineWidth: number;
 }
 
@@ -333,18 +335,27 @@ export const inferSourceLetterPalette = (
   const fill = ranked[0];
   if (!fill) return null;
 
-  const outline = ranked
-    .slice(1)
+  const secondaryCandidates = ranked
     .filter((candidate) =>
+      candidate !== fill &&
       candidate.count >= Math.max(2, Math.ceil(fill.count * 0.06)) &&
       candidate.nearestBackgroundDistance >= 24 &&
       rgbDistance(candidate.color, fill.color) >= 28,
     )
-    .sort((left, right) => right.outlineScore - left.outlineScore)[0];
+    .sort((left, right) => right.outlineScore - left.outlineScore);
+  const outline = secondaryCandidates[0];
+  // A third well-supported colour can represent a separate shadow/glow. Keep
+  // it distinct from the outline; sparse texture/noise never qualifies.
+  const shadow = secondaryCandidates.find((candidate) =>
+    candidate !== outline &&
+    candidate.count >= Math.max(3, Math.ceil(fill.count * 0.08)) &&
+    rgbDistance(candidate.color, outline?.color ?? fill.color) >= 22,
+  );
 
   return {
     fill: rgbSamplesToHex(fill.color),
     outline: outline ? rgbSamplesToHex(outline.color) : rgbSamplesToHex(fill.color),
+    ...(shadow ? { shadow: rgbSamplesToHex(shadow.color) } : {}),
     outlineWidth: outline ? 2.4 : 0,
   };
 };
