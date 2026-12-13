@@ -362,7 +362,7 @@ export const inferSourceLetterPalette = (
 
 export const contrastPaletteForBackground = (
   rgb: readonly [number, number, number],
-): { fill: string; outline: string; outlineWidth: number } => {
+): SourceLetterPalette => {
   const channels = rgb.map((value) => {
     const channel = Math.max(0, Math.min(255, value)) / 255;
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
