@@ -64,6 +64,7 @@ export const useSettingsTranslationProviders = ({ t }: UseSettingsTranslationPro
   // Lazy defaults: a mount effect fills this after the backend answers.
   const [providers, setProviders] = useState<TranslationProviderSettings>(() => EMPTY_PROVIDERS);
   const [providersSaved, setProvidersSaved] = useState(false);
+  const [providersLoaded, setProvidersLoaded] = useState(false);
   const [providersFeedback, setProvidersFeedback] = useState<BloggerFeedbackState>(null);
 
   useEffect(() => {
@@ -90,8 +91,10 @@ export const useSettingsTranslationProviders = ({ t }: UseSettingsTranslationPro
         // availability only after that restore completes so a slow mini-backend
         // cannot leave DeepL marked unavailable for the entire app session.
         await refreshTranslationServiceAvailability();
+        if (!cancelled) setProvidersLoaded(true);
       } catch {
         if (!cancelled) {
+          setProvidersLoaded(true);
           setProvidersFeedback({
             type: 'error',
             message: t('settings.integrations.translation.loadError'),
@@ -146,6 +149,7 @@ export const useSettingsTranslationProviders = ({ t }: UseSettingsTranslationPro
   return {
     providers,
     providersSaved,
+    providersLoaded,
     providersFeedback,
     updateTranslationProvider,
     saveTranslationProviders,
