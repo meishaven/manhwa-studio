@@ -21,7 +21,7 @@ import type { AioStageSelection } from '@/types/aioModelPresets';
 
 export const selectInitialTranslationProvider = (
   selection: AioStageSelection,
-  availability: Readonly<Record<string, boolean>>,
+  availability: { readonly deepl_translate?: boolean },
   hasSavedSelection: boolean,
 ): AioStageSelection =>
   !hasSavedSelection &&
