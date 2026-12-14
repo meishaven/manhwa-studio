@@ -2,10 +2,14 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
 import { desktopBridge } from '@/lib/desktop-bridge';
+import {
+  parseTranslationServiceAvailability,
+} from '@/models/aioStageCatalog';
 import type {
   AioDeviceInfo,
   AioStageOption,
 } from '@/models/aioStageCatalog';
+import { buildUrl } from '@/config/api';
 import { reportAioEvent } from '@/pages/dashboard/lib/aio-observability';
 import { hasSavedAioStageSelection } from '@/pages/dashboard/stores/aio-pipeline-storage';
 import { useAioPipelineStore } from '@/pages/dashboard/stores/aio-pipeline-store';
@@ -23,6 +27,38 @@ export function useAioMiniBackendRuntimeSync(): void {
   const setRuntime = useAioPipelineStore(
     (state) => state.setAioMiniBackendRuntimeState,
   );
+
+  useEffect(() => {
+    let disposed = false;
+
+    // Provider credentials are restored by the mini-backend independently of
+    // the Settings screen. Hydrate provider availability as part of dashboard
+    // startup so a remembered DeepL selection is not evaluated against the
+    // store's initially-empty availability map.
+    void (async (): Promise<void> => {
+      try {
+        const response = await fetch(buildUrl('localUrl', '/translate/models'));
+        if (!response.ok) {
+          throw new Error(`translate models HTTP ${response.status}`);
+        }
+        const payload: unknown = await response.json();
+        const availability = parseTranslationServiceAvailability(payload);
+        if (!disposed && availability !== null) {
+          useAioPipelineStore
+            .getState()
+            .setAioTranslationServiceAvailability(availability);
+        }
+      } catch {
+        if (!disposed) {
+          reportAioEvent('translation-provider-availability-failed');
+        }
+      }
+    })();
+
+    return () => {
+      disposed = true;
+    };
+  }, []);
 
   useEffect(() => {
     const desktop = desktopBridge.desktop;
