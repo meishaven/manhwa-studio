@@ -50,7 +50,7 @@ export function useAioMiniBackendRuntimeSync(): void {
         }
       } catch {
         if (!disposed) {
-          reportAioEvent('translation-provider-availability-failed');
+          reportAioEvent('runtime-sync-failed');
         }
       }
     })();
