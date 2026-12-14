@@ -120,6 +120,8 @@ interface InitializeManualProgressArgs {
   readonly imageIds: readonly string[];
   readonly snapshotIndexByImage: Readonly<Record<string, number>>;
   readonly autoHistoryAvailable: boolean;
+  /** Existing manual checkpoints survive snapshot-order normalization. */
+  readonly previousProgressByImage?: Readonly<Record<string, AioManualImageProgress>>;
 }
 
 export function initializeManualProgress({
@@ -127,6 +129,7 @@ export function initializeManualProgress({
   imageIds,
   snapshotIndexByImage,
   autoHistoryAvailable,
+  previousProgressByImage = {},
 }: InitializeManualProgressArgs): Record<string, AioManualImageProgress> {
   if (snapshots.length === 0) return {};
 
@@ -144,12 +147,33 @@ export function initializeManualProgress({
         ? AIO_MANUAL_STAGE_ORDER.indexOf(snapshot.key)
         : -1;
 
+      const initialized = manualIndex >= 0
+        ? createAioManualProgressFromAutoIndex(manualIndex)
+        : createAioManualProgressForIndex(0);
+      const saved = previousProgressByImage[imageId];
+      if (!saved) return [imageId, initialized] as const;
+
+      const lastStageIndex = AIO_MANUAL_STAGE_ORDER.length - 1;
+      const unlockedMaxIndex = Math.min(
+        lastStageIndex,
+        Math.max(0, Number.isFinite(saved.unlockedMaxIndex) ? Math.floor(saved.unlockedMaxIndex) : 0),
+      );
+      const currentIndex = Math.min(
+        unlockedMaxIndex,
+        Math.max(0, Number.isFinite(saved.currentIndex) ? Math.floor(saved.currentIndex) : 0),
+      );
+
       return [
         imageId,
-        manualIndex >= 0
-          ? createAioManualProgressFromAutoIndex(manualIndex)
-          : createAioManualProgressForIndex(0),
-      ];
+        {
+          currentIndex,
+          unlockedMaxIndex,
+          statusByStage: {
+            ...initialized.statusByStage,
+            ...saved.statusByStage,
+          },
+        },
+      ] as const;
     }),
   );
 }
