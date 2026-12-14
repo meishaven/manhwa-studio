@@ -44,9 +44,23 @@ export function useAioMiniBackendRuntimeSync(): void {
         const payload: unknown = await response.json();
         const availability = parseTranslationServiceAvailability(payload);
         if (!disposed && availability !== null) {
-          useAioPipelineStore
-            .getState()
-            .setAioTranslationServiceAvailability(availability);
+          const store = useAioPipelineStore.getState();
+          store.setAioTranslationServiceAvailability(availability);
+
+          // When a user has configured DeepL but has never saved a manual
+          // translator choice, make the configured provider the initial
+          // selection. Existing saved choices always win, and this one-time
+          // startup path never overrides a later manual provider switch.
+          if (
+            availability.deepl_translate === true &&
+            !hasSavedAioStageSelection()
+          ) {
+            store.setAioStageSelection((current) =>
+              current.getTranslations === 'google_translate'
+                ? { ...current, getTranslations: 'deepl_translate' }
+                : current,
+            );
+          }
         }
       } catch {
         if (!disposed) {
