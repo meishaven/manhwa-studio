@@ -18,6 +18,17 @@ import { useLlmProvidersStore } from '@/pages/dashboard/stores/llm-providers-sto
 import { useUiShellStore } from '@/pages/dashboard/stores/ui-shell-store';
 import type { DesktopMiniBackendRuntimeState } from '@/types';
 import type { AioStageSelection } from '@/types/aioModelPresets';
+
+export const selectInitialTranslationProvider = (
+  selection: AioStageSelection,
+  availability: Readonly<Record<string, boolean>>,
+  hasSavedSelection: boolean,
+): AioStageSelection =>
+  !hasSavedSelection &&
+  availability.deepl_translate === true &&
+  selection.getTranslations === 'google_translate'
+    ? { ...selection, getTranslations: 'deepl_translate' }
+    : selection;
 import { normalizeBatchConcurrency } from '@/utils/concurrentBatch';
 import { isCustomModelSelectionKey } from '@/utils/customLlm';
 import { fetchWithTimeoutAndRetry } from '@/utils/http';
@@ -51,15 +62,15 @@ export function useAioMiniBackendRuntimeSync(): void {
           // translator choice, make the configured provider the initial
           // selection. Existing saved choices always win, and this one-time
           // startup path never overrides a later manual provider switch.
-          if (
-            availability.deepl_translate === true &&
-            !hasSavedAioStageSelection()
-          ) {
-            store.setAioStageSelection((current) =>
-              current.getTranslations === 'google_translate'
-                ? { ...current, getTranslations: 'deepl_translate' }
-                : current,
+          if (!hasSavedAioStageSelection()) {
+            const initialSelection = selectInitialTranslationProvider(
+              store.aioStageSelection,
+              availability,
+              false,
             );
+            if (initialSelection !== store.aioStageSelection) {
+              store.setAioStageSelection(initialSelection);
+            }
           }
         }
       } catch {
