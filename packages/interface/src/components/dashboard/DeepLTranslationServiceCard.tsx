@@ -27,6 +27,7 @@ export default function DeepLTranslationServiceCard() {
   const {
     providers,
     providersSaved,
+    providersLoaded,
     providersFeedback,
     updateTranslationProvider,
     saveTranslationProviders,
@@ -182,6 +183,11 @@ export default function DeepLTranslationServiceCard() {
         </button>
       </div>
 
+      {providersLoaded && selectedModelKey === 'deepl_translate' && !serviceAvailable && (
+        <p className="mt-2 text-xs text-amber-600" role="alert">
+          DeepL is still your selected translator, but it is currently unavailable. Check the saved API key and connection. AiAN Studio will not silently switch to Google Translate.
+        </p>
+      )}
       {providersFeedback && (
         <p className={providersFeedback.type === 'error' ? 'mt-2 text-xs text-red-500' : 'mt-2 text-xs text-emerald-500'} role={providersFeedback.type === 'error' ? 'alert' : 'status'}>
           {providersFeedback.message}
