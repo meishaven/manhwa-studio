@@ -139,6 +139,7 @@ export function useAioManualProgressSync({
       const manualProgress = initializeManualProgressFromSnapshots(
         normalizedSnapshots,
         normalizedImageIndexById,
+        pipelineState.aioManualProgressByImage,
       );
       setAioPipelineSnapshots(normalizedSnapshots);
       setAioImageSnapshotIndexById(normalizedImageIndexById);
