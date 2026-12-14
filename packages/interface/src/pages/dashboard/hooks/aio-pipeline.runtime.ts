@@ -2,10 +2,14 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
 import { desktopBridge } from '@/lib/desktop-bridge';
+import {
+  parseTranslationServiceAvailability,
+} from '@/models/aioStageCatalog';
 import type {
   AioDeviceInfo,
   AioStageOption,
 } from '@/models/aioStageCatalog';
+import { buildUrl } from '@/config/api';
 import { reportAioEvent } from '@/pages/dashboard/lib/aio-observability';
 import { hasSavedAioStageSelection } from '@/pages/dashboard/stores/aio-pipeline-storage';
 import { useAioPipelineStore } from '@/pages/dashboard/stores/aio-pipeline-store';
@@ -14,6 +18,17 @@ import { useLlmProvidersStore } from '@/pages/dashboard/stores/llm-providers-sto
 import { useUiShellStore } from '@/pages/dashboard/stores/ui-shell-store';
 import type { DesktopMiniBackendRuntimeState } from '@/types';
 import type { AioStageSelection } from '@/types/aioModelPresets';
+
+export const selectInitialTranslationProvider = (
+  selection: AioStageSelection,
+  availability: { readonly deepl_translate?: boolean },
+  hasSavedSelection: boolean,
+): AioStageSelection =>
+  !hasSavedSelection &&
+  availability.deepl_translate === true &&
+  selection.getTranslations === 'google_translate'
+    ? { ...selection, getTranslations: 'deepl_translate' }
+    : selection;
 import { normalizeBatchConcurrency } from '@/utils/concurrentBatch';
 import { isCustomModelSelectionKey } from '@/utils/customLlm';
 import { fetchWithTimeoutAndRetry } from '@/utils/http';
@@ -23,6 +38,52 @@ export function useAioMiniBackendRuntimeSync(): void {
   const setRuntime = useAioPipelineStore(
     (state) => state.setAioMiniBackendRuntimeState,
   );
+
+  useEffect(() => {
+    let disposed = false;
+
+    // Provider credentials are restored by the mini-backend independently of
+    // the Settings screen. Hydrate provider availability as part of dashboard
+    // startup so a remembered DeepL selection is not evaluated against the
+    // store's initially-empty availability map.
+    void (async (): Promise<void> => {
+      try {
+        const response = await fetch(buildUrl('localUrl', '/translate/models'));
+        if (!response.ok) {
+          throw new Error(`translate models HTTP ${response.status}`);
+        }
+        const payload: unknown = await response.json();
+        const availability = parseTranslationServiceAvailability(payload);
+        if (!disposed && availability !== null) {
+          const store = useAioPipelineStore.getState();
+          store.setAioTranslationServiceAvailability(availability);
+
+          // When a user has configured DeepL but has never saved a manual
+          // translator choice, make the configured provider the initial
+          // selection. Existing saved choices always win, and this one-time
+          // startup path never overrides a later manual provider switch.
+          if (!hasSavedAioStageSelection()) {
+            const initialSelection = selectInitialTranslationProvider(
+              store.aioStageSelection,
+              availability,
+              false,
+            );
+            if (initialSelection !== store.aioStageSelection) {
+              store.setAioStageSelection(initialSelection);
+            }
+          }
+        }
+      } catch {
+        if (!disposed) {
+          reportAioEvent('runtime-sync-failed');
+        }
+      }
+    })();
+
+    return () => {
+      disposed = true;
+    };
+  }, []);
 
   useEffect(() => {
     const desktop = desktopBridge.desktop;

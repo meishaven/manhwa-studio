@@ -61,6 +61,31 @@ describe('initializeManualProgress', () => {
   );
 });
 
+  it('preserves saved manual page checkpoints when snapshot history is normalized', () => {
+    const savedProgress = {
+      currentIndex: 2,
+      unlockedMaxIndex: 3,
+      statusByStage: {
+        detectText: 'done',
+        recognizeText: 'done',
+        getTranslations: 'done',
+        segmentText: 'pending',
+        cleanImage: 'locked',
+        render: 'locked',
+      } as const,
+    };
+
+    const result = initializeManualProgress({
+      snapshots: [snapshot('detectText')],
+      imageIds: ['image'],
+      snapshotIndexByImage: {},
+      autoHistoryAvailable: false,
+      previousProgressByImage: { image: savedProgress },
+    });
+
+    expect(result.image).toEqual(savedProgress);
+  });
+
 describe('normalizeSnapshotsForManualMode', () => {
   it('uses current fallback downloads and does not expose them in early stages', () => {
     const download: AioDownloadEntry = {

@@ -82,3 +82,67 @@ describe('useAioPresetEditor save path', () => {
     expect(state.aioPresetState.activePresetBySourceLanguage.ja).toBe(saved?.id);
   });
 });
+
+describe('useAioPresetEditor startup and explicit selection', () => {
+  const savedPreset = {
+    id: 'saved-google-preset',
+    name: 'Old Google preset',
+    description: '',
+    sourceLanguage: 'ja',
+    stageModels: {
+      detectText: 'font_rtdetr_v2',
+      recognizeText: 'manga_ocr',
+      getTranslations: 'google_translate',
+      segmentText: 'baka_content_cc',
+      cleanImage: 'aot',
+    },
+    createdAt: 1,
+    updatedAt: 1,
+  };
+
+  const lastUsedSelection = {
+    detectText: 'font_rtdetr_v2',
+    recognizeText: 'manga_ocr',
+    getTranslations: 'deepl_translate',
+    segmentText: 'baka_content_cc',
+    cleanImage: 'aot',
+  };
+
+  it('does not reapply a stored active preset over the last-used model selection on startup', () => {
+    useAioPipelineStore.setState({
+      aioStageSelection: lastUsedSelection,
+      aioPresetState: {
+        version: 2,
+        presets: [savedPreset],
+        activePresetBySourceLanguage: { ja: savedPreset.id },
+      },
+    });
+
+    renderHook(() => useAioPresetEditor(args));
+
+    expect(
+      useAioPipelineStore.getState().aioStageSelection.getTranslations,
+    ).toBe('deepl_translate');
+  });
+
+  it('applies a preset after the user explicitly selects it', () => {
+    useAioPipelineStore.setState({
+      aioStageSelection: lastUsedSelection,
+      aioPresetState: {
+        version: 2,
+        presets: [savedPreset],
+        activePresetBySourceLanguage: {},
+      },
+    });
+
+    const { result } = renderHook(() => useAioPresetEditor(args));
+
+    act(() => {
+      result.current.handlePresetSelectionChange(savedPreset.id);
+    });
+
+    expect(
+      useAioPipelineStore.getState().aioStageSelection.getTranslations,
+    ).toBe('google_translate');
+  });
+});

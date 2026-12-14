@@ -177,6 +177,19 @@ describe("source lettering style", () => {
     expect(palette?.outlineWidth).toBeGreaterThan(0);
   });
 
+  it("keeps a separately supported shadow colour distinct from the outline", () => {
+    const foreground = [
+      ...Array.from({ length: 90 }, () => [20, 20, 22] as const),
+      ...Array.from({ length: 32 }, () => [230, 90, 140] as const),
+      ...Array.from({ length: 18 }, () => [120, 60, 100] as const),
+    ];
+    const background = Array.from({ length: 40 }, () => [247, 190, 208] as const);
+    const palette = inferSourceLetterPalette(foreground, background);
+    expect(palette?.fill).toBe("#141416");
+    expect(palette?.outline).toBe("#e65a8c");
+    expect(palette?.shadow).toBe("#783c64");
+  });
+
   it("does not mistake sparse high-contrast noise for a letter outline", () => {
     const foreground = [
       ...Array.from({ length: 60 }, () => [250, 245, 248] as const),

@@ -78,6 +78,29 @@ describe('useAioStageSelectionFallbacks Auto reconciliation', () => {
     ).toBe('google_translate');
   });
 
+  it('does not replace a saved DeepL choice with Google when DeepL is temporarily unavailable', () => {
+    const rememberedSelection = {
+      detectText: 'font_rtdetr_v2',
+      recognizeText: 'manga_ocr',
+      getTranslations: 'deepl_translate',
+      segmentText: 'baka_content_cc',
+      cleanImage: 'aot',
+    };
+    localStorage.setItem(
+      AIO_STAGE_SELECTION_STORAGE_KEY,
+      JSON.stringify(rememberedSelection),
+    );
+    useAioPipelineStore.setState({ aioStageSelection: rememberedSelection });
+
+    // The catalog currently exposes only Google; DeepL may be unconfigured or
+    // its availability check may still be in flight during startup.
+    renderHook(() => useAioStageSelectionFallbacks(fallbackArgs([cloudOption])));
+
+    expect(
+      useAioPipelineStore.getState().aioStageSelection.getTranslations,
+    ).toBe('deepl_translate');
+  });
+
   it('keeps a previously saved OCR model when the catalog temporarily omits it', () => {
     const rememberedSelection = {
       detectText: 'font_rtdetr_v2',

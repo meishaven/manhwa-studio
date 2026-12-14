@@ -82,6 +82,7 @@ export function useAioSnapshotNavigation(
     (
       snapshots: readonly AioPipelineSnapshot[],
       snapshotIndexByImage: Readonly<Record<string, number>>,
+      previousProgressByImage?: Readonly<Record<string, AioManualImageProgress>>,
     ): Record<string, AioManualImageProgress> =>
       initializeManualProgress({
         snapshots,
@@ -91,6 +92,7 @@ export function useAioSnapshotNavigation(
           .images.map((image) => image.id),
         autoHistoryAvailable:
           useAioPipelineStore.getState().aioAutoHistoryAvailable,
+        previousProgressByImage,
       }),
     [],
   );

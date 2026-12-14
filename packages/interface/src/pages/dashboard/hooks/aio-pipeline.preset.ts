@@ -8,7 +8,6 @@ import {
   arePresetSelectionsEqual,
   buildPresetStageAvailability,
   findUnavailablePresetStage,
-  getPresetApplicationSignature,
   repairDownloadOnlyPresetTranslation,
 } from '@/pages/dashboard/lib/aio-preset-selection';
 import { useAioPipelineStore } from '@/pages/dashboard/stores/aio-pipeline-store';
@@ -61,7 +60,8 @@ export function useAioPresetEditor(args: UseAioPresetEditorArgs) {
   const processing = useUiShellStore((state) => state.processing);
 
   const normalizedAioSourceLanguage = normalizePresetLanguage(sourceLanguage);
-  const appliedSignatureRef = useRef<string | null>(null);
+  const [presetApplyRequest, setPresetApplyRequest] = useState(0);
+  const appliedPresetApplyRequestRef = useRef(0);
 
   const [session, setSession] = useState<PresetEditorSession>(() => ({
     open: false,
@@ -128,23 +128,23 @@ export function useAioPresetEditor(args: UseAioPresetEditorArgs) {
       );
   }, [normalizedAioSourceLanguage, presetState]);
 
-  const applicationSignature = getPresetApplicationSignature(
-    normalizedAioSourceLanguage,
-    activePresetForCurrentLanguage,
-    availability,
-  );
-
   useEffect(() => {
+    // A stored "active preset" is a label, not permission to overwrite the
+    // user's last-used model choices on every launch. Apply only after an
+    // explicit selection (or an explicit save marked as active).
+    if (
+      presetApplyRequest === 0 ||
+      appliedPresetApplyRequestRef.current === presetApplyRequest
+    ) {
+      return;
+    }
+
     if (processing || executing || optionsLoading) {
       return;
     }
 
     if (!activePresetForCurrentLanguage) {
-      appliedSignatureRef.current = null;
-      return;
-    }
-
-    if (appliedSignatureRef.current === applicationSignature) {
+      appliedPresetApplyRequestRef.current = presetApplyRequest;
       return;
     }
 
@@ -159,7 +159,7 @@ export function useAioPresetEditor(args: UseAioPresetEditorArgs) {
       availability,
     );
 
-    appliedSignatureRef.current = applicationSignature;
+    appliedPresetApplyRequestRef.current = presetApplyRequest;
 
     const changed = !arePresetSelectionsEqual(
       state.aioStageSelection,
@@ -196,12 +196,12 @@ export function useAioPresetEditor(args: UseAioPresetEditorArgs) {
     }
   }, [
     activePresetForCurrentLanguage,
-    applicationSignature,
     args.setStatusMessage,
     availability,
     executing,
     normalizedAioSourceLanguage,
     optionsLoading,
+    presetApplyRequest,
     processing,
     t,
   ]);
@@ -310,13 +310,13 @@ export function useAioPresetEditor(args: UseAioPresetEditorArgs) {
       return;
     }
 
-    appliedSignatureRef.current = null;
-
     state.setAioPresetState(
       setActivePresetForLanguage(language, id || null, state.aioPresetState),
     );
 
-    if (!id) {
+    if (id) {
+      setPresetApplyRequest((request) => request + 1);
+    } else {
       args.setStatusMessage(
         t('dashboard.status.preset.cleared', {
           lang: language.toUpperCase(),
@@ -454,6 +454,9 @@ export function useAioPresetEditor(args: UseAioPresetEditorArgs) {
       : result.state;
 
     state.setAioPresetState(nextState);
+    if (draft.setAsActive) {
+      setPresetApplyRequest((request) => request + 1);
+    }
     closePresetEditor();
 
     args.setStatusMessage(

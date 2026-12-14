@@ -270,4 +270,33 @@ describe('useAioPipelineStore', () => {
 
     expect(freshStore.getState().aioStageSelection).toEqual(savedSelection);
   });
+
+  it('restores DeepL as the selected translator after a fresh app store starts', async () => {
+    const savedSelection = {
+      detectText: 'font_rtdetr_v2',
+      recognizeText: 'manga_ocr',
+      getTranslations: 'deepl_translate',
+      segmentText: 'baka_content_cc',
+      cleanImage: 'aot',
+    };
+    storageMap.set(AIO_STAGE_SELECTION_STORAGE_KEY, JSON.stringify(savedSelection));
+
+    vi.resetModules();
+    const { useAioPipelineStore: freshStore } = await import(
+      '@/pages/dashboard/stores/aio-pipeline-store'
+    );
+
+    expect(freshStore.getState().aioStageSelection.getTranslations).toBe(
+      'deepl_translate',
+    );
+    // Availability/configuration is a separate concern: an unavailable service
+    // must not rewrite the user's saved choice to Google Translate.
+    freshStore.getState().setAioTranslationServiceAvailability({
+      deepl_translate: false,
+    });
+    expect(freshStore.getState().aioStageSelection.getTranslations).toBe(
+      'deepl_translate',
+    );
+  });
+
 });
