@@ -270,7 +270,6 @@ describe('useAioPipelineStore', () => {
 
     expect(freshStore.getState().aioStageSelection).toEqual(savedSelection);
   });
-});
 
   it('restores DeepL as the selected translator after a fresh app store starts', async () => {
     const savedSelection = {
@@ -300,3 +299,4 @@ describe('useAioPipelineStore', () => {
     );
   });
 
+});
